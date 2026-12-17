@@ -2,7 +2,7 @@ import { Footer } from "@/components/landing/Footer";
 import { Header } from "@/components/landing/Header";
 import { PrintCatalog } from "@/components/landing/PrintCatalog";
 import { Hero } from "@/components/landing/Hero";
-import { VideoDemo } from "@/components/landing/VideoDemo";
+import { AmigosParceiros } from "@/components/AmigosParceiros";
 import { FAQ } from "@/components/landing/FAQ";
 import { Features } from "@/components/landing/Features";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -25,7 +25,7 @@ export function LandingPage({
       <div className="relative z-10">
         <Header affiliateMode={affiliateMode} />
         <Hero />
-        <VideoDemo />
+        <AmigosParceiros />
         <PrintCatalog />
         <MarketingPitch />
         <PlatformSuite />

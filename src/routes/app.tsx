@@ -17,6 +17,7 @@ import {
   CreditCard,
   Film,
   Sparkles,
+  MapPin,
 } from "lucide-react";
 import { toast } from "sonner";
 import { getAccessSession, pingAccessSession, logoutAccessSession } from "@/lib/access.functions";
@@ -30,6 +31,7 @@ const DTFBusinessManager = lazy(() => import("@/components/DTFBusinessManager"))
 const BatchCatalogStudio = lazy(() => import("@/components/BatchCatalogStudio"));
 const AnimatedShirtStudio = lazy(() => import("@/components/animated-shirt/AnimatedShirtStudio"));
 const SmartCutoutStudio = lazy(() => import("@/components/SmartCutoutStudio").then((m) => ({ default: m.SmartCutoutStudio })));
+const AmigosParceiros = lazy(() => import("@/components/AmigosParceiros").then((m) => ({ default: m.AmigosParceiros })));
 const SubscriptionManager = lazy(() => import("@/components/SubscriptionManager").then((module) => ({ default: module.SubscriptionManager })));
 
 function AppError() {
@@ -111,6 +113,7 @@ function AppPage() {
   const [showAnimatedShirt, setShowAnimatedShirt] = useState(false);
   const [showSubscription, setShowSubscription] = useState(false);
   const [showClassicHalftone, setShowClassicHalftone] = useState(false);
+  const [showPartners, setShowPartners] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [cropOpen, setCropOpen] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -356,6 +359,13 @@ function AppPage() {
             }
           />
           <Button
+            className="h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#25D366] hover:bg-[#1ebe57] text-white"
+            onClick={() => { setToolsOpen(false); setShowPartners(true); }}
+          >
+            <MapPin className="h-4 w-4" />
+            Amigos Parceiros
+          </Button>
+          <Button
             variant="outline"
             className="h-10 justify-start px-3 text-xs font-semibold shadow-sm"
             onClick={() => { setToolsOpen(false); setShowSubscription(true); }}
@@ -434,6 +444,14 @@ function AppPage() {
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
             <SubscriptionManager onClose={() => setShowSubscription(false)} />
+          </Suspense>
+        </ClientOnly>
+      )}
+
+      {showPartners && (
+        <ClientOnly fallback={null}>
+          <Suspense fallback={null}>
+            <AmigosParceiros onClose={() => setShowPartners(false)} />
           </Suspense>
         </ClientOnly>
       )}
