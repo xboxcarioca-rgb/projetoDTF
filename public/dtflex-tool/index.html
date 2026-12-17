@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTFLEXPRO 2.0 — Automatic Halftone Knockout for DTF &amp; DTG Printing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@600;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script type="module" crossorigin src="./assets/index-Mxh1S4Lu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-v_8gNuyU.css">
+</head>
+<body>
+  <div id="landingView"></div>
+  <div id="studioView" hidden>
+  <div id="dtw">
+    <div class="app">
+      <!-- Top Header -->
+      <header class="top">
+        <div class="brand-wrap">
+          <div class="brand-row">
+            <div class="brand-logo-wrap">
+              <img src="./dtflexpro-logo.png" alt="DTFLEXPRO" class="brand-logo-img" />
+            </div>
+            <span class="pro-tag" data-i18n="editionTag">2.0</span>
+          </div>
+          <p class="tagline" data-i18n="tagline">
+            Knock out the shirt color and halftone the fade for DTF film. Everything runs locally in your browser, so your artwork stays on your computer.
+          </p>
+        </div>
+
+        <div class="top-actions">
+          <div class="actions-row">
+            <button type="button" id="btnBackLanding" class="btn">← Site</button>
+            <select id="dtwLang" aria-label="Language">
+              <option value="en" selected>English</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+              <option value="de">Deutsch</option>
+              <option value="fr">Français</option>
+            </select>
+            <label id="btnOpen" for="file" role="button" tabindex="0" class="btn" data-i18n="openArtwork">Open artwork</label>
+            <input type="file" id="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" hidden />
+            <button type="button" id="btnSample" class="btn" data-i18n="reloadSample">Reload sample &amp; settings</button>
+            <button type="button" id="btnTools" class="btn" data-i18n="toolsBtn">Tools</button>
+            <button type="button" id="btnExport" class="btn primary" data-i18n="exportPng">Export PNG (300 DPI)</button>
+          </div>
+          <div class="hint right-hint" data-i18n="opensHint">Opens PNG, JPG, and WebP.</div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="work">
+        <!-- Left Sidebar Controls -->
+        <form id="controls" class="controls" onsubmit="return false;">
+          <!-- 1. Saved Setups -->
+          <fieldset>
+            <legend data-i18n="savedSetupsLegend">SAVED SETUPS</legend>
+            <div class="row">
+              <select id="suSel" aria-label="Saved setups">
+                <option value="" data-i18n="noSetups">No setups saved yet</option>
+              </select>
+              <button type="button" id="suDel" class="btn sm" data-i18n="remove">Remove</button>
+            </div>
+            <div class="row">
+              <input type="text" id="suName" maxlength="40" placeholder="Name this setup" data-i18n-placeholder="nameSetup" />
+              <button type="button" id="suSave" class="btn sm" data-i18n="saveSetup">Save setup</button>
+            </div>
+            <p class="hint" id="suMsg"></p>
+          </fieldset>
+
+          <!-- 2. Knockout Color -->
+          <fieldset>
+            <legend data-i18n="knockoutLegend">KNOCKOUT COLOR</legend>
+            <div class="row">
+              <input type="color" id="kColor" value="#000000" aria-label="Knockout color" />
+              <input type="text" id="kHex" value="#000000" maxlength="7" aria-label="Knockout color as hex" class="mono-input" />
+              <button type="button" id="kBlack" class="btn sm" data-i18n="black">Black</button>
+              <button type="button" id="kWhite" class="btn sm" data-i18n="white">White</button>
+            </div>
+            <div class="row">
+              <button type="button" id="kAuto" class="btn sm" data-i18n="auto">Auto</button>
+              <button type="button" id="kPick" class="btn sm" aria-pressed="false" data-i18n="pickFromArt">Pick from art</button>
+            </div>
+            <p class="hint" data-i18n="knockoutHint">
+              Set this to the shirt color. Anything that matches it drops out, and colors near it fade into open dots.
+            </p>
+          </fieldset>
+
+          <!-- 3. Clean Up -->
+          <fieldset>
+            <legend data-i18n="cleanUpLegend">CLEAN UP</legend>
+            <label class="check-row">
+              <input type="checkbox" id="bgOn" checked />
+              <span data-i18n="deleteSolidBg">Delete the solid background behind the artwork</span>
+            </label>
+            <div class="bg-status">
+              <span class="swatch" id="bgSwatch" style="background:#000000;"></span>
+              <span class="hint" id="bgInfo">Found #000000 around the art.</span>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="bgIn" />
+              <span data-i18n="alsoRemoveInside">Also remove that color inside the art</span>
+            </label>
+            <button type="button" id="protectBlackBtn" class="btn sm toggle-btn" aria-pressed="false" data-i18n="protectBlackInside">
+              Keep black color inside (don't erase)
+            </button>
+            <button type="button" id="bwHalftoneColoredBtn" class="btn sm toggle-btn" aria-pressed="false" data-i18n="bwHalftoneColored">
+              Halftone black &amp; white (colored shirts)
+            </button>
+
+            <div class="sub-block">
+              <div class="sub-label" data-i18n="deleteColors">Delete colors</div>
+              <div class="row">
+                <button type="button" id="rmPick" class="btn sm" aria-pressed="false" data-i18n="pickColorToDelete">Pick a color to delete</button>
+              </div>
+              <div id="rmList" class="rm-list"></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="ctol" data-i18n="tolerance">Tolerance</label>
+                <div class="num-unit">
+                  <input type="number" id="ctolNum" min="1" max="40" step="1" value="8" class="mono-num" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <input type="range" id="ctol" min="1" max="40" step="1" value="8" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="trim" data-i18n="shrinkEdge">Shrink edge</label>
+                <div class="num-unit">
+                  <input type="number" id="trimNum" min="0" max="6" step="1" value="0" class="mono-num" />
+                  <span class="unit">px</span>
+                </div>
+              </div>
+              <input type="range" id="trim" min="0" max="6" step="1" value="0" />
+            </div>
+
+            <div class="sub-block">
+              <label class="check-row">
+                <input type="checkbox" id="rmWhiteEdge" />
+                <span data-i18n="removeWhiteEdges">Remove white edges</span>
+              </label>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="whiteEdge" data-i18n="whiteEdgeStrength">White edge removal</label>
+                  <div class="num-unit">
+                    <input type="number" id="whiteEdgeNum" min="5" max="100" step="5" value="50" class="mono-num" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <input type="range" id="whiteEdge" min="5" max="100" step="5" value="50" />
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <div class="sub-label" data-i18n="halftonePointsTitle">Auto halftone points (up to 5)</div>
+              <div class="row">
+                <button type="button" id="htPick" class="btn sm" aria-pressed="false" data-i18n="markHalftonePoints">Mark points (0/5)</button>
+                <button type="button" id="htClear" class="btn sm" data-i18n="clearPoints">Clear</button>
+              </div>
+              <div id="htList" class="rm-list"></div>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="htStrength" data-i18n="pointHalftoneRegulator">Points halftone regulator</label>
+                  <div class="num-unit">
+                    <input type="number" id="htStrengthNum" min="0" max="100" step="5" value="50" class="mono-num" />
+                    <span class="unit">%</span>
+                  </div>
+                </div>
+                <input type="range" id="htStrength" min="0" max="100" step="5" value="50" />
+              </div>
+            </div>
+
+            <div class="sub-block">
+              <div class="btn-grid-2">
+                <button type="button" id="erBtn" class="btn sm" aria-pressed="false" data-i18n="eraser">Eraser</button>
+                <button type="button" id="erProtect" class="btn sm" aria-pressed="false" data-i18n="halftoneEraser">Halftone eraser</button>
+                <button type="button" id="erUndo" class="btn sm" data-i18n="undoEraser">Undo eraser</button>
+                <button type="button" id="erClear" class="btn sm" data-i18n="clearAll">Clear all</button>
+              </div>
+              <p class="hint" data-i18n="eraserHint">
+                Halftone eraser: paint over small type, faces, or anything that should stay solid. Those areas get no knockout and no halftone. Undo eraser and Clear all work on both erasers.
+              </p>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="erSize" data-i18n="brushSize">Brush size</label>
+                <div class="num-unit">
+                  <input type="number" id="erSizeNum" min="0.02" max="2" step="0.02" value="0.3" class="mono-num" />
+                  <span class="unit">in</span>
+                </div>
+              </div>
+              <input type="range" id="erSize" min="0.02" max="2" step="0.02" value="0.3" />
+              <p class="hint" data-i18n="brushShortcut">Press [ and ] to change the brush size.</p>
+            </div>
+          </fieldset>
+
+          <!-- 4. Halftone Screen -->
+          <fieldset>
+            <legend data-i18n="halftoneLegend">HALFTONE SCREEN</legend>
+
+            <button type="button" id="fullHalftoneBtn" class="btn sm toggle-btn" aria-pressed="false" data-i18n="fullPrintHalftone">
+              Full-print halftone
+            </button>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="lpi" data-i18n="frequency">Frequency</label>
+                <div class="num-unit">
+                  <input type="number" id="lpiNum" min="15" max="65" step="1" value="35" class="mono-num" />
+                  <span class="unit">LPI</span>
+                </div>
+              </div>
+              <input type="range" id="lpi" min="15" max="65" step="1" value="35" />
+              <div class="preset-row" id="lpiPresets">
+                <button type="button" class="btn sm preset" data-lpi="20">20</button>
+                <button type="button" class="btn sm preset" data-lpi="25">25</button>
+                <button type="button" class="btn sm preset" data-lpi="30">30</button>
+                <button type="button" class="btn sm preset active" data-lpi="35">35</button>
+                <button type="button" class="btn sm preset" data-lpi="40">40</button>
+                <button type="button" class="btn sm preset" data-lpi="45">45</button>
+              </div>
+              <div class="hint" data-i18n="lpiPresetsLabel">LPI presets</div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="angle" data-i18n="angle">Angle</label>
+                <output id="angleOut" class="mono-out">22.5°</output>
+              </div>
+              <input type="range" id="angle" min="0" max="360" step="0.5" value="22.5" />
+              <div class="row wrap-row">
+                <div class="num-unit">
+                  <input type="number" id="angleIn" min="0" max="360" step="0.5" value="22.5" class="mono-num" />
+                  <span class="unit">°</span>
+                </div>
+                <div class="preset-row" id="anglePresets">
+                  <button type="button" class="btn sm preset" data-angle="0">0</button>
+                  <button type="button" class="btn sm preset" data-angle="15">15</button>
+                  <button type="button" class="btn sm preset active" data-angle="22.5">22.5</button>
+                  <button type="button" class="btn sm preset" data-angle="45">45</button>
+                  <button type="button" class="btn sm preset" data-angle="75">75</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="snap" checked />
+              <span data-i18n="matchPhotoshop">Match Photoshop's halftone (grid and dot growth)</span>
+            </label>
+            <p class="hint" id="snapNote">
+              Dots fall on whole pixels, so this prints as 35.11 LPI at 20.56°. Turn off for the exact angle.
+            </p>
+
+            <div class="sub-block">
+              <label for="shape" class="sub-label" data-i18n="pattern">Pattern</label>
+              <select id="shape">
+                <option value="round" selected data-i18n="patRound">Round dot</option>
+                <option value="diamond" data-i18n="patDiamond">Diamond dot</option>
+                <option value="ellipse" data-i18n="patEllipse">Ellipse</option>
+                <option value="square" data-i18n="patSquare">Square</option>
+                <option value="line" data-i18n="patLine">Line</option>
+                <option value="wavyLines" data-i18n="patWavyLines">Wavy lines</option>
+                <option value="wavyDots" data-i18n="patWavyDots">Wavy dots</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <!-- 5. Fade -->
+          <fieldset>
+            <legend data-i18n="fadeLegend">FADE</legend>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="range" data-i18n="reach">Reach</label>
+                <div class="num-unit">
+                  <input type="number" id="rangeNum" min="10" max="100" step="1" value="100" class="mono-num" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <input type="range" id="range" min="10" max="100" step="1" value="100" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="fadeExpand" data-i18n="expandHalftoneField">Expand halftone field</label>
+                <div class="num-unit">
+                  <input type="number" id="fadeExpandNum" min="0" max="80" step="5" value="0" class="mono-num" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <input type="range" id="fadeExpand" min="0" max="80" step="5" value="0" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="weight" data-i18n="dotWeight">Dot weight</label>
+                <div class="num-unit">
+                  <input type="number" id="weightNum" min="-50" max="50" step="1" value="0" class="mono-num" />
+                </div>
+              </div>
+              <input type="range" id="weight" min="-50" max="50" step="1" value="0" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="tiny" data-i18n="dropTinyDots">Drop tiny dots</label>
+                <div class="num-unit">
+                  <input type="number" id="tinyNum" min="0" max="12" step="1" value="3" class="mono-num" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <input type="range" id="tiny" min="0" max="12" step="1" value="3" />
+            </div>
+
+            <div class="sub-block">
+              <div class="sub-label" data-i18n="semiTransparent">Semi-transparent pixels</div>
+              <div class="seg-group" role="radiogroup" aria-label="Semi-transparent pixels">
+                <label class="seg-btn">
+                  <input type="radio" name="alphaMode" id="alphaHalf" value="half" checked />
+                  <span data-i18n="halftoneThem">Halftone them</span>
+                </label>
+                <label class="seg-btn">
+                  <input type="radio" name="alphaMode" id="alphaCut" value="cut" />
+                  <span data-i18n="hardCut">Hard cut at 50%</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="edge" data-i18n="keepCleanEdges">Keep clean edges</label>
+                <div class="num-unit">
+                  <input type="number" id="edgeNum" min="0" max="4" step="1" value="2" class="mono-num" />
+                  <span class="unit">px</span>
+                </div>
+              </div>
+              <input type="range" id="edge" min="0" max="4" step="1" value="2" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="unmix" data-i18n="restoreInkColor">Restore ink color in the fade</label>
+                <div class="num-unit">
+                  <input type="number" id="unmixNum" min="0" max="100" step="5" value="50" class="mono-num" />
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <input type="range" id="unmix" min="0" max="100" step="5" value="50" />
+            </div>
+          </fieldset>
+
+          <!-- 6. Print Size -->
+          <fieldset>
+            <legend data-i18n="printSizeLegend">PRINT SIZE</legend>
+            <div class="row">
+              <label for="widthIn" data-i18n="width">Width</label>
+              <div class="stepper-wrap">
+                <input type="number" id="widthIn" min="1" max="24" step="0.25" value="12" class="mono-num" />
+                <div class="stepper-btns">
+                  <button type="button" id="widthUp" aria-label="Wider">▲</button>
+                  <button type="button" id="widthDown" aria-label="Narrower">▼</button>
+                </div>
+              </div>
+              <span class="unit" data-i18n="inAt300">in at 300 DPI</span>
+            </div>
+            <p class="hint" id="sizeNote">3600 × 4875 px, 12.00 × 16.25 in.</p>
+          </fieldset>
+        </form>
+
+        <!-- Right Preview Stage Column -->
+        <section class="stagecol">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="seg-group" role="radiogroup" aria-label="Preview mode">
+                <label class="seg-btn">
+                  <input type="radio" name="viewMode" id="viewShirt" value="shirt" checked />
+                  <span data-i18n="shirtPreview">Shirt preview</span>
+                </label>
+                <label class="seg-btn">
+                  <input type="radio" name="viewMode" id="viewClear" value="clear" />
+                  <span data-i18n="transparent">Transparent</span>
+                </label>
+              </div>
+              <label class="shirt-color-wrap">
+                <span data-i18n="shirtColor">Shirt color</span>
+                <input type="color" id="spColor" value="#000000" aria-label="Shirt color" />
+              </label>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="seg-group" role="radiogroup" aria-label="Zoom">
+                <label class="seg-btn">
+                  <input type="radio" name="zoomPreset" id="zoomFit" value="fit" checked />
+                  <span data-i18n="fit">Fit</span>
+                </label>
+                <label class="seg-btn">
+                  <input type="radio" name="zoomPreset" id="zoom50" value="50" />
+                  <span>50%</span>
+                </label>
+                <label class="seg-btn">
+                  <input type="radio" name="zoomPreset" id="zoom100" value="100" />
+                  <span>100%</span>
+                </label>
+                <label class="seg-btn">
+                  <input type="radio" name="zoomPreset" id="zoom200" value="200" />
+                  <span>200%</span>
+                </label>
+              </div>
+              <div class="zoom-slider-wrap">
+                <input type="range" id="zoomSl" min="10" max="400" step="5" value="15" aria-label="Zoom percentage" />
+                <output id="zoomOut" class="mono-out">15%</output>
+              </div>
+            </div>
+          </div>
+
+          <div id="stage" data-view="shirt">
+            <div class="dropmsg" data-i18n="dropMsg">Drop PNG, JPG, or WebP artwork here</div>
+            <div class="sheet" id="sheet">
+              <div class="film" id="film">
+                <canvas id="out"></canvas>
+              </div>
+            </div>
+            <div id="brushCursor" class="brush-cursor" hidden></div>
+          </div>
+
+          <div id="slug" class="slug">
+            35.11 LPI · 20.56° · ROUND DOT · KNOCKOUT #000000 · 3600 × 4875 PX · 12.00 × 16.25 IN · 300 DPI
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  </div>
+</body>
+</html>
