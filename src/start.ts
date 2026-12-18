@@ -5,7 +5,21 @@ import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 // Security headers aplicados em toda resposta SSR / server route / server fn.
 // Mantém o layout intacto — apenas endurece o browser contra XSS, clickjacking,
 // sniffing de MIME, vazamento de referrer e captura por origens externas.
-const securityHeaders = createMiddleware().server(async ({ next }) => {
+const AI_SCRAPER_UA_PATTERN =
+  /\b(GPTBot|ChatGPT-User|OAI-SearchBot|Google-Extended|ClaudeBot|anthropic-ai|CCBot|Bytespider|PerplexityBot|Meta-ExternalAgent|Amazonbot|cohere-ai|Diffbot|ImagesiftBot|Omgilibot)\b/i;
+
+const securityHeaders = createMiddleware().server(async ({ next, request }) => {
+  const userAgent = request?.headers?.get("user-agent") ?? "";
+  if (AI_SCRAPER_UA_PATTERN.test(userAgent)) {
+    return new Response("Forbidden", {
+      status: 403,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "x-robots-tag": "noindex, nofollow, noarchive, nosnippet, noimageindex",
+      },
+    });
+  }
+
   const csp = [
     "default-src 'self'",
     // React + Vite runtime + libs shadcn + ONNX/imgly workers precisam de inline/eval/blob.
@@ -31,6 +45,7 @@ const securityHeaders = createMiddleware().server(async ({ next }) => {
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
     "x-frame-options": "SAMEORIGIN",
+    "x-robots-tag": "noindex, nofollow, noarchive, nosnippet, noimageindex",
     "x-dns-prefetch-control": "off",
     "x-permitted-cross-domain-policies": "none",
     "cross-origin-opener-policy": "same-origin",

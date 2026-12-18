@@ -34,6 +34,30 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
       },
+      {
+        name: "robots",
+        content: "noindex, nofollow, noarchive, nosnippet, noimageindex",
+      },
+      {
+        name: "googlebot",
+        content: "noindex, nofollow, noarchive, nosnippet, noimageindex",
+      },
+      {
+        name: "GPTBot",
+        content: "noindex, nofollow",
+      },
+      {
+        name: "Google-Extended",
+        content: "noindex, nofollow",
+      },
+      {
+        name: "ClaudeBot",
+        content: "noindex, nofollow",
+      },
+      {
+        name: "CCBot",
+        content: "noindex, nofollow",
+      },
       { title: "DTFLEXPRO" },
       {
         name: "description",

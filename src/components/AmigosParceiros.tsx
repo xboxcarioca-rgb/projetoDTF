@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, MapPin, MessageCircle, Plus, Trash2, Users } from "lucide-react";
+import brazilMap from "@svg-maps/brazil";
+import { ArrowLeft, MapPin, MessageCircle, Minus, Plus, RotateCcw, Trash2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -14,37 +15,39 @@ export interface DtfPartner {
   isDefault?: boolean;
 }
 
+type Region = "Todos" | "Norte" | "Nordeste" | "Centro-Oeste" | "Sudeste" | "Sul";
+
 const STORAGE_KEY = "dtflexpro_amigos_parceiros_v1";
 
-const BRAZIL_STATES: { uf: string; name: string; col: number; row: number }[] = [
-  { uf: "RR", name: "Roraima", col: 2, row: 0 },
-  { uf: "AP", name: "Amapá", col: 4, row: 0 },
-  { uf: "AM", name: "Amazonas", col: 1, row: 1 },
-  { uf: "PA", name: "Pará", col: 3, row: 1 },
-  { uf: "MA", name: "Maranhão", col: 5, row: 1 },
-  { uf: "CE", name: "Ceará", col: 6, row: 1 },
-  { uf: "RN", name: "Rio Grande do Norte", col: 7, row: 1 },
-  { uf: "AC", name: "Acre", col: 0, row: 2 },
-  { uf: "RO", name: "Rondônia", col: 1, row: 2 },
-  { uf: "TO", name: "Tocantins", col: 4, row: 2 },
-  { uf: "PI", name: "Piauí", col: 5, row: 2 },
-  { uf: "PB", name: "Paraíba", col: 7, row: 2 },
-  { uf: "PE", name: "Pernambuco", col: 6, row: 2 },
-  { uf: "MT", name: "Mato Grosso", col: 2, row: 3 },
-  { uf: "GO", name: "Goiás", col: 3, row: 3 },
-  { uf: "DF", name: "Distrito Federal", col: 4, row: 3 },
-  { uf: "BA", name: "Bahia", col: 5, row: 3 },
-  { uf: "AL", name: "Alagoas", col: 7, row: 3 },
-  { uf: "SE", name: "Sergipe", col: 6, row: 3 },
-  { uf: "MS", name: "Mato Grosso do Sul", col: 2, row: 4 },
-  { uf: "MG", name: "Minas Gerais", col: 4, row: 4 },
-  { uf: "ES", name: "Espírito Santo", col: 5, row: 4 },
-  { uf: "SP", name: "São Paulo", col: 3, row: 5 },
-  { uf: "RJ", name: "Rio de Janeiro", col: 4, row: 5 },
-  { uf: "PR", name: "Paraná", col: 2, row: 6 },
-  { uf: "SC", name: "Santa Catarina", col: 3, row: 6 },
-  { uf: "RS", name: "Rio Grande do Sul", col: 2, row: 7 },
-];
+const STATE_META: Record<string, { name: string; region: Exclude<Region, "Todos">; cx: number; cy: number }> = {
+  AC: { name: "Acre", region: "Norte", cx: 70, cy: 235 },
+  AL: { name: "Alagoas", region: "Nordeste", cx: 575, cy: 230 },
+  AP: { name: "Amapá", region: "Norte", cx: 345, cy: 65 },
+  AM: { name: "Amazonas", region: "Norte", cx: 165, cy: 145 },
+  BA: { name: "Bahia", region: "Nordeste", cx: 495, cy: 280 },
+  CE: { name: "Ceará", region: "Nordeste", cx: 540, cy: 165 },
+  DF: { name: "Distrito Federal", region: "Centro-Oeste", cx: 408, cy: 330 },
+  ES: { name: "Espírito Santo", region: "Sudeste", cx: 512, cy: 392 },
+  GO: { name: "Goiás", region: "Centro-Oeste", cx: 375, cy: 345 },
+  MA: { name: "Maranhão", region: "Nordeste", cx: 455, cy: 165 },
+  MT: { name: "Mato Grosso", region: "Centro-Oeste", cx: 280, cy: 295 },
+  MS: { name: "Mato Grosso do Sul", region: "Centro-Oeste", cx: 295, cy: 405 },
+  MG: { name: "Minas Gerais", region: "Sudeste", cx: 455, cy: 380 },
+  PA: { name: "Pará", region: "Norte", cx: 335, cy: 155 },
+  PB: { name: "Paraíba", region: "Nordeste", cx: 585, cy: 196 },
+  PR: { name: "Paraná", region: "Sul", cx: 345, cy: 478 },
+  PE: { name: "Pernambuco", region: "Nordeste", cx: 565, cy: 213 },
+  PI: { name: "Piauí", region: "Nordeste", cx: 490, cy: 200 },
+  RJ: { name: "Rio de Janeiro", region: "Sudeste", cx: 472, cy: 440 },
+  RN: { name: "Rio Grande do Norte", region: "Nordeste", cx: 585, cy: 173 },
+  RS: { name: "Rio Grande do Sul", region: "Sul", cx: 315, cy: 565 },
+  RO: { name: "Rondônia", region: "Norte", cx: 155, cy: 265 },
+  RR: { name: "Roraima", region: "Norte", cx: 210, cy: 50 },
+  SC: { name: "Santa Catarina", region: "Sul", cx: 360, cy: 515 },
+  SP: { name: "São Paulo", region: "Sudeste", cx: 390, cy: 440 },
+  SE: { name: "Sergipe", region: "Nordeste", cx: 560, cy: 248 },
+  TO: { name: "Tocantins", region: "Norte", cx: 405, cy: 235 },
+};
 
 const INITIAL_PARTNERS: DtfPartner[] = [
   {
@@ -62,7 +65,7 @@ const INITIAL_PARTNERS: DtfPartner[] = [
     whatsapp: "5521999990001",
     state: "RJ",
     city: "Rio de Janeiro",
-    services: "DTF Têxtil, Camisetas personalizadas, Estampas",
+    services: "DTF Têxtil, Camisetas personalizadas",
     isDefault: true,
   },
   {
@@ -71,7 +74,7 @@ const INITIAL_PARTNERS: DtfPartner[] = [
     whatsapp: "5531999990002",
     state: "MG",
     city: "Belo Horizonte",
-    services: "Impressão DTF e UV DTF, Atacado e varejo",
+    services: "Impressão DTF e UV DTF",
     isDefault: true,
   },
   {
@@ -80,7 +83,7 @@ const INITIAL_PARTNERS: DtfPartner[] = [
     whatsapp: "5571999990003",
     state: "BA",
     city: "Salvador",
-    services: "DTF Metro corrido, Recorte e aplicação",
+    services: "DTF Metro corrido e aplicação",
     isDefault: true,
   },
   {
@@ -89,7 +92,7 @@ const INITIAL_PARTNERS: DtfPartner[] = [
     whatsapp: "5541999990004",
     state: "PR",
     city: "Curitiba",
-    services: "DTF Profissional, Uniformes e brindes",
+    services: "DTF Profissional e uniformes",
     isDefault: true,
   },
 ];
@@ -103,6 +106,9 @@ function cleanPhone(raw: string): string {
 export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
   const [partners, setPartners] = useState<DtfPartner[]>(INITIAL_PARTNERS);
   const [selectedUf, setSelectedUf] = useState<string>("SP");
+  const [selectedCity, setSelectedCity] = useState<string>("Todas");
+  const [regionFilter, setRegionFilter] = useState<Region>("Todos");
+  const [zoom, setZoom] = useState<number>(1);
   const [showForm, setShowForm] = useState(false);
 
   const [company, setCompany] = useState("");
@@ -130,7 +136,7 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
     } catch {}
   };
 
-  const countByState = useMemo(() => {
+  const partnersByState = useMemo(() => {
     const map = new Map<string, DtfPartner[]>();
     for (const p of partners) {
       const arr = map.get(p.state) || [];
@@ -140,8 +146,26 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
     return map;
   }, [partners]);
 
-  const activeList = countByState.get(selectedUf) || [];
-  const selectedStateInfo = BRAZIL_STATES.find((s) => s.uf === selectedUf);
+  const statePartners = partnersByState.get(selectedUf) || [];
+  const availableCities = useMemo(() => {
+    const set = new Set<string>();
+    for (const p of statePartners) {
+      if (p.city) set.add(p.city);
+    }
+    return Array.from(set).sort();
+  }, [statePartners]);
+
+  const filteredPartners =
+    selectedCity === "Todas"
+      ? statePartners
+      : statePartners.filter((p) => p.city === selectedCity);
+
+  const selectedMeta = STATE_META[selectedUf];
+
+  function handleSelectState(uf: string) {
+    setSelectedUf(uf);
+    setSelectedCity("Todas");
+  }
 
   function handleRegister(e: React.FormEvent) {
     e.preventDefault();
@@ -155,12 +179,13 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
       company: company.trim(),
       whatsapp: digits,
       state: stateUf,
-      city: city.trim() || stateUf,
+      city: city.trim() || STATE_META[stateUf]?.name || stateUf,
       services: services.trim(),
     };
     const next = [created, ...partners];
     persist(next);
     setSelectedUf(stateUf);
+    setSelectedCity("Todas");
     setCompany("");
     setWhatsapp("");
     setCity("");
@@ -170,43 +195,72 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
   }
 
   function handleRemove(id: string) {
-    const next = partners.filter((p) => p.id !== id);
-    persist(next);
+    persist(partners.filter((p) => p.id !== id));
   }
 
   const content = (
-    <section id="amigos-parceiros" className="py-12 sm:py-16">
+    <section
+      id="amigos-parceiros"
+      className="relative overflow-hidden border-b border-border/60 py-14"
+      style={{
+        backgroundColor: "#060608",
+        backgroundImage:
+          "radial-gradient(circle at 50% 42%, rgba(234, 1, 26, 0.14), transparent 58%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+        backgroundSize: "100% 100%, 36px 36px, 36px 36px",
+      }}
+    >
       <div className="mx-auto max-w-6xl px-4">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand">
-              <Users className="h-3.5 w-3.5" />
-              Amigos Parceiros
-            </div>
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Mapa de Parceiros DTF pelo Brasil
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-              Clique em um estado pulsando no mapa para falar direto no WhatsApp com empresas DTF parceiras, ou cadastre sua própria empresa gratuitamente.
-            </p>
+        {/* Header */}
+        <div className="mb-8 text-center">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#ea011a]/40 bg-[#ea011a]/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-[#ff4d5a]">
+            <Users className="h-3.5 w-3.5" />
+            Amigos Parceiros
           </div>
+          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            MAPA DE <span className="text-[#ea011a]">PARCEIROS</span> - BRASIL
+          </h2>
+          <p className="mt-2 text-sm text-zinc-400">
+            Clique no estado no mapa para ver os parceiros cadastrados e chamar direto no WhatsApp
+          </p>
+        </div>
+
+        {/* Region Filters + Register CTA */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(["Todos", "Sudeste", "Sul", "Nordeste", "Centro-Oeste", "Norte"] as Region[]).map((reg) => (
+              <button
+                key={reg}
+                type="button"
+                onClick={() => setRegionFilter(reg)}
+                className={`rounded-md border px-3 py-1.5 text-xs font-medium transition ${
+                  regionFilter === reg
+                    ? "border-[#ea011a] bg-[#ea011a] text-white"
+                    : "border-white/10 bg-black/50 text-zinc-300 hover:border-white/30"
+                }`}
+              >
+                {reg}
+              </button>
+            ))}
+          </div>
+
           <Button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="gap-2 bg-brand font-semibold text-white hover:bg-brand/90"
+            className="gap-2 bg-[#ea011a] font-semibold text-white hover:bg-[#c80015]"
           >
             <Plus className="h-4 w-4" />
             {showForm ? "Fechar cadastro" : "Cadastrar minha empresa DTF"}
           </Button>
         </div>
 
+        {/* Partner Registration Form */}
         {showForm && (
           <form
             onSubmit={handleRegister}
-            className="mb-8 grid gap-3 rounded-xl border border-border bg-card p-5 shadow-lg sm:grid-cols-2 lg:grid-cols-5"
+            className="mb-8 grid gap-3 rounded-xl border border-[#ea011a]/30 bg-black/80 p-5 shadow-2xl backdrop-blur sm:grid-cols-2 lg:grid-cols-5"
           >
-            <div className="lg:col-span-1">
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Empresa DTF *</label>
+            <div>
+              <label className="mb-1 block text-xs text-zinc-400">Empresa DTF *</label>
               <Input
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
@@ -215,7 +269,7 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">WhatsApp (com DDD) *</label>
+              <label className="mb-1 block text-xs text-zinc-400">WhatsApp (com DDD) *</label>
               <Input
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
@@ -224,21 +278,21 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Estado (UF) *</label>
+              <label className="mb-1 block text-xs text-zinc-400">Estado (UF) *</label>
               <select
                 value={stateUf}
                 onChange={(e) => setStateUf(e.target.value)}
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground"
               >
-                {BRAZIL_STATES.map((s) => (
-                  <option key={s.uf} value={s.uf}>
-                    {s.uf} — {s.name}
+                {Object.entries(STATE_META).map(([uf, info]) => (
+                  <option key={uf} value={uf}>
+                    {uf} — {info.name}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Cidade</label>
+              <label className="mb-1 block text-xs text-zinc-400">Cidade</label>
               <Input
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
@@ -246,7 +300,7 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-muted-foreground">Serviços DTF *</label>
+              <label className="mb-1 block text-xs text-zinc-400">Serviços DTF *</label>
               <Input
                 value={services}
                 onChange={(e) => setServices(e.target.value)}
@@ -262,137 +316,212 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
           </form>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-          {/* Interactive Pulsing Brazil Map */}
-          <div className="rounded-xl border border-border bg-card/80 p-5">
-            <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5 font-medium text-foreground">
-                <MapPin className="h-4 w-4 text-brand" />
-                Brasil · {partners.length} {partners.length === 1 ? "parceiro ativo" : "parceiros ativos"}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-[#25D366]" />
-                Estado com parceiros
-              </span>
-            </div>
-
-            <div
-              className="mx-auto grid max-w-[440px] grid-cols-8 gap-1.5 py-2"
-              role="region"
-              aria-label="Mapa de estados Amigos Parceiros"
+        {/* Interactive Glowing Red Brazil Map */}
+        <div className="relative flex min-h-[440px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/50 p-4">
+          {/* Zoom Controls */}
+          <div className="absolute left-4 top-4 z-10 flex flex-col gap-1.5">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(1.6, +(z + 0.15).toFixed(2)))}
+              className="flex h-8 w-8 items-center justify-center rounded border border-white/15 bg-black/80 text-zinc-200 hover:border-[#ea011a]"
+              title="Aumentar zoom"
             >
-              {BRAZIL_STATES.map((st) => {
-                const count = countByState.get(st.uf)?.length || 0;
-                const hasPartners = count > 0;
-                const isSelected = selectedUf === st.uf;
+              <Plus className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(0.85, +(z - 0.15).toFixed(2)))}
+              className="flex h-8 w-8 items-center justify-center rounded border border-white/15 bg-black/80 text-zinc-200 hover:border-[#ea011a]"
+              title="Diminuir zoom"
+            >
+              <Minus className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom(1)}
+              className="flex h-8 w-8 items-center justify-center rounded border border-white/15 bg-black/80 text-zinc-200 hover:border-[#ea011a]"
+              title="Resetar zoom"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div
+            className="w-full max-w-[520px] transition-transform duration-200"
+            style={{ transform: `scale(${zoom})` }}
+          >
+            <svg
+              viewBox={brazilMap.viewBox}
+              className="h-auto w-full select-none"
+              style={{ filter: "drop-shadow(0 0 18px rgba(234, 1, 26, 0.35))" }}
+              role="img"
+              aria-label="Mapa do Brasil Amigos Parceiros"
+            >
+              {brazilMap.locations.map((loc: { id: string; name: string; path: string }) => {
+                const uf = loc.id.toUpperCase();
+                const meta = STATE_META[uf];
+                const matchesRegion = regionFilter === "Todos" || meta?.region === regionFilter;
+                const count = partnersByState.get(uf)?.length || 0;
+                const isSelected = selectedUf === uf;
+
                 return (
-                  <button
-                    key={st.uf}
-                    type="button"
-                    onClick={() => setSelectedUf(st.uf)}
-                    title={`${st.name} (${count} parceiro${count === 1 ? "" : "s"})`}
-                    style={{ gridColumnStart: st.col + 1, gridRowStart: st.row + 1 }}
-                    className={`relative flex h-10 flex-col items-center justify-center rounded-md border text-[11px] font-semibold transition-all ${
-                      isSelected
-                        ? "border-brand bg-brand text-white shadow-lg scale-105 z-10"
-                        : hasPartners
-                          ? "border-[#25D366]/60 bg-[#25D366]/15 text-foreground hover:border-[#25D366]"
-                          : "border-border/60 bg-secondary/40 text-muted-foreground hover:border-border"
-                    }`}
+                  <g
+                    key={uf}
+                    onClick={() => handleSelectState(uf)}
+                    className="cursor-pointer transition-opacity"
+                    style={{ opacity: matchesRegion ? 1 : 0.22 }}
                   >
-                    {hasPartners && (
-                      <span className="pointer-events-none absolute -right-1 -top-1 flex h-3 w-3">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
-                        <span className="relative inline-flex h-3 w-3 rounded-full bg-[#25D366]" />
-                      </span>
+                    <path
+                      d={loc.path}
+                      fill={
+                        isSelected
+                          ? "rgba(234, 1, 26, 0.55)"
+                          : count > 0
+                            ? "rgba(234, 1, 26, 0.24)"
+                            : "rgba(35, 8, 12, 0.55)"
+                      }
+                      stroke={isSelected ? "#ff4d5a" : "#ea011a"}
+                      strokeWidth={isSelected ? 1.8 : 0.9}
+                    />
+                    {meta && (
+                      <>
+                        <text
+                          x={meta.cx}
+                          y={meta.cy}
+                          textAnchor="middle"
+                          dominantBaseline="central"
+                          fill="#f5f5f5"
+                          fontSize="11"
+                          fontWeight="600"
+                          className="pointer-events-none"
+                        >
+                          {uf}
+                        </text>
+                        {count > 0 && (
+                          <g className="pointer-events-none">
+                            <circle cx={meta.cx + 12} cy={meta.cy - 9} r="6" fill="#ea011a" opacity="0.45">
+                              <animate attributeName="r" values="4;11;4" dur="1.8s" repeatCount="indefinite" />
+                              <animate attributeName="opacity" values="0.75;0;0.75" dur="1.8s" repeatCount="indefinite" />
+                            </circle>
+                            <circle cx={meta.cx + 12} cy={meta.cy - 9} r="3.5" fill="#ff3b4e" stroke="#ffffff" strokeWidth="0.8" />
+                          </g>
+                        )}
+                      </>
                     )}
-                    <span>{st.uf}</span>
-                    {hasPartners && <span className="text-[9px] leading-none opacity-85">{count}</span>}
-                  </button>
+                  </g>
                 );
               })}
+            </svg>
+          </div>
+        </div>
+
+        {/* Below the Map: State & City Filter + Partner Contact Cards */}
+        <div className="mt-6 rounded-xl border border-white/10 bg-black/75 p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div className="flex items-center gap-2">
+              <MapPin className="h-5 w-5 text-[#ea011a]" />
+              <div>
+                <h3 className="text-lg font-semibold text-white">
+                  {selectedMeta?.name || selectedUf} ({selectedUf})
+                </h3>
+                <p className="text-xs text-zinc-400">
+                  Selecione o estado e a cidade para ver os contatos cadastrados
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Escolher Estado"
+                value={selectedUf}
+                onChange={(e) => handleSelectState(e.target.value)}
+                className="h-9 rounded-md border border-white/15 bg-zinc-950 px-3 text-sm text-zinc-100"
+              >
+                {Object.entries(STATE_META).map(([uf, info]) => (
+                  <option key={uf} value={uf}>
+                    {uf} — {info.name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Escolher Cidade"
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
+                className="h-9 rounded-md border border-white/15 bg-zinc-950 px-3 text-sm text-zinc-100"
+              >
+                <option value="Todas">Todas as cidades</option>
+                {availableCities.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
-          {/* Selected State Contacts List */}
-          <div className="rounded-xl border border-border bg-card/80 p-5">
-            <div className="mb-4 flex items-center justify-between border-b border-border pb-3">
-              <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-brand">
-                  Estado selecionado
-                </div>
-                <h3 className="text-lg font-semibold text-foreground">
-                  {selectedStateInfo?.name} ({selectedUf})
-                </h3>
-              </div>
-              <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-                {activeList.length} {activeList.length === 1 ? "empresa" : "empresas"}
-              </span>
+          {filteredPartners.length === 0 ? (
+            <div className="py-6 text-center">
+              <p className="text-sm text-zinc-400">
+                Nenhum parceiro cadastrado em <strong className="text-white">{selectedMeta?.name}</strong> ainda.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-3 border-[#ea011a]/50 text-white hover:bg-[#ea011a]/20"
+                onClick={() => {
+                  setStateUf(selectedUf);
+                  setShowForm(true);
+                }}
+              >
+                Cadastrar empresa em {selectedUf}
+              </Button>
             </div>
-
-            {activeList.length === 0 ? (
-              <div className="py-8 text-center">
-                <p className="text-sm text-muted-foreground">
-                  Ainda não há parceiros cadastrados em <strong>{selectedStateInfo?.name}</strong>.
-                </p>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  className="mt-3"
-                  onClick={() => {
-                    setStateUf(selectedUf);
-                    setShowForm(true);
-                  }}
-                >
-                  Cadastrar empresa em {selectedUf}
-                </Button>
-              </div>
-            ) : (
-              <div className="flex max-h-[340px] flex-col gap-3 overflow-y-auto pr-1">
-                {activeList.map((p) => {
-                  const waText = encodeURIComponent(
-                    `Olá ${p.company}! Vi seu contato no mapa Amigos Parceiros da DTFLEXPRO e gostaria de um orçamento de DTF.`,
-                  );
-                  return (
-                    <div
-                      key={p.id}
-                      className="flex flex-col gap-2 rounded-lg border border-border/80 bg-background/70 p-3.5"
-                    >
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredPartners.map((p) => {
+                const waText = encodeURIComponent(
+                  `Olá ${p.company}! Vi seu contato no mapa Amigos Parceiros da DTFLEXPRO e gostaria de um orçamento de DTF.`,
+                );
+                return (
+                  <div
+                    key={p.id}
+                    className="flex flex-col justify-between gap-3 rounded-lg border border-white/10 bg-zinc-950/90 p-4"
+                  >
+                    <div>
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <div className="font-semibold text-foreground">{p.company}</div>
-                          <div className="text-xs text-muted-foreground">
-                            {p.city} · {p.state}
-                          </div>
-                        </div>
+                        <div className="font-semibold text-white">{p.company}</div>
                         {!p.isDefault && (
                           <button
                             type="button"
                             onClick={() => handleRemove(p.id)}
-                            className="text-muted-foreground hover:text-destructive"
+                            className="text-zinc-500 hover:text-[#ea011a]"
                             title="Remover cadastro"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
                         )}
                       </div>
-                      <p className="text-xs text-muted-foreground">{p.services}</p>
-                      <a
-                        href={`https://wa.me/${p.whatsapp}?text=${waText}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[#25D366] px-3 text-xs font-semibold text-white transition hover:bg-[#1ebe57]"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        Chamar no WhatsApp ({p.whatsapp.replace(/^55/, "")})
-                      </a>
+                      <div className="mt-0.5 text-xs text-zinc-400">
+                        {p.city} · {p.state}
+                      </div>
+                      <p className="mt-2 text-xs text-zinc-300">{p.services}</p>
                     </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+                    <a
+                      href={`https://wa.me/${p.whatsapp}?text=${waText}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[#25D366] px-3 text-xs font-semibold text-white transition hover:bg-[#1ebe57]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Chamar no WhatsApp ({p.whatsapp.replace(/^55/, "")})
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -400,14 +529,14 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
 
   if (onClose) {
     return (
-      <div className="fixed inset-0 z-[110] flex flex-col overflow-hidden bg-background">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 border-b px-2 py-2 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-4">
+      <div className="fixed inset-0 z-[110] flex flex-col overflow-hidden bg-[#060608]">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 border-b border-white/10 bg-black px-2 py-2 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-4">
           <Button variant="outline" size="sm" className="h-11 gap-1 font-semibold sm:h-9" onClick={onClose}>
             <ArrowLeft className="h-4 w-4" />
             Voltar para ferramenta
           </Button>
-          <span className="min-w-0 truncate text-right text-sm text-muted-foreground sm:text-center">
-            Amigos Parceiros · Rede DTF
+          <span className="min-w-0 truncate text-right text-sm text-zinc-400 sm:text-center">
+            Amigos Parceiros · Brasil
           </span>
           <div className="hidden w-20 sm:block" />
         </div>
