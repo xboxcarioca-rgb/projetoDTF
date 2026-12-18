@@ -46,6 +46,8 @@ const securityHeaders = createMiddleware().server(async ({ next, request }) => {
     "referrer-policy": "strict-origin-when-cross-origin",
     "x-frame-options": "SAMEORIGIN",
     "x-robots-tag": "noindex, nofollow, noarchive, nosnippet, noimageindex",
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "pragma": "no-cache",
     "x-dns-prefetch-control": "off",
     "x-permitted-cross-domain-policies": "none",
     "cross-origin-opener-policy": "same-origin",

@@ -145,7 +145,7 @@ function getResponse() {
 }
 var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 async function getStartManifest(matchedRoutes) {
-  const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-CajKyNVP.mjs");
+  const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-B7z-mzll.mjs");
   const startManifest = tsrStartManifest();
   let routes = startManifest.routes;
   routes[rootRouteId];
@@ -1771,8 +1771,8 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
   const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-    import("./router-DNovGc9p.mjs").then((n) => n.a2),
-    import("./start-Dv4vylX8.mjs"),
+    import("./router-AaAu_kgF.mjs").then((n) => n.a2),
+    import("./start-BCI-eWhb.mjs"),
     import("./empty-plugin-adapters-BFgPZ6_d.mjs")
   ]);
   return {

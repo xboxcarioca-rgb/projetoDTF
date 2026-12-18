@@ -1,5 +1,5 @@
 import { j as jsxRuntimeExports } from "./_libs/react.mjs";
-import { L as LandingPage } from "./_ssr/LandingPage-VA06gFA4.mjs";
+import { L as LandingPage } from "./_ssr/LandingPage-BuRFIcl0.mjs";
 import "./_libs/sonner.mjs";
 import "./_ssr/index.mjs";
 import "./_libs/seroval.mjs";
@@ -18,7 +18,7 @@ import "stream";
 import "crypto";
 import "node:stream";
 import "./_libs/isbot.mjs";
-import "./_ssr/router-DNovGc9p.mjs";
+import "./_ssr/router-AaAu_kgF.mjs";
 import "./_libs/use-webmcp-tool.mjs";
 import "./_libs/radix-ui__react-slot.mjs";
 import "./_libs/radix-ui__react-compose-refs.mjs";
@@ -49,7 +49,7 @@ import "./_libs/jose.mjs";
 import "./_libs/modelcontextprotocol__sdk.mjs";
 import "./_libs/modelcontextprotocol__core.mjs";
 import "./_ssr/useServerFn-DL2oePlL.mjs";
-import "./_ssr/dialog-D6zEk1TI.mjs";
+import "./_ssr/dialog-Bh94oXCk.mjs";
 import "./_libs/radix-ui__react-dialog.mjs";
 import "./_libs/radix-ui__primitive.mjs";
 import "./_libs/radix-ui__react-context.mjs";
@@ -86,7 +86,7 @@ import "./_libs/floating-ui__utils.mjs";
 import "./_libs/radix-ui__react-arrow.mjs";
 import "./_libs/radix-ui__react-use-size.mjs";
 import "./_libs/@radix-ui/react-visually-hidden+[...].mjs";
-const SplitNotFoundComponent = () => /* @__PURE__ */ jsxRuntimeExports.jsx(LandingPage, {});
+const SplitErrorComponent = () => /* @__PURE__ */ jsxRuntimeExports.jsx(LandingPage, {});
 export {
-  SplitNotFoundComponent as notFoundComponent
+  SplitErrorComponent as errorComponent
 };
