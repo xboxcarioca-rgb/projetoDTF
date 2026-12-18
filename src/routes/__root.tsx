@@ -102,9 +102,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `
               @media print { html, body { display: none !important; visibility: hidden !important; background: #000 !important; } }
-              html, body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-              input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
-              img, video, canvas { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
+              html, body { -webkit-touch-callout: none; }
+              img, video, canvas { -webkit-user-drag: none; user-select: none; }
             `,
           }}
         />
@@ -120,7 +119,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
                   var block = function(e){ e.preventDefault(); };
                   document.addEventListener('contextmenu', block);
                   document.addEventListener('dragstart', block);
-                  document.addEventListener('selectstart', function(e){ if (!isEditable(e.target)) e.preventDefault(); });
                   document.addEventListener('copy', function(e){ if (!isEditable(e.target)) e.preventDefault(); });
                   document.addEventListener('cut', function(e){ if (!isEditable(e.target)) e.preventDefault(); });
                   document.addEventListener('keydown', function(e){
@@ -130,12 +128,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
                     if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i','I','j','J','c','C'].indexOf(k) !== -1) { e.preventDefault(); return; }
                     if ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 'P' || k === 's' || k === 'S' || k === 'u' || k === 'U')) { e.preventDefault(); return; }
                   }, true);
-                  var hideScreen = function(){ document.documentElement.style.filter = 'blur(24px)'; };
-                  var showScreen = function(){ document.documentElement.style.filter = ''; };
-                  document.addEventListener('visibilitychange', function(){ document.hidden ? hideScreen() : showScreen(); });
-                  window.addEventListener('blur', hideScreen);
-                  window.addEventListener('focus', showScreen);
-                  window.addEventListener('pagehide', hideScreen);
                   window.addEventListener('beforeprint', function(){ document.body.style.visibility='hidden'; });
                   window.addEventListener('afterprint', function(){ document.body.style.visibility=''; });
                 } catch(_) {}

@@ -6,7 +6,7 @@ import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 // Mantém o layout intacto — apenas endurece o browser contra XSS, clickjacking,
 // sniffing de MIME, vazamento de referrer e captura por origens externas.
 const AI_SCRAPER_UA_PATTERN =
-  /\b(GPTBot|ChatGPT-User|OAI-SearchBot|Google-Extended|ClaudeBot|anthropic-ai|CCBot|Bytespider|PerplexityBot|Meta-ExternalAgent|Amazonbot|cohere-ai|Diffbot|ImagesiftBot|Omgilibot)\b/i;
+  /\b(GPTBot|ChatGPT-User|OAI-SearchBot|Google-Extended|ClaudeBot|anthropic-ai|CCBot|Bytespider|PerplexityBot|Meta-ExternalAgent|Amazonbot|cohere-ai|Diffbot|ImagesiftBot|Omgilibot|curl|wget|python-requests|python-urllib|httpx|aiohttp|Go-http-client|libwww-perl|Scrapy|HTTrack|SiteSucker|WebCopier)\b/i;
 
 const securityHeaders = createMiddleware().server(async ({ next, request }) => {
   const userAgent = request?.headers?.get("user-agent") ?? "";
