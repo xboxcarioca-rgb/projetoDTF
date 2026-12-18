@@ -1,14 +1,14 @@
 import { j as jsxRuntimeExports, r as reactExports } from "../_libs/react.mjs";
 import { L as Link, C as ClientOnly } from "../_libs/tanstack__react-router.mjs";
-import { B as Button, I as Input, C as Card, a as featureItems, b as proofBadge, t as testimonialItems, s as steps, p as pricingOptions, f as faqItems, r as registerTrialAccess, L as Label, c as cn } from "./router-CiGpnuHW.mjs";
+import { B as Button, I as Input, C as Card, a as featureItems, b as proofBadge, t as testimonialItems, s as steps, p as pricingOptions, f as faqItems, r as registerTrialAccess, L as Label, c as cn } from "./router-Di7z_eUO.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-Dyyb9eTT.mjs";
+import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-JEgazDIX.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
 import { b as brazilMap } from "../_libs/svg-maps__brazil.mjs";
 import { R as Root2, I as Item, H as Header$1, T as Trigger2, C as Content2 } from "../_libs/radix-ui__react-accordion.mjs";
 import { P as Provider, R as Root3, T as Trigger, a as Portal, C as Content2$1 } from "../_libs/radix-ui__react-tooltip.mjs";
-import { S as Shirt, M as MessageCircle, U as Users, G as Gift, A as ArrowUpRight, P as Play, a as ArrowDown, Z as Zap, b as Plus, c as Minus, R as RotateCcw, d as MapPin, T as Trash2, e as ArrowLeft, C as ChevronRight, F as Flame, f as Palette, g as FolderSearch2, h as ChartColumn, i as FileStack, I as Image, B as Boxes, j as Calculator, k as Printer, l as Save, m as Shield, n as Package, o as SlidersHorizontal, p as Star, D as Download, q as Upload, r as ArrowRight, s as MessageCircleMore, t as CircleCheck, L as LoaderCircle, u as ChevronDown } from "../_libs/lucide-react.mjs";
+import { M as MapPin, S as Shirt, a as MessageCircle, U as Users, G as Gift, A as ArrowUpRight, P as Play, b as ArrowDown, Z as Zap, c as Plus, d as Minus, R as RotateCcw, T as Trash2, e as ArrowLeft, C as ChevronRight, F as Flame, f as Palette, g as FolderSearch2, h as ChartColumn, i as FileStack, I as Image, B as Boxes, j as Calculator, k as Printer, l as Save, m as Shield, n as Package, o as SlidersHorizontal, p as Star, D as Download, q as Upload, r as ArrowRight, s as MessageCircleMore, t as CircleCheck, L as LoaderCircle, u as ChevronDown } from "../_libs/lucide-react.mjs";
 function Footer() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { className: "mx-auto max-w-7xl px-6 py-10", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col gap-6 border-t border-border/60 pt-8 md:flex-row md:items-center md:justify-between", children: [
@@ -165,6 +165,19 @@ function Header({ affiliateMode = false } = {}) {
       }
     ),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex shrink-0 items-center gap-1.5 sm:gap-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(
+        Button,
+        {
+          size: "icon",
+          variant: "secondary",
+          className: "size-11 sm:h-9 sm:w-auto sm:px-3",
+          onClick: () => document.getElementById("amigos-parceiros")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+          children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(MapPin, { className: "h-4 w-4 text-[#ea011a]" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "hidden sm:inline", children: "Amigos Parceiros" })
+          ]
+        }
+      ),
       /* @__PURE__ */ jsxRuntimeExports.jsxs(
         Button,
         {

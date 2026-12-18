@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Users, MessageCircle, Shirt, Gift } from "lucide-react";
+import { ArrowUpRight, Users, MessageCircle, Shirt, Gift, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { TrialSignupDialog } from "@/components/landing/TrialSignupDialog";
@@ -21,6 +21,18 @@ export function Header({ affiliateMode = false }: { affiliateMode?: boolean } = 
         </Link>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <Button
+            size="icon"
+            variant="secondary"
+            className="size-11 sm:h-9 sm:w-auto sm:px-3"
+            onClick={() =>
+              document.getElementById("amigos-parceiros")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }
+          >
+            <MapPin className="h-4 w-4 text-[#ea011a]" />
+            <span className="hidden sm:inline">Amigos Parceiros</span>
+          </Button>
+
           <Button
             size="icon"
             variant="secondary"

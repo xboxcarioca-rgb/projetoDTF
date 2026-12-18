@@ -1,5 +1,5 @@
 import { r as reactExports, j as jsxRuntimeExports } from "./_libs/react.mjs";
-import { a0 as Route$6, C as Card, B as Button, a1 as oauthApi } from "./_ssr/router-CiGpnuHW.mjs";
+import { a0 as Route$6, C as Card, B as Button, a1 as oauthApi } from "./_ssr/router-Di7z_eUO.mjs";
 import "./_libs/sonner.mjs";
 import "./_ssr/index.mjs";
 import "./_libs/seroval.mjs";
