@@ -1,6 +1,6 @@
 import { j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
-import { B as Button } from "./router-CHn9GKT2.mjs";
+import { B as Button } from "./router-CiGpnuHW.mjs";
 import "../_libs/sonner.mjs";
 import "./index.mjs";
 import "../_libs/seroval.mjs";

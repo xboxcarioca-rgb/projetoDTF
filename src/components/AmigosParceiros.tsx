@@ -348,11 +348,11 @@ export function AmigosParceiros({ onClose }: { onClose?: () => void }) {
 
           <div
             className="w-full max-w-[520px] transition-transform duration-200"
-            style={{ transform: `scale(${zoom})` }}
+            style={{ transform: `scale(${zoom})`, aspectRatio: "613 / 639" }}
           >
             <svg
               viewBox={brazilMap.viewBox}
-              className="h-auto w-full select-none"
+              className="block h-full w-full min-h-[300px] select-none"
               style={{ filter: "drop-shadow(0 0 18px rgba(234, 1, 26, 0.35))" }}
               role="img"
               aria-label="Mapa do Brasil Amigos Parceiros"

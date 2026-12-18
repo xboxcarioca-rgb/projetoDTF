@@ -1,14 +1,14 @@
 import { j as jsxRuntimeExports, r as reactExports } from "../_libs/react.mjs";
 import { L as Link, C as ClientOnly } from "../_libs/tanstack__react-router.mjs";
-import { B as Button, I as Input, C as Card, a as featureItems, b as proofBadge, t as testimonialItems, s as steps, p as pricingOptions, f as faqItems, r as registerTrialAccess, L as Label, c as cn } from "./router-CHn9GKT2.mjs";
+import { B as Button, I as Input, C as Card, a as featureItems, b as proofBadge, t as testimonialItems, s as steps, p as pricingOptions, f as faqItems, r as registerTrialAccess, L as Label, c as cn } from "./router-CiGpnuHW.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-98OK8F40.mjs";
+import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-Dyyb9eTT.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
 import { b as brazilMap } from "../_libs/svg-maps__brazil.mjs";
 import { R as Root2, I as Item, H as Header$1, T as Trigger2, C as Content2 } from "../_libs/radix-ui__react-accordion.mjs";
 import { P as Provider, R as Root3, T as Trigger, a as Portal, C as Content2$1 } from "../_libs/radix-ui__react-tooltip.mjs";
-import { S as Shirt, M as MessageCircle, U as Users, G as Gift, A as ArrowUpRight, P as Play, a as ArrowDown, b as Plus, c as Minus, R as RotateCcw, d as MapPin, T as Trash2, e as ArrowLeft, C as ChevronRight, F as Flame, f as Palette, g as FolderSearch2, h as ChartColumn, i as FileStack, I as Image, B as Boxes, j as Calculator, k as Printer, l as Save, m as Shield, n as Package, o as SlidersHorizontal, Z as Zap, p as Star, D as Download, q as Upload, r as ArrowRight, s as MessageCircleMore, t as CircleCheck, L as LoaderCircle, u as ChevronDown } from "../_libs/lucide-react.mjs";
+import { S as Shirt, M as MessageCircle, U as Users, G as Gift, A as ArrowUpRight, P as Play, a as ArrowDown, Z as Zap, b as Plus, c as Minus, R as RotateCcw, d as MapPin, T as Trash2, e as ArrowLeft, C as ChevronRight, F as Flame, f as Palette, g as FolderSearch2, h as ChartColumn, i as FileStack, I as Image, B as Boxes, j as Calculator, k as Printer, l as Save, m as Shield, n as Package, o as SlidersHorizontal, p as Star, D as Download, q as Upload, r as ArrowRight, s as MessageCircleMore, t as CircleCheck, L as LoaderCircle, u as ChevronDown } from "../_libs/lucide-react.mjs";
 function Footer() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("footer", { className: "mx-auto max-w-7xl px-6 py-10", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col gap-6 border-t border-border/60 pt-8 md:flex-row md:items-center md:justify-between", children: [
@@ -431,6 +431,52 @@ function Hero() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2", children: slides.map((_, i) => /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", "aria-label": `Ver imagem ${i + 1}`, onClick: () => setActive(i), className: `h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-6 bg-primary" : "w-1.5 bg-foreground/40 hover:bg-foreground/70"}` }, i)) })
   ] });
 }
+const url = "/__l5e/assets-v1/b8387222-2f51-4617-a34a-1d608c3165ad/hero-video.mp4";
+const heroVideo = {
+  url
+};
+function VideoDemo() {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "relative border-y border-border/60 bg-background py-14 sm:py-20", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto]", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-xl space-y-5", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-primary", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "h-4 w-4" }),
+        " Demonstração"
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "text-3xl leading-tight sm:text-5xl", children: "Veja o halftone em ação" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "max-w-md text-base leading-7 text-foreground/80", children: "Assista à ferramenta transformando uma imagem comum em arte pronta para impressão DTF — direto no navegador, sem instalar nada." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Processamento em segundos" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-accent", children: "300 DPI" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Sem software pesado" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative mx-auto w-full max-w-xs sm:max-w-sm", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute -inset-3 rounded-2xl border border-primary/40 opacity-60" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("article", { className: "relative overflow-hidden rounded-xl border border-border/70 bg-card shadow-[var(--shadow-panel)]", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-3 border-b border-border/60 px-4 py-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground", children: "Vídeo real" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5 rounded-full bg-primary/15 px-2.5 py-1 text-[11px] font-bold text-primary", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-3 w-3 fill-current" }),
+            " Halftone"
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "aspect-[9/16] max-h-[520px] w-full bg-black", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "video",
+          {
+            src: heroVideo.url,
+            autoPlay: true,
+            loop: true,
+            muted: true,
+            playsInline: true,
+            controls: true,
+            preload: "metadata",
+            className: "h-full w-full object-cover object-center"
+          }
+        ) })
+      ] })
+    ] })
+  ] }) });
+}
 const STORAGE_KEY = "dtflexpro_amigos_parceiros_v1";
 const STATE_META = {
   AC: { name: "Acre", region: "Norte", cx: 70, cy: 235 },
@@ -753,12 +799,12 @@ function AmigosParceiros({ onClose }) {
             "div",
             {
               className: "w-full max-w-[520px] transition-transform duration-200",
-              style: { transform: `scale(${zoom})` },
+              style: { transform: `scale(${zoom})`, aspectRatio: "613 / 639" },
               children: /* @__PURE__ */ jsxRuntimeExports.jsx(
                 "svg",
                 {
                   viewBox: brazilMap.viewBox,
-                  className: "h-auto w-full select-none",
+                  className: "block h-full w-full min-h-[300px] select-none",
                   style: { filter: "drop-shadow(0 0 18px rgba(234, 1, 26, 0.35))" },
                   role: "img",
                   "aria-label": "Mapa do Brasil Amigos Parceiros",
@@ -1139,10 +1185,10 @@ function Pricing({ affiliateMode = false } = {}) {
   function handleCheckout() {
     const opened = window.open(KIWIFY_LINKS[effectiveBilling], "_blank", "noopener,noreferrer");
     if (!opened) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("comprou", "1");
-    url.hash = "precos";
-    window.location.assign(url.toString());
+    const url2 = new URL(window.location.href);
+    url2.searchParams.set("comprou", "1");
+    url2.hash = "precos";
+    window.location.assign(url2.toString());
     window.location.reload();
   }
   return /* @__PURE__ */ jsxRuntimeExports.jsx("section", { id: "precos", className: "border-b border-border/60 scroll-mt-24", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-7xl px-6 py-16", children: [
@@ -1352,6 +1398,7 @@ function LandingPage({
   return /* @__PURE__ */ jsxRuntimeExports.jsx("main", { className: "relative min-h-screen overflow-hidden bg-background text-foreground", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative z-10", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(Header, { affiliateMode }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(Hero, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(VideoDemo, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(AmigosParceiros, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(PrintCatalog, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(MarketingPitch, {}),

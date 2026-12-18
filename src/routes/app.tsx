@@ -31,7 +31,7 @@ const DTFBusinessManager = lazy(() => import("@/components/DTFBusinessManager"))
 const BatchCatalogStudio = lazy(() => import("@/components/BatchCatalogStudio"));
 const AnimatedShirtStudio = lazy(() => import("@/components/animated-shirt/AnimatedShirtStudio"));
 const SmartCutoutStudio = lazy(() => import("@/components/SmartCutoutStudio").then((m) => ({ default: m.SmartCutoutStudio })));
-const AmigosParceiros = lazy(() => import("@/components/AmigosParceiros").then((m) => ({ default: m.AmigosParceiros })));
+import { AmigosParceiros } from "@/components/AmigosParceiros";
 const SubscriptionManager = lazy(() => import("@/components/SubscriptionManager").then((module) => ({ default: module.SubscriptionManager })));
 
 function AppError() {

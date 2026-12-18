@@ -1,5 +1,5 @@
 import { j as jsxRuntimeExports } from "../_libs/react.mjs";
-import { _ as createSsrRpc } from "./router-CHn9GKT2.mjs";
+import { _ as createSsrRpc } from "./router-CiGpnuHW.mjs";
 import { c as createServerFn } from "./index.mjs";
 import { l as loadStripe } from "../_libs/stripe__stripe-js.mjs";
 import { g as getBuildPaymentEnvironment } from "./payment-catalog-BI02nIC1.mjs";
