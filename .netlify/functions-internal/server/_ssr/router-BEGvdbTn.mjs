@@ -348,8 +348,144 @@ function RootShell({ children }) {
 function RootComponent() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(Outlet, {});
 }
-const $$splitComponentImporter$d = () => import("./index-uOGd26nd.mjs");
+var createSsrRpc = (functionId) => {
+  const url = "/_serverFn/" + functionId;
+  const serverFnMeta = { id: functionId };
+  const fn = async (...args) => {
+    return (await getServerFnById(functionId))(...args);
+  };
+  return Object.assign(fn, {
+    url,
+    serverFnMeta,
+    [TSS_SERVER_FUNCTION]: true
+  });
+};
+const adminPasswordSchema = objectType({
+  password: stringType().trim().min(1).max(255)
+});
+const accessCodeSchema = objectType({
+  email: stringType().trim().email().max(255),
+  code: stringType().trim().min(6).max(32),
+  deviceKey: stringType().trim().min(16).max(256).optional(),
+  oauth: booleanType().optional()
+});
+const revokeSchema = objectType({
+  accessId: stringType().uuid()
+});
+const deleteSchema = objectType({
+  accessId: stringType().uuid()
+});
+const deviceLimitSchema = objectType({
+  accessId: stringType().uuid(),
+  deviceLimit: numberType().int().min(1).max(20)
+});
+const manualAccessSchema = objectType({
+  email: stringType().trim().email().max(255),
+  planCode: enumType(["mensal", "anual", "vitalicia"]),
+  durationDays: numberType().int().min(1).max(36500).optional(),
+  deviceLimit: numberType().int().min(1).max(20).optional()
+});
+const trialSignupSchema = objectType({
+  email: stringType().trim().email().max(255),
+  phone: stringType().trim().min(8).max(32),
+  deviceFp: stringType().trim().min(8).max(2048)
+});
+const activateTrialSchema = objectType({
+  accessId: stringType().uuid(),
+  planCode: enumType(["mensal", "anual", "vitalicia"]),
+  durationDays: numberType().int().min(1).max(36500).optional()
+});
+const provisionalAccessSchema = objectType({
+  email: stringType().trim().email().max(255),
+  planCode: enumType(["mensal", "anual", "vitalicia"]),
+  deviceLimit: numberType().int().min(1).max(20).optional()
+});
+const getAdminSession = createServerFn({
+  method: "GET"
+}).handler(createSsrRpc("94e5acd314ad1bf7479c4d219b01c38ebbd8e285d7ca56958748cc34aab1ddff"));
+const verifyAdminPassword = createServerFn({
+  method: "POST"
+}).inputValidator(adminPasswordSchema).handler(createSsrRpc("7f37c1832de77245f1f763d9d6c225540193057106650b1ad2324df30be427ba"));
+const logoutAdminSession = createServerFn({
+  method: "POST"
+}).handler(createSsrRpc("a02348d73f89ce0c26a498bdc249a321fb0051be9f6395343e67c2115ed8b926"));
+const validateAccessCode = createServerFn({
+  method: "POST"
+}).inputValidator(accessCodeSchema).handler(createSsrRpc("d2326831423f9ef20d21698653d59a40922cffbfcd150bbb030d8429d4b00ee7"));
+const getAccessSession = createServerFn({
+  method: "GET"
+}).handler(createSsrRpc("a46d385830c3f5b0b7576b4cb2a901c74b17a7154b1b32a6f2ad8234d8a7d223"));
+const logoutAccessSession = createServerFn({
+  method: "POST"
+}).handler(createSsrRpc("3d68559b9bf9e0e416fd6b39fbc352a729fe0538ada96cd3847496c4147dae6e"));
+const getAdminDashboardData = createServerFn({
+  method: "GET"
+}).handler(createSsrRpc("30cba8c5ab02cce507b709196ceb8f29231e2b04bc4591551beec9c920158986"));
+const setExpirySchema = objectType({
+  accessId: stringType().uuid(),
+  expiresAt: stringType().min(8).max(40),
+  planCode: enumType(["mensal", "anual", "teste"]).optional()
+});
+const setAccessExpiry = createServerFn({
+  method: "POST"
+}).inputValidator(setExpirySchema).handler(createSsrRpc("b105406e644aaeb6a295349ba05cac7fecaae97603ed7edef40e9b8248be7e67"));
+const revokeAccess = createServerFn({
+  method: "POST"
+}).inputValidator(revokeSchema).handler(createSsrRpc("64bcbdef389c94837355292e082e9ac44d64fd872b6f520ed685421c8a6f8c90"));
+const deleteAccess = createServerFn({
+  method: "POST"
+}).inputValidator(deleteSchema).handler(createSsrRpc("253443b78da90135d7fb3901fd9780e14dad9f09fc0034c0ba87a43559c56a21"));
+const updateDeviceLimit = createServerFn({
+  method: "POST"
+}).inputValidator(deviceLimitSchema).handler(createSsrRpc("d3ec6af030918eb48ca63d5daffab9016dfaeaf9d5228251ba38f4b0623fa5ef"));
+const resetActiveSession = createServerFn({
+  method: "POST"
+}).inputValidator(revokeSchema).handler(createSsrRpc("ab942fcb3a007a5bdf778f8b1e0790e889bac576e17534d252ea29ada681952d"));
+const regenerateAccessCode = createServerFn({
+  method: "POST"
+}).inputValidator(revokeSchema).handler(createSsrRpc("9de46db314c6cf0098a4ef9716f066cde8a74cb3f9ebeaadcf4638a663c4c865"));
+const generateManualAccessCode = createServerFn({
+  method: "POST"
+}).inputValidator(manualAccessSchema).handler(createSsrRpc("36c2c49ef9055bcefe5f6d16fcba467247f8473f64198b1dace2854d027fc54d"));
+const registerProvisionalAccess = createServerFn({
+  method: "POST"
+}).inputValidator(provisionalAccessSchema).handler(createSsrRpc("2e9e9eafb7c02310a295e77a4b41a74020a56742f1bf485b27792323488b51da"));
+const releaseOwnDeviceSession = createServerFn({
+  method: "POST"
+}).inputValidator(accessCodeSchema).handler(createSsrRpc("41c6196eb35b15249fef5091c4cf8ebe91eb4a07e5db73d4aa0b7e9c68298320"));
+const pingAccessSession = createServerFn({
+  method: "POST"
+}).handler(createSsrRpc("66b78eed13fcab4aa9799bfc470dd3573239c2f854efa6ec133277aecbc84535"));
+const deviceWarningSchema = objectType({
+  accessId: stringType().uuid(),
+  kind: enumType(["warning", "allow", "remove", "add"]),
+  customMessage: stringType().trim().max(2e3).optional()
+});
+const sendDeviceWarning = createServerFn({
+  method: "POST"
+}).inputValidator(deviceWarningSchema).handler(createSsrRpc("c15909df5be23ebcf8ba7bf29d3ac8f77d241630222251ef3ac49dba649553e8"));
+const registerTrialAccess = createServerFn({
+  method: "POST"
+}).inputValidator(trialSignupSchema).handler(createSsrRpc("934a5d709896f5735851412a11d4c4588b0582627324d452b313347c47ea5a45"));
+const activateTrialAsPaid = createServerFn({
+  method: "POST"
+}).inputValidator(activateTrialSchema).handler(createSsrRpc("e14529d315452822e1b205eb9f9a784371259618cbb2041627fecbbc4d57bb21"));
+const $$splitComponentImporter$d = () => import("./index-C0X6HC0h.mjs");
 const Route$r = createFileRoute()({
+  beforeLoad: async () => {
+    const session = await getAccessSession();
+    if (!session.authenticated) {
+      throw redirect({
+        to: "/login",
+        search: {
+          code: "",
+          email: "",
+          expired: "",
+          next: "/"
+        }
+      });
+    }
+  },
   staticData: {
     sitemap: true
   },
@@ -379,18 +515,6 @@ const Route$r = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$d, "component")
 });
-var createSsrRpc = (functionId) => {
-  const url = "/_serverFn/" + functionId;
-  const serverFnMeta = { id: functionId };
-  const fn = async (...args) => {
-    return (await getServerFnById(functionId))(...args);
-  };
-  return Object.assign(fn, {
-    url,
-    serverFnMeta,
-    [TSS_SERVER_FUNCTION]: true
-  });
-};
 const signupSchema = objectType({
   email: stringType().trim().email().max(255),
   password: stringType().min(6).max(128),
@@ -456,9 +580,9 @@ const lookupAffiliateBySlug = createServerFn({
 }).inputValidator(objectType({
   slug: stringType().trim().min(1).max(40)
 })).handler(createSsrRpc("d7f7c0cfd3d0870a0d2570a8a9a211b5d5ec61ac27f9c5bd16894e4faedca0d1"));
-const $$splitNotFoundComponentImporter$1 = () => import("../_slug-YGvWLSwM.mjs");
-const $$splitErrorComponentImporter$3 = () => import("../_slug-64UnRaMl.mjs");
-const $$splitComponentImporter$c = () => import("../_slug-AvElQJZR.mjs");
+const $$splitNotFoundComponentImporter$1 = () => import("../_slug-DFgjH2Q8.mjs");
+const $$splitErrorComponentImporter$3 = () => import("../_slug-Cu0GLRpA.mjs");
+const $$splitComponentImporter$c = () => import("../_slug-CQ5aA8xn.mjs");
 const RESERVED = /* @__PURE__ */ new Set(["admin", "app", "login", "afiliado", "afiliados", "api", "auth", "logout", "register", "signup", "checkout", "dashboard", "painel", "lovable", "validate-access-code", "verify-admin", "r", "favicon.ico", "robots.txt", "sitemap.xml"]);
 const Route$q = createFileRoute()({
   staticData: {
@@ -503,7 +627,7 @@ const Route$q = createFileRoute()({
   errorComponent: lazyRouteComponent($$splitErrorComponentImporter$3, "errorComponent"),
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter$1, "notFoundComponent")
 });
-const $$splitComponentImporter$b = () => import("./admin-Du6bcMJU.mjs");
+const $$splitComponentImporter$b = () => import("./admin-DGid6GSg.mjs");
 const Route$p = createFileRoute()({
   staticData: {
     sitemap: false
@@ -670,7 +794,7 @@ const TableCell = reactExports.forwardRef(({ className, ...props }, ref) => /* @
 TableCell.displayName = "TableCell";
 const TableCaption = reactExports.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsxRuntimeExports.jsx("caption", { ref, className: cn("mt-4 text-sm text-muted-foreground", className), ...props }));
 TableCaption.displayName = "TableCaption";
-const $$splitComponentImporter$a = () => import("./afiliado-Dw7tQUyG.mjs");
+const $$splitComponentImporter$a = () => import("./afiliado-CnbMe9N2.mjs");
 const Route$o = createFileRoute()({
   staticData: {
     sitemap: true
@@ -685,10 +809,24 @@ const Route$o = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$a, "component")
 });
-const $$splitComponentImporter$9 = () => import("./app-6mcUZM2h.mjs");
-const $$splitNotFoundComponentImporter = () => import("./app-1dBcg1rH.mjs");
-const $$splitErrorComponentImporter$2 = () => import("./app-vf4WtOKv.mjs");
+const $$splitComponentImporter$9 = () => import("./app-DhM4gcod.mjs");
+const $$splitNotFoundComponentImporter = () => import("./app-CwJVyzYP.mjs");
+const $$splitErrorComponentImporter$2 = () => import("./app-Cmpw_miv.mjs");
 const Route$n = createFileRoute()({
+  beforeLoad: async () => {
+    const session = await getAccessSession();
+    if (!session.authenticated) {
+      throw redirect({
+        to: "/login",
+        search: {
+          code: "",
+          email: "",
+          expired: "",
+          next: "/app"
+        }
+      });
+    }
+  },
   staticData: {
     sitemap: false
   },
@@ -716,7 +854,7 @@ const Route$n = createFileRoute()({
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter, "notFoundComponent"),
   component: lazyRouteComponent($$splitComponentImporter$9, "component")
 });
-const $$splitComponentImporter$8 = () => import("./confirmar-compra-3V0GAuN5.mjs");
+const $$splitComponentImporter$8 = () => import("./confirmar-compra-D_58myGW.mjs");
 const Route$m = createFileRoute()({
   staticData: {
     sitemap: false
@@ -751,6 +889,20 @@ const Route$m = createFileRoute()({
 });
 const $$splitComponentImporter$7 = () => import("./galeria-3d-B9M5YbF1.mjs");
 const Route$l = createFileRoute()({
+  beforeLoad: async () => {
+    const session = await getAccessSession();
+    if (!session.authenticated) {
+      throw redirect({
+        to: "/login",
+        search: {
+          code: "",
+          email: "",
+          expired: "",
+          next: "/galeria-3d"
+        }
+      });
+    }
+  },
   staticData: {
     sitemap: false
   },
@@ -775,7 +927,7 @@ function oauthReturnPath(value) {
     return "/";
   }
 }
-const $$splitComponentImporter$6 = () => import("./login-5UdYjbyD.mjs");
+const $$splitComponentImporter$6 = () => import("./login-KDEBOEyG.mjs");
 const Route$k = createFileRoute()({
   staticData: {
     sitemap: false
@@ -948,7 +1100,7 @@ const Route$j = createFileRoute()({
     }
   }
 });
-const $$splitComponentImporter$5 = () => import("./pagamento-CJZf7vwE.mjs");
+const $$splitComponentImporter$5 = () => import("./pagamento-CLpqAKn9.mjs");
 const searchSchema = objectType({
   plano: enumType(["mensal", "anual"]).catch("anual")
 });
@@ -982,7 +1134,7 @@ const Route$i = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-const $$splitComponentImporter$4 = () => import("./pagamento-retorno-BexYhxRp.mjs");
+const $$splitComponentImporter$4 = () => import("./pagamento-retorno-C4OKUbXQ.mjs");
 const Route$h = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1016,7 +1168,7 @@ const Route$h = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-const $$splitComponentImporter$3 = () => import("./pedido-BHi2e_GX.mjs");
+const $$splitComponentImporter$3 = () => import("./pedido-DDHJ5BkZ.mjs");
 const Route$g = createFileRoute()({
   staticData: {
     sitemap: true
@@ -1126,116 +1278,6 @@ const Route$e = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-const adminPasswordSchema = objectType({
-  password: stringType().trim().min(1).max(255)
-});
-const accessCodeSchema = objectType({
-  email: stringType().trim().email().max(255),
-  code: stringType().trim().min(6).max(32),
-  deviceKey: stringType().trim().min(16).max(256).optional(),
-  oauth: booleanType().optional()
-});
-const revokeSchema = objectType({
-  accessId: stringType().uuid()
-});
-const deleteSchema = objectType({
-  accessId: stringType().uuid()
-});
-const deviceLimitSchema = objectType({
-  accessId: stringType().uuid(),
-  deviceLimit: numberType().int().min(1).max(20)
-});
-const manualAccessSchema = objectType({
-  email: stringType().trim().email().max(255),
-  planCode: enumType(["mensal", "anual", "vitalicia"]),
-  durationDays: numberType().int().min(1).max(36500).optional(),
-  deviceLimit: numberType().int().min(1).max(20).optional()
-});
-const trialSignupSchema = objectType({
-  email: stringType().trim().email().max(255),
-  phone: stringType().trim().min(8).max(32),
-  deviceFp: stringType().trim().min(8).max(2048)
-});
-const activateTrialSchema = objectType({
-  accessId: stringType().uuid(),
-  planCode: enumType(["mensal", "anual", "vitalicia"]),
-  durationDays: numberType().int().min(1).max(36500).optional()
-});
-const provisionalAccessSchema = objectType({
-  email: stringType().trim().email().max(255),
-  planCode: enumType(["mensal", "anual", "vitalicia"]),
-  deviceLimit: numberType().int().min(1).max(20).optional()
-});
-const getAdminSession = createServerFn({
-  method: "GET"
-}).handler(createSsrRpc("94e5acd314ad1bf7479c4d219b01c38ebbd8e285d7ca56958748cc34aab1ddff"));
-const verifyAdminPassword = createServerFn({
-  method: "POST"
-}).inputValidator(adminPasswordSchema).handler(createSsrRpc("7f37c1832de77245f1f763d9d6c225540193057106650b1ad2324df30be427ba"));
-const logoutAdminSession = createServerFn({
-  method: "POST"
-}).handler(createSsrRpc("a02348d73f89ce0c26a498bdc249a321fb0051be9f6395343e67c2115ed8b926"));
-const validateAccessCode = createServerFn({
-  method: "POST"
-}).inputValidator(accessCodeSchema).handler(createSsrRpc("d2326831423f9ef20d21698653d59a40922cffbfcd150bbb030d8429d4b00ee7"));
-const getAccessSession = createServerFn({
-  method: "GET"
-}).handler(createSsrRpc("a46d385830c3f5b0b7576b4cb2a901c74b17a7154b1b32a6f2ad8234d8a7d223"));
-const logoutAccessSession = createServerFn({
-  method: "POST"
-}).handler(createSsrRpc("3d68559b9bf9e0e416fd6b39fbc352a729fe0538ada96cd3847496c4147dae6e"));
-const getAdminDashboardData = createServerFn({
-  method: "GET"
-}).handler(createSsrRpc("30cba8c5ab02cce507b709196ceb8f29231e2b04bc4591551beec9c920158986"));
-const setExpirySchema = objectType({
-  accessId: stringType().uuid(),
-  expiresAt: stringType().min(8).max(40),
-  planCode: enumType(["mensal", "anual", "teste"]).optional()
-});
-const setAccessExpiry = createServerFn({
-  method: "POST"
-}).inputValidator(setExpirySchema).handler(createSsrRpc("b105406e644aaeb6a295349ba05cac7fecaae97603ed7edef40e9b8248be7e67"));
-const revokeAccess = createServerFn({
-  method: "POST"
-}).inputValidator(revokeSchema).handler(createSsrRpc("64bcbdef389c94837355292e082e9ac44d64fd872b6f520ed685421c8a6f8c90"));
-const deleteAccess = createServerFn({
-  method: "POST"
-}).inputValidator(deleteSchema).handler(createSsrRpc("253443b78da90135d7fb3901fd9780e14dad9f09fc0034c0ba87a43559c56a21"));
-const updateDeviceLimit = createServerFn({
-  method: "POST"
-}).inputValidator(deviceLimitSchema).handler(createSsrRpc("d3ec6af030918eb48ca63d5daffab9016dfaeaf9d5228251ba38f4b0623fa5ef"));
-const resetActiveSession = createServerFn({
-  method: "POST"
-}).inputValidator(revokeSchema).handler(createSsrRpc("ab942fcb3a007a5bdf778f8b1e0790e889bac576e17534d252ea29ada681952d"));
-const regenerateAccessCode = createServerFn({
-  method: "POST"
-}).inputValidator(revokeSchema).handler(createSsrRpc("9de46db314c6cf0098a4ef9716f066cde8a74cb3f9ebeaadcf4638a663c4c865"));
-const generateManualAccessCode = createServerFn({
-  method: "POST"
-}).inputValidator(manualAccessSchema).handler(createSsrRpc("36c2c49ef9055bcefe5f6d16fcba467247f8473f64198b1dace2854d027fc54d"));
-const registerProvisionalAccess = createServerFn({
-  method: "POST"
-}).inputValidator(provisionalAccessSchema).handler(createSsrRpc("2e9e9eafb7c02310a295e77a4b41a74020a56742f1bf485b27792323488b51da"));
-const releaseOwnDeviceSession = createServerFn({
-  method: "POST"
-}).inputValidator(accessCodeSchema).handler(createSsrRpc("41c6196eb35b15249fef5091c4cf8ebe91eb4a07e5db73d4aa0b7e9c68298320"));
-const pingAccessSession = createServerFn({
-  method: "POST"
-}).handler(createSsrRpc("66b78eed13fcab4aa9799bfc470dd3573239c2f854efa6ec133277aecbc84535"));
-const deviceWarningSchema = objectType({
-  accessId: stringType().uuid(),
-  kind: enumType(["warning", "allow", "remove", "add"]),
-  customMessage: stringType().trim().max(2e3).optional()
-});
-const sendDeviceWarning = createServerFn({
-  method: "POST"
-}).inputValidator(deviceWarningSchema).handler(createSsrRpc("c15909df5be23ebcf8ba7bf29d3ac8f77d241630222251ef3ac49dba649553e8"));
-const registerTrialAccess = createServerFn({
-  method: "POST"
-}).inputValidator(trialSignupSchema).handler(createSsrRpc("934a5d709896f5735851412a11d4c4588b0582627324d452b313347c47ea5a45"));
-const activateTrialAsPaid = createServerFn({
-  method: "POST"
-}).inputValidator(activateTrialSchema).handler(createSsrRpc("e14529d315452822e1b205eb9f9a784371259618cbb2041627fecbbc4d57bb21"));
 const Route$d = createFileRoute()({
   staticData: { sitemap: false },
   server: {
@@ -1517,8 +1559,8 @@ const getPublishedCatalog = createServerFn({
 }).inputValidator((input) => objectType({
   token: stringType().uuid()
 }).parse(input)).handler(createSsrRpc("16a6f59270851bf2c89ae54bfc8708b0370a0dc31f4a70a2a95091936814d8f5"));
-const $$splitComponentImporter$1 = () => import("./catalogo._token-mIGny8PH.mjs");
-const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-GHP1fPu4.mjs");
+const $$splitComponentImporter$1 = () => import("./catalogo._token-D7KhFL8W.mjs");
+const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-8n3Gk4XT.mjs");
 const Route$7 = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1562,8 +1604,8 @@ const Route$7 = createFileRoute()({
 function oauthApi() {
   return supabase.auth.oauth;
 }
-const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-CZgF_y4A.mjs");
-const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-CI8HrFuV.mjs");
+const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-E3-HViEY.mjs");
+const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-DgOcDBP0.mjs");
 const Route$6 = createFileRoute()({
   staticData: {
     sitemap: false

@@ -1,7 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { LandingPage } from "@/components/LandingPage";
+import { getAccessSession } from "@/lib/access.functions";
 
 export const Route = createFileRoute("/")({
+  beforeLoad: async () => {
+    const session = await getAccessSession();
+    if (!session.authenticated) {
+      throw redirect({ to: "/login", search: { code: "", email: "", expired: "", next: "/" } });
+    }
+  },
   staticData: { sitemap: true },
   head: () => ({
     meta: [

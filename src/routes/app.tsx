@@ -51,6 +51,12 @@ function AppError() {
 }
 
 export const Route = createFileRoute("/app")({
+  beforeLoad: async () => {
+    const session = await getAccessSession();
+    if (!session.authenticated) {
+      throw redirect({ to: "/login", search: { code: "", email: "", expired: "", next: "/app" } });
+    }
+  },
   staticData: { sitemap: false },
   head: () => ({
     meta: [
