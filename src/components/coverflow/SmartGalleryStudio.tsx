@@ -351,11 +351,8 @@ export function SmartGalleryStudio({ onClose, onUseInHalftone }: SmartGalleryStu
             )}
             <div>
               <h1 className="text-base font-bold tracking-tight sm:text-lg">
-                MINHA BIBLIOTECA DE IMAGENS <span className="text-[#ea011a]">3D COVERFLOW</span>
+                Drive
               </h1>
-              <p className="text-[11px] text-zinc-400">
-                Google Drive + Telegram + Organização Visual por IA
-              </p>
             </div>
           </div>
 
@@ -706,28 +703,21 @@ export function SmartGalleryStudio({ onClose, onUseInHalftone }: SmartGalleryStu
                       <Maximize2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <div className="space-y-1.5 p-3 text-xs">
-                    <div className="truncate font-semibold text-white">{img.originalName}</div>
-                    <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                      <span>{img.source === "google_drive" ? "Google Drive" : "Telegram"}</span>
-                      <span className="truncate">{img.sourceContainer}</span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1 pt-1">
-                      <span className="rounded bg-[#ea011a]/20 px-2 py-0.5 text-[10px] text-[#ff707e]">
-                        {img.aiCategory || "Não categorizada"}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEditingImg(img);
-                          setEditCategory(img.aiCategory || "Outros");
-                          setEditTags((img.aiTags || []).join(", "));
-                        }}
-                        className="ml-auto text-[11px] text-zinc-400 hover:text-white"
-                      >
-                        Editar tags
-                      </button>
-                    </div>
+                  <div className="flex items-center justify-between gap-2 p-2.5 text-xs">
+                    <span className="truncate rounded bg-[#ea011a]/20 px-2 py-0.5 text-[11px] font-medium text-[#ff707e]">
+                      {img.aiCategory || "Sem categoria"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingImg(img);
+                        setEditCategory(img.aiCategory || "Camisas");
+                        setEditTags((img.aiTags || []).join(", "));
+                      }}
+                      className="text-[11px] text-zinc-400 hover:text-white"
+                    >
+                      Categoria
+                    </button>
                   </div>
                 </div>
               );

@@ -1,8 +1,8 @@
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { C as ClientOnly } from "../_libs/tanstack__react-router.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
-import { B as Button, P as pingAccessSession, L as Label, I as Input, Q as logoutAccessSession, S as getAccessSession } from "./router-Ck8I-nHU.mjs";
-import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-hpkYQsal.mjs";
+import { B as Button, P as pingAccessSession, L as Label, I as Input, Q as logoutAccessSession, S as getAccessSession } from "./router-CCnOuzRl.mjs";
+import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-RjagRIZ0.mjs";
 import "../_libs/sonner.mjs";
 import "./index.mjs";
 import "../_libs/seroval.mjs";
@@ -395,7 +395,7 @@ function AppPage() {
         setShowSmartGallery(true);
       }, children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "h-4 w-4" }),
-        "Galeria 3D Coverflow (IA)"
+        "Drive"
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#25D366] hover:bg-[#1ebe57] text-white", onClick: () => {
         setToolsOpen(false);

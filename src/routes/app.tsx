@@ -367,7 +367,7 @@ function AppPage() {
             onClick={() => { setToolsOpen(false); setShowSmartGallery(true); }}
           >
             <Sparkles className="h-4 w-4" />
-            Galeria 3D Coverflow (IA)
+            Drive
           </Button>
           <Button
             className="h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#25D366] hover:bg-[#1ebe57] text-white"
