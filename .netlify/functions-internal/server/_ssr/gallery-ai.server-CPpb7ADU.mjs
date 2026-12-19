@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { supabaseAdmin } from "./client.server-BMj2q4-x.mjs";
 import { fetchGoogleDriveFileBytes } from "./gallery-drive.server-BhExJIWu.mjs";
 import { fetchTelegramMediaBytes } from "./gallery-telegram.server-DGS9x75i.mjs";
-import { A as AI_CATEGORIES } from "./gallery.functions-DEKHOwrm.mjs";
+import { A as AI_CATEGORIES } from "./gallery.functions-BVgccQg_.mjs";
 import "../_libs/telegram.mjs";
 import "./index.mjs";
 import "../_libs/seroval.mjs";
@@ -81,15 +81,17 @@ import "../_libs/imurmurhash.mjs";
 function isGalleryAIConfigured() {
   return Boolean(process.env.GEMINI_API_KEY || process.env.LOVABLE_API_KEY);
 }
-const SYSTEM_PROMPT = `Você é um organizador visual profissional de bibliotecas de imagens para estamparia DTF, design e marketing.
-Analise a imagem enviada e classifique em EXATAMENTE uma das categorias abaixo:
+const SYSTEM_PROMPT = `Você é um organizador visual especialista em ESTAMPAS PARA CAMISAS (DTF, DTG e sublimação), com foco em cultura Geek, Anime, Super-Heróis, Games e Streetwear.
+Analise a imagem e classifique em EXATAMENTE uma das categorias abaixo:
 ${AI_CATEGORIES.join(", ")}.
 
 REGRAS OBRIGATÓRIAS:
-1. NUNCA use reconhecimento facial e NUNCA tente identificar pessoas específicas pelo rosto ou nome. Se houver pessoas, descreva apenas o contexto genérico (ex: "modelo vestindo camiseta", "grupo em evento").
-2. Responda APENAS com JSON válido no formato:
-{"category":"...","subject":"descrição curta do assunto principal","tags":["tag1","tag2","tag3","tag4","tag5"],"visualSignature":"resumo visual objetivo para detectar duplicatas"}
-3. Todas as tags e descrições devem estar em português.`;
+1. Identifique se a imagem é uma ESTAMPA PARA CAMISA (isShirtPrint: true/false).
+2. Identifique o NOME DO PERSONAGEM (se houver personagem fictício/anime/game/herói, ex: "Goku", "Naruto", "Homem-Aranha", "Sonic", "Batman", "Luffy"). Se não houver personagem específico, use o tema principal (ex: "Caveira Neon", "Tipografia Urban").
+3. NUNCA use reconhecimento facial para identificar pessoas reais; trate apenas personagens fictícios/ilustrações ou contexto genérico.
+4. Responda APENAS com JSON válido no formato:
+{"isShirtPrint":true,"category":"Anime / Mangá","characterName":"Goku","subject":"Goku Super Saiyajin - Estampa Camisa","tags":["goku","dragon ball","anime","camisa","estampa"],"visualSignature":"resumo visual objetivo para detectar duplicatas"}
+5. Todas as tags e descrições devem estar em português.`;
 async function classifyImageWithGemini(base64, mimeType, fileName) {
   const geminiKey = process.env.GEMINI_API_KEY;
   const lovableKey = process.env.LOVABLE_API_KEY;
@@ -152,16 +154,23 @@ function parseAiJson(raw) {
   const cleaned = raw.replace(/```json|```/gi, "").trim();
   try {
     const parsed = JSON.parse(cleaned);
-    const category = AI_CATEGORIES.includes(parsed.category) ? parsed.category : "Outros";
-    const subject = typeof parsed.subject === "string" ? parsed.subject.slice(0, 140) : "Imagem importada";
+    const category = AI_CATEGORIES.includes(parsed.category) ? parsed.category : "Camisas";
+    const isShirtPrint = parsed.isShirtPrint !== false;
+    const characterName = typeof parsed.characterName === "string" && parsed.characterName.trim() ? parsed.characterName.trim().slice(0, 60) : "Estampa";
+    const rawSubject = typeof parsed.subject === "string" ? parsed.subject.slice(0, 120) : characterName;
     const tags = Array.isArray(parsed.tags) ? parsed.tags.map((t) => String(t).trim().toLowerCase()).filter(Boolean).slice(0, 8) : [];
-    const visualSignature = typeof parsed.visualSignature === "string" ? parsed.visualSignature.slice(0, 120) : subject;
-    return { category, subject, tags, visualSignature };
+    if (characterName && !tags.includes(characterName.toLowerCase())) {
+      tags.unshift(characterName.toLowerCase());
+    }
+    const visualSignature = typeof parsed.visualSignature === "string" ? parsed.visualSignature.slice(0, 120) : rawSubject;
+    return { category, characterName, isShirtPrint, subject: rawSubject, tags, visualSignature };
   } catch {
     return {
-      category: "Outros",
-      subject: "Imagem importada",
-      tags: ["imagem"],
+      category: "Camisas",
+      characterName: "Estampa",
+      isShirtPrint: true,
+      subject: "Estampa para camisa",
+      tags: ["estampa", "camisa"],
       visualSignature: cleaned.slice(0, 80)
     };
   }
@@ -170,7 +179,9 @@ async function organizeOwnerImagesWithAI(ownerKey, imageIds) {
   if (!isGalleryAIConfigured()) {
     throw new Error("Chave GEMINI_API_KEY ou LOVABLE_API_KEY não configurada no servidor.");
   }
-  let query = supabaseAdmin.from("gallery_images").select("*").eq("owner_key", ownerKey).order("created_at", { ascending: false }).limit(30);
+  const { count: existingCategorizedCount } = await supabaseAdmin.from("gallery_images").select("id", { count: "exact", head: true }).eq("owner_key", ownerKey).not("ai_category", "is", null);
+  let nextNumber = (existingCategorizedCount ?? 0) + 1;
+  let query = supabaseAdmin.from("gallery_images").select("*").eq("owner_key", ownerKey).order("original_name", { ascending: true }).limit(30);
   if (imageIds && imageIds.length > 0) {
     query = query.in("id", imageIds);
   } else {
@@ -191,11 +202,14 @@ async function organizeOwnerImagesWithAI(ownerKey, imageIds) {
       }
       const base64 = fetched.buffer.toString("base64");
       const result = await classifyImageWithGemini(base64, fetched.contentType, img.original_name);
+      const numTag = String(nextNumber).padStart(3, "0");
+      nextNumber += 1;
+      const organizedTitle = `#${numTag} - ${result.characterName} (${result.category})`;
       const dupHash = crypto.createHash("sha256").update(`${result.category}|${result.visualSignature.toLowerCase()}|${img.width || 0}x${img.height || 0}`).digest("hex").slice(0, 16);
       await supabaseAdmin.from("gallery_images").update({
-        ai_category: result.category,
-        ai_subject: result.subject,
-        ai_tags: result.tags,
+        ai_category: result.isShirtPrint ? result.category : "Outros",
+        ai_subject: organizedTitle,
+        ai_tags: Array.from(/* @__PURE__ */ new Set([`#${numTag}`, result.characterName.toLowerCase(), ...result.tags])).slice(0, 10),
         duplicate_hash: dupHash,
         updated_at: (/* @__PURE__ */ new Date()).toISOString()
       }).eq("id", img.id).eq("owner_key", ownerKey);

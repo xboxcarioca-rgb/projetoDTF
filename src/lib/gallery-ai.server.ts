@@ -10,20 +10,24 @@ export function isGalleryAIConfigured(): boolean {
 
 interface AiClassification {
   category: string;
+  characterName: string;
+  isShirtPrint: boolean;
   subject: string;
   tags: string[];
   visualSignature: string;
 }
 
-const SYSTEM_PROMPT = `Você é um organizador visual profissional de bibliotecas de imagens para estamparia DTF, design e marketing.
-Analise a imagem enviada e classifique em EXATAMENTE uma das categorias abaixo:
+const SYSTEM_PROMPT = `Você é um organizador visual especialista em ESTAMPAS PARA CAMISAS (DTF, DTG e sublimação), com foco em cultura Geek, Anime, Super-Heróis, Games e Streetwear.
+Analise a imagem e classifique em EXATAMENTE uma das categorias abaixo:
 ${AI_CATEGORIES.join(", ")}.
 
 REGRAS OBRIGATÓRIAS:
-1. NUNCA use reconhecimento facial e NUNCA tente identificar pessoas específicas pelo rosto ou nome. Se houver pessoas, descreva apenas o contexto genérico (ex: "modelo vestindo camiseta", "grupo em evento").
-2. Responda APENAS com JSON válido no formato:
-{"category":"...","subject":"descrição curta do assunto principal","tags":["tag1","tag2","tag3","tag4","tag5"],"visualSignature":"resumo visual objetivo para detectar duplicatas"}
-3. Todas as tags e descrições devem estar em português.`;
+1. Identifique se a imagem é uma ESTAMPA PARA CAMISA (isShirtPrint: true/false).
+2. Identifique o NOME DO PERSONAGEM (se houver personagem fictício/anime/game/herói, ex: "Goku", "Naruto", "Homem-Aranha", "Sonic", "Batman", "Luffy"). Se não houver personagem específico, use o tema principal (ex: "Caveira Neon", "Tipografia Urban").
+3. NUNCA use reconhecimento facial para identificar pessoas reais; trate apenas personagens fictícios/ilustrações ou contexto genérico.
+4. Responda APENAS com JSON válido no formato:
+{"isShirtPrint":true,"category":"Anime / Mangá","characterName":"Goku","subject":"Goku Super Saiyajin - Estampa Camisa","tags":["goku","dragon ball","anime","camisa","estampa"],"visualSignature":"resumo visual objetivo para detectar duplicatas"}
+5. Todas as tags e descrições devem estar em português.`;
 
 async function classifyImageWithGemini(base64: string, mimeType: string, fileName: string): Promise<AiClassification> {
   const geminiKey = process.env.GEMINI_API_KEY;
@@ -90,19 +94,29 @@ function parseAiJson(raw: string): AiClassification {
   const cleaned = raw.replace(/```json|```/gi, "").trim();
   try {
     const parsed = JSON.parse(cleaned);
-    const category = AI_CATEGORIES.includes(parsed.category) ? parsed.category : "Outros";
-    const subject = typeof parsed.subject === "string" ? parsed.subject.slice(0, 140) : "Imagem importada";
+    const category = AI_CATEGORIES.includes(parsed.category) ? parsed.category : "Camisas";
+    const isShirtPrint = parsed.isShirtPrint !== false;
+    const characterName =
+      typeof parsed.characterName === "string" && parsed.characterName.trim()
+        ? parsed.characterName.trim().slice(0, 60)
+        : "Estampa";
+    const rawSubject = typeof parsed.subject === "string" ? parsed.subject.slice(0, 120) : characterName;
     const tags = Array.isArray(parsed.tags)
       ? parsed.tags.map((t: unknown) => String(t).trim().toLowerCase()).filter(Boolean).slice(0, 8)
       : [];
+    if (characterName && !tags.includes(characterName.toLowerCase())) {
+      tags.unshift(characterName.toLowerCase());
+    }
     const visualSignature =
-      typeof parsed.visualSignature === "string" ? parsed.visualSignature.slice(0, 120) : subject;
-    return { category, subject, tags, visualSignature };
+      typeof parsed.visualSignature === "string" ? parsed.visualSignature.slice(0, 120) : rawSubject;
+    return { category, characterName, isShirtPrint, subject: rawSubject, tags, visualSignature };
   } catch {
     return {
-      category: "Outros",
-      subject: "Imagem importada",
-      tags: ["imagem"],
+      category: "Camisas",
+      characterName: "Estampa",
+      isShirtPrint: true,
+      subject: "Estampa para camisa",
+      tags: ["estampa", "camisa"],
       visualSignature: cleaned.slice(0, 80),
     };
   }
@@ -113,11 +127,20 @@ export async function organizeOwnerImagesWithAI(ownerKey: string, imageIds?: str
     throw new Error("Chave GEMINI_API_KEY ou LOVABLE_API_KEY não configurada no servidor.");
   }
 
+  // Conta quantas imagens já estão numeradas para continuar a numeração sequencial (#001, #002...)
+  const { count: existingCategorizedCount } = await (supabaseAdmin as any)
+    .from("gallery_images")
+    .select("id", { count: "exact", head: true })
+    .eq("owner_key", ownerKey)
+    .not("ai_category", "is", null);
+
+  let nextNumber = (existingCategorizedCount ?? 0) + 1;
+
   let query = (supabaseAdmin as any)
     .from("gallery_images")
     .select("*")
     .eq("owner_key", ownerKey)
-    .order("created_at", { ascending: false })
+    .order("original_name", { ascending: true })
     .limit(30);
 
   if (imageIds && imageIds.length > 0) {
@@ -144,6 +167,10 @@ export async function organizeOwnerImagesWithAI(ownerKey: string, imageIds?: str
 
       const base64 = fetched.buffer.toString("base64");
       const result = await classifyImageWithGemini(base64, fetched.contentType, img.original_name);
+      const numTag = String(nextNumber).padStart(3, "0");
+      nextNumber += 1;
+
+      const organizedTitle = `#${numTag} - ${result.characterName} (${result.category})`;
       const dupHash = crypto
         .createHash("sha256")
         .update(`${result.category}|${result.visualSignature.toLowerCase()}|${img.width || 0}x${img.height || 0}`)
@@ -153,9 +180,9 @@ export async function organizeOwnerImagesWithAI(ownerKey: string, imageIds?: str
       await (supabaseAdmin as any)
         .from("gallery_images")
         .update({
-          ai_category: result.category,
-          ai_subject: result.subject,
-          ai_tags: result.tags,
+          ai_category: result.isShirtPrint ? result.category : "Outros",
+          ai_subject: organizedTitle,
+          ai_tags: Array.from(new Set([`#${numTag}`, result.characterName.toLowerCase(), ...result.tags])).slice(0, 10),
           duplicate_hash: dupHash,
           updated_at: new Date().toISOString(),
         })

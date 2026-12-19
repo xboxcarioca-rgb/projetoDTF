@@ -21,7 +21,12 @@ import {
   importGoogleDriveSelectionFn,
   syncGoogleDriveFn,
 } from "@/lib/gallery.functions";
-import type { DriveBrowserItem, EnvConfigStatus, GalleryConnectionSummary } from "@/lib/gallery-types";
+import {
+  DEFAULT_GEEK_DRIVE_FOLDER,
+  type DriveBrowserItem,
+  type EnvConfigStatus,
+  type GalleryConnectionSummary,
+} from "@/lib/gallery-types";
 
 interface ConnectDriveModalProps {
   connection: GalleryConnectionSummary;
@@ -244,18 +249,35 @@ export function ConnectDriveModal({
                 </div>
               </div>
 
-              {/* Breadcrumbs */}
-              <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
-                {breadcrumbs.map((b, idx) => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => setBreadcrumbs((prev) => prev.slice(0, idx + 1))}
-                    className="rounded px-2 py-1 hover:bg-white/10 hover:text-white"
-                  >
-                    {idx > 0 ? `/ ${b.name}` : b.name}
-                  </button>
-                ))}
+              {/* Breadcrumbs + Atalho Pasta Geek */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+                  {breadcrumbs.map((b, idx) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => setBreadcrumbs((prev) => prev.slice(0, idx + 1))}
+                      className="rounded px-2 py-1 hover:bg-white/10 hover:text-white"
+                    >
+                      {idx > 0 ? `/ ${b.name}` : b.name}
+                    </button>
+                  ))}
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    setBreadcrumbs([
+                      { id: "root", name: "Meu Drive" },
+                      { id: DEFAULT_GEEK_DRIVE_FOLDER.id, name: DEFAULT_GEEK_DRIVE_FOLDER.name },
+                    ])
+                  }
+                  className="h-7 gap-1 border-[#ea011a]/40 bg-[#ea011a]/10 text-[11px] text-[#ff707e] hover:bg-[#ea011a]/20"
+                >
+                  <FolderOpen className="h-3.5 w-3.5" />
+                  Abrir {DEFAULT_GEEK_DRIVE_FOLDER.name}
+                </Button>
               </div>
 
               {progressText && (

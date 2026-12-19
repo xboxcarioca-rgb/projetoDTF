@@ -41,24 +41,18 @@ const DEFAULT_COVERFLOW_CONFIG = {
   objectFit: "contain"
 };
 const AI_CATEGORIES = [
-  "Comidas e bebidas",
-  "Restaurantes",
-  "Moda e roupas",
+  "Anime / Mangá",
+  "Super-Heróis",
+  "Games",
+  "Desenhos / Geek",
+  "Filmes e Séries",
+  "Streetwear / Urban",
+  "Música / Bandas",
+  "Esportes",
   "Camisas",
-  "Calçados",
-  "Produtos",
-  "Tecnologia",
-  "Carros e motos",
-  "Paisagens",
-  "Natureza",
-  "Animais",
-  "Pessoas",
-  "Eventos",
-  "Divulgação comercial",
   "Logotipos",
-  "Artes para redes sociais",
-  "Banners e anúncios",
   "Design e ilustrações",
+  "Artes para redes sociais",
   "Fundos e texturas",
   "Outros"
 ];
@@ -107,7 +101,7 @@ const getGalleryDashboard = createServerFn({
   } = await import("./gallery-telegram.server-DGS9x75i.mjs");
   const {
     isGalleryAIConfigured
-  } = await import("./gallery-ai.server-CG71R_oW.mjs");
+  } = await import("./gallery-ai.server-CPpb7ADU.mjs");
   const {
     supabaseAdmin
   } = await import("./client.server-BMj2q4-x.mjs");
@@ -416,7 +410,7 @@ const organizeImagesAiFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     organizeOwnerImagesWithAI
-  } = await import("./gallery-ai.server-CG71R_oW.mjs");
+  } = await import("./gallery-ai.server-CPpb7ADU.mjs");
   const ownerKey = await getGalleryOwnerKey();
   return organizeOwnerImagesWithAI(ownerKey, data.imageIds);
 });

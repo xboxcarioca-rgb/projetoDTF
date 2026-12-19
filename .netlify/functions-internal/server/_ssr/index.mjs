@@ -145,7 +145,7 @@ function getResponse() {
 }
 var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 async function getStartManifest(matchedRoutes) {
-  const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-dbPTv8g4.mjs");
+  const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-BTLVP8IN.mjs");
   const startManifest = tsrStartManifest();
   let routes = startManifest.routes;
   routes[rootRouteId];
@@ -171,7 +171,7 @@ const manifest = {
   },
   "053d743ca0d3d0539b23e0b6629f2265a4914a5d68976a731b67932e065e8acd": {
     functionName: "startTelegramQrFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "08f0c8ac00de7b505eda903512d2045f30c06b47b6d035f9778692cf98381fe3": {
     functionName: "createCatalogBatch_createServerFn_handler",
@@ -183,7 +183,7 @@ const manifest = {
   },
   "0bfd76ec7558f820ed16c186351fc41195013842d250ea6a31943a6a5364d4d4": {
     functionName: "importGoogleDriveSelectionFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "16a6f59270851bf2c89ae54bfc8708b0370a0dc31f4a70a2a95091936814d8f5": {
     functionName: "getPublishedCatalog_createServerFn_handler",
@@ -195,11 +195,11 @@ const manifest = {
   },
   "1cda073bfe0953d1da952d380d416c9ee4df5f92f922d044d5e59cf3fbbffab8": {
     functionName: "pollTelegramQrFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "2508ea853c1c14f0e5b7b689f3106adcd60a330044c1aaa9fda4a95839b4e75f": {
     functionName: "getGalleryDashboard_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "253443b78da90135d7fb3901fd9780e14dad9f09fc0034c0ba87a43559c56a21": {
     functionName: "deleteAccess_createServerFn_handler",
@@ -239,7 +239,7 @@ const manifest = {
   },
   "4d4c4bce643c9cd7cdd16d09e24d30bc16f30a5408d2c858c821ddb663ce9c57": {
     functionName: "listTelegramGroupsFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "59c8443a8061a9f5a040767a8f0d0825dcc48cd18fc30c0c8c8eca1238f3c52d": {
     functionName: "getHalftoneImageUrl_createServerFn_handler",
@@ -263,7 +263,7 @@ const manifest = {
   },
   "6d802e3692ed918000bcc29fae1702fb28cc6153a95f76e9757e54af10e3b2b5": {
     functionName: "importTelegramGroupsFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "74de52b800f3d9c056f1f54b066979d82353f668bed0e5c2456e8b0c878da9b8": {
     functionName: "loginAffiliate_createServerFn_handler",
@@ -283,7 +283,7 @@ const manifest = {
   },
   "81e33436e79a6e0d16f45807b00af73edb74ffbcc4795c68d4d7c39405625797": {
     functionName: "disconnectGoogleDriveFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "8367ca7c981f4d64bb3683045d106e8e0f61d2f660f59c050a16ac7c59237975": {
     functionName: "deleteAffiliateSale_createServerFn_handler",
@@ -307,7 +307,7 @@ const manifest = {
   },
   "9ca621016b9b3e00088dee835a3dcdec27a027a243f66da6467f985e9d070ba1": {
     functionName: "saveCoverflowConfigFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "9de46db314c6cf0098a4ef9716f066cde8a74cb3f9ebeaadcf4638a663c4c865": {
     functionName: "regenerateAccessCode_createServerFn_handler",
@@ -315,7 +315,7 @@ const manifest = {
   },
   "9e1cc153f3caf6bc35864639d28dd9490ce3cadcfa48b768c260a4e0a21d7607": {
     functionName: "disconnectTelegramFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "a02348d73f89ce0c26a498bdc249a321fb0051be9f6395343e67c2115ed8b926": {
     functionName: "logoutAdminSession_createServerFn_handler",
@@ -343,7 +343,7 @@ const manifest = {
   },
   "b2c0016d160c6d1f5dd51bf4e95a72888119c8631da12f910f6e22c38a337732": {
     functionName: "renameCategoryFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "b49b9d936f84a64da7622e2c1a3b46a35eaeae8561e6c8ff0a8c1f1292408918": {
     functionName: "createHalftoneOrder_createServerFn_handler",
@@ -383,7 +383,7 @@ const manifest = {
   },
   "c581586a459749f05fcc5213b4226134b791552ad344fe7c186012cbd11210fa": {
     functionName: "organizeImagesAiFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "d15b1140503ae904288588bac53fd4298da5a33d436b6234169ca43679205e3e": {
     functionName: "getAffiliateAdminData_createServerFn_handler",
@@ -395,11 +395,11 @@ const manifest = {
   },
   "d2f25c123659e8ad423836f4fa9c05e797049f119c16a9663fda8bf5643bbc49": {
     functionName: "removeGalleryImagesFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "d33b839d6af1883b2cea07faec78eceef61192748eef84b7689eaa557771bbef": {
     functionName: "updateImageMetaFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "d3ec6af030918eb48ca63d5daffab9016dfaeaf9d5228251ba38f4b0623fa5ef": {
     functionName: "updateDeviceLimit_createServerFn_handler",
@@ -415,7 +415,7 @@ const manifest = {
   },
   "d96c214929859908ee78f3430fdd9e2e44eb439433f0c3ac5539fba7dd1893da": {
     functionName: "toggleFavoriteImageFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "da0f0675de77f82e14e250fce3fe9235c8cb2bfecc353f958f61c9d39730c43e": {
     functionName: "markHalftoneOrderPaidManual_createServerFn_handler",
@@ -427,7 +427,7 @@ const manifest = {
   },
   "dad9b4930e1ceb18a621177d2c72715699992ecbdde06a1e2020c587514479cf": {
     functionName: "browseGoogleDriveFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "de7e68dcb199efcc9eb648e9bbd139c3f2bde7b49c463819964d0e1c7d4aef70": {
     functionName: "createCustomerPortalSession_createServerFn_handler",
@@ -435,11 +435,11 @@ const manifest = {
   },
   "dfee107f9e802bb9f7485de67f77fe5761968b4dc19d0667d44eee7567f549a5": {
     functionName: "syncGoogleDriveFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "e106f756f9e4a246cb5371f92840f290106ad1efe21cf329af0a1c87a6beb51c": {
     functionName: "submitTelegram2faFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "e14529d315452822e1b205eb9f9a784371259618cbb2041627fecbbc4d57bb21": {
     functionName: "activateTrialAsPaid_createServerFn_handler",
@@ -447,7 +447,7 @@ const manifest = {
   },
   "e57b846e4e88a9f7daf868f18c1645be6bc05d1bf7eb215d2326ce8d233502d1": {
     functionName: "getGoogleDriveAuthUrlFn_createServerFn_handler",
-    importer: () => import("./gallery.functions-DEKHOwrm.mjs").then((n) => n.g)
+    importer: () => import("./gallery.functions-BVgccQg_.mjs").then((n) => n.g)
   },
   "ee7a02d8a787efa65045fa0510deef5d6e8a80137b7b123a377c37f3e9617381": {
     functionName: "getPaymentStatus_createServerFn_handler",

@@ -78,27 +78,27 @@ export const DEFAULT_COVERFLOW_CONFIG: CoverflowConfig = {
 };
 
 export const AI_CATEGORIES = [
-  "Comidas e bebidas",
-  "Restaurantes",
-  "Moda e roupas",
+  "Anime / Mangá",
+  "Super-Heróis",
+  "Games",
+  "Desenhos / Geek",
+  "Filmes e Séries",
+  "Streetwear / Urban",
+  "Música / Bandas",
+  "Esportes",
   "Camisas",
-  "Calçados",
-  "Produtos",
-  "Tecnologia",
-  "Carros e motos",
-  "Paisagens",
-  "Natureza",
-  "Animais",
-  "Pessoas",
-  "Eventos",
-  "Divulgação comercial",
   "Logotipos",
-  "Artes para redes sociais",
-  "Banners e anúncios",
   "Design e ilustrações",
+  "Artes para redes sociais",
   "Fundos e texturas",
   "Outros",
 ] as const;
+
+export const DEFAULT_GEEK_DRIVE_FOLDER = {
+  id: "1pCNF8QE93GYqLy7RYRJZADvJPxDBRyMv",
+  name: "DRIVE GEEK DIGITAL",
+  url: "https://drive.google.com/drive/folders/1pCNF8QE93GYqLy7RYRJZADvJPxDBRyMv",
+} as const;
 
 export interface DriveBrowserItem {
   id: string;
