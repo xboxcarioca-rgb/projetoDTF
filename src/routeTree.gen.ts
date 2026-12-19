@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AfiliadoRouteImport } from './routes/afiliado'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as ConfirmarCompraRouteImport } from './routes/confirmar-compra'
+import { Route as Galeria3dRouteImport } from './routes/galeria-3d'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PagamentoRouteImport } from './routes/pagamento'
@@ -26,6 +27,8 @@ import { Route as ValidateAccessCodeRouteImport } from './routes/validate-access
 import { Route as VerifyAdminRouteImport } from './routes/verify-admin'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as ApiDriveFileRouteImport } from './routes/api/drive-file'
+import { Route as ApiGalleryDriveCallbackRouteImport } from './routes/api/gallery-drive-callback'
+import { Route as ApiGalleryMediaRouteImport } from './routes/api/gallery-media'
 import { Route as CatalogoTokenRouteImport } from './routes/catalogo.$token'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicDesktopActivateRouteImport } from './routes/api/public/desktop-activate'
@@ -63,6 +66,11 @@ const AppRoute = AppRouteImport.update({
 const ConfirmarCompraRoute = ConfirmarCompraRouteImport.update({
   id: '/confirmar-compra',
   path: '/confirmar-compra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Galeria3dRoute = Galeria3dRouteImport.update({
+  id: '/galeria-3d',
+  path: '/galeria-3d',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -121,6 +129,16 @@ const ApiDriveFileRoute = ApiDriveFileRouteImport.update({
   path: '/api/drive-file',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGalleryDriveCallbackRoute = ApiGalleryDriveCallbackRouteImport.update({
+  id: '/api/gallery-drive-callback',
+  path: '/api/gallery-drive-callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGalleryMediaRoute = ApiGalleryMediaRouteImport.update({
+  id: '/api/gallery-media',
+  path: '/api/gallery-media',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatalogoTokenRoute = CatalogoTokenRouteImport.update({
   id: '/catalogo/$token',
   path: '/catalogo/$token',
@@ -174,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/afiliado': typeof AfiliadoRoute
   '/app': typeof AppRoute
   '/confirmar-compra': typeof ConfirmarCompraRoute
+  '/galeria-3d': typeof Galeria3dRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/pagamento': typeof PagamentoRoute
@@ -185,6 +204,8 @@ export interface FileRoutesByFullPath {
   '/verify-admin': typeof VerifyAdminRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/drive-file': typeof ApiDriveFileRoute
+  '/api/gallery-drive-callback': typeof ApiGalleryDriveCallbackRoute
+  '/api/gallery-media': typeof ApiGalleryMediaRoute
   '/catalogo/$token': typeof CatalogoTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/desktop-activate': typeof ApiPublicDesktopActivateRoute
@@ -201,6 +222,7 @@ export interface FileRoutesByTo {
   '/afiliado': typeof AfiliadoRoute
   '/app': typeof AppRoute
   '/confirmar-compra': typeof ConfirmarCompraRoute
+  '/galeria-3d': typeof Galeria3dRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/pagamento': typeof PagamentoRoute
@@ -212,6 +234,8 @@ export interface FileRoutesByTo {
   '/verify-admin': typeof VerifyAdminRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/drive-file': typeof ApiDriveFileRoute
+  '/api/gallery-drive-callback': typeof ApiGalleryDriveCallbackRoute
+  '/api/gallery-media': typeof ApiGalleryMediaRoute
   '/catalogo/$token': typeof CatalogoTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/desktop-activate': typeof ApiPublicDesktopActivateRoute
@@ -229,6 +253,7 @@ export interface FileRoutesById {
   '/afiliado': typeof AfiliadoRoute
   '/app': typeof AppRoute
   '/confirmar-compra': typeof ConfirmarCompraRoute
+  '/galeria-3d': typeof Galeria3dRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/pagamento': typeof PagamentoRoute
@@ -240,6 +265,8 @@ export interface FileRoutesById {
   '/verify-admin': typeof VerifyAdminRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/api/drive-file': typeof ApiDriveFileRoute
+  '/api/gallery-drive-callback': typeof ApiGalleryDriveCallbackRoute
+  '/api/gallery-media': typeof ApiGalleryMediaRoute
   '/catalogo/$token': typeof CatalogoTokenRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/desktop-activate': typeof ApiPublicDesktopActivateRoute
@@ -258,6 +285,7 @@ export interface FileRouteTypes {
     | '/afiliado'
     | '/app'
     | '/confirmar-compra'
+    | '/galeria-3d'
     | '/login'
     | '/mcp'
     | '/pagamento'
@@ -269,6 +297,8 @@ export interface FileRouteTypes {
     | '/verify-admin'
     | '/.well-known/oauth-protected-resource'
     | '/api/drive-file'
+    | '/api/gallery-drive-callback'
+    | '/api/gallery-media'
     | '/catalogo/$token'
     | '/.lovable/oauth/consent'
     | '/api/public/desktop-activate'
@@ -285,6 +315,7 @@ export interface FileRouteTypes {
     | '/afiliado'
     | '/app'
     | '/confirmar-compra'
+    | '/galeria-3d'
     | '/login'
     | '/mcp'
     | '/pagamento'
@@ -296,6 +327,8 @@ export interface FileRouteTypes {
     | '/verify-admin'
     | '/.well-known/oauth-protected-resource'
     | '/api/drive-file'
+    | '/api/gallery-drive-callback'
+    | '/api/gallery-media'
     | '/catalogo/$token'
     | '/.lovable/oauth/consent'
     | '/api/public/desktop-activate'
@@ -312,6 +345,7 @@ export interface FileRouteTypes {
     | '/afiliado'
     | '/app'
     | '/confirmar-compra'
+    | '/galeria-3d'
     | '/login'
     | '/mcp'
     | '/pagamento'
@@ -323,6 +357,8 @@ export interface FileRouteTypes {
     | '/verify-admin'
     | '/.well-known/oauth-protected-resource'
     | '/api/drive-file'
+    | '/api/gallery-drive-callback'
+    | '/api/gallery-media'
     | '/catalogo/$token'
     | '/.lovable/oauth/consent'
     | '/api/public/desktop-activate'
@@ -340,6 +376,7 @@ export interface RootRouteChildren {
   AfiliadoRoute: typeof AfiliadoRoute
   AppRoute: typeof AppRoute
   ConfirmarCompraRoute: typeof ConfirmarCompraRoute
+  Galeria3dRoute: typeof Galeria3dRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   PagamentoRoute: typeof PagamentoRoute
@@ -351,6 +388,8 @@ export interface RootRouteChildren {
   VerifyAdminRoute: typeof VerifyAdminRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiDriveFileRoute: typeof ApiDriveFileRoute
+  ApiGalleryDriveCallbackRoute: typeof ApiGalleryDriveCallbackRoute
+  ApiGalleryMediaRoute: typeof ApiGalleryMediaRoute
   CatalogoTokenRoute: typeof CatalogoTokenRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicDesktopActivateRoute: typeof ApiPublicDesktopActivateRoute
@@ -403,6 +442,13 @@ declare module '@tanstack/react-router' {
       path: '/confirmar-compra'
       fullPath: '/confirmar-compra'
       preLoaderRoute: typeof ConfirmarCompraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galeria-3d': {
+      id: '/galeria-3d'
+      path: '/galeria-3d'
+      fullPath: '/galeria-3d'
+      preLoaderRoute: typeof Galeria3dRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -482,6 +528,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDriveFileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/gallery-drive-callback': {
+      id: '/api/gallery-drive-callback'
+      path: '/api/gallery-drive-callback'
+      fullPath: '/api/gallery-drive-callback'
+      preLoaderRoute: typeof ApiGalleryDriveCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/gallery-media': {
+      id: '/api/gallery-media'
+      path: '/api/gallery-media'
+      fullPath: '/api/gallery-media'
+      preLoaderRoute: typeof ApiGalleryMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/catalogo/$token': {
       id: '/catalogo/$token'
       path: '/catalogo/$token'
@@ -548,6 +608,7 @@ const rootRouteChildren: RootRouteChildren = {
   AfiliadoRoute: AfiliadoRoute,
   AppRoute: AppRoute,
   ConfirmarCompraRoute: ConfirmarCompraRoute,
+  Galeria3dRoute: Galeria3dRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   PagamentoRoute: PagamentoRoute,
@@ -560,6 +621,8 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiDriveFileRoute: ApiDriveFileRoute,
+  ApiGalleryDriveCallbackRoute: ApiGalleryDriveCallbackRoute,
+  ApiGalleryMediaRoute: ApiGalleryMediaRoute,
   CatalogoTokenRoute: CatalogoTokenRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicDesktopActivateRoute: ApiPublicDesktopActivateRoute,

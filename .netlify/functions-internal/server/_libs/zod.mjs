@@ -2819,6 +2819,59 @@ ZodTuple$1.create = (schemas, params) => {
     ...processCreateParams$1(params)
   });
 };
+let ZodRecord$2 = class ZodRecord extends ZodType$3 {
+  get keySchema() {
+    return this._def.keyType;
+  }
+  get valueSchema() {
+    return this._def.valueType;
+  }
+  _parse(input) {
+    const { status, ctx } = this._processInputParams(input);
+    if (ctx.parsedType !== ZodParsedType$1.object) {
+      addIssueToContext$1(ctx, {
+        code: ZodIssueCode$2.invalid_type,
+        expected: ZodParsedType$1.object,
+        received: ctx.parsedType
+      });
+      return INVALID$1;
+    }
+    const pairs = [];
+    const keyType = this._def.keyType;
+    const valueType = this._def.valueType;
+    for (const key in ctx.data) {
+      pairs.push({
+        key: keyType._parse(new ParseInputLazyPath$1(ctx, key, ctx.path, key)),
+        value: valueType._parse(new ParseInputLazyPath$1(ctx, ctx.data[key], ctx.path, key)),
+        alwaysSet: key in ctx.data
+      });
+    }
+    if (ctx.common.async) {
+      return ParseStatus$1.mergeObjectAsync(status, pairs);
+    } else {
+      return ParseStatus$1.mergeObjectSync(status, pairs);
+    }
+  }
+  get element() {
+    return this._def.valueType;
+  }
+  static create(first, second, third) {
+    if (second instanceof ZodType$3) {
+      return new ZodRecord({
+        keyType: first,
+        valueType: second,
+        typeName: ZodFirstPartyTypeKind$1.ZodRecord,
+        ...processCreateParams$1(third)
+      });
+    }
+    return new ZodRecord({
+      keyType: ZodString$3.create(),
+      valueType: first,
+      typeName: ZodFirstPartyTypeKind$1.ZodRecord,
+      ...processCreateParams$1(second)
+    });
+  }
+};
 let ZodMap$1 = class ZodMap extends ZodType$3 {
   get keySchema() {
     return this._def.keyType;
@@ -3560,12 +3613,14 @@ var ZodFirstPartyTypeKind$1;
 const stringType = ZodString$3.create;
 const numberType = ZodNumber$3.create;
 const booleanType = ZodBoolean$3.create;
+const anyType = ZodAny$2.create;
 ZodNever$3.create;
 const arrayType = ZodArray$3.create;
 const objectType$1 = ZodObject$3.create;
 ZodUnion$3.create;
 ZodIntersection$3.create;
 ZodTuple$1.create;
+const recordType = ZodRecord$2.create;
 const enumType = ZodEnum$3.create;
 ZodPromise$1.create;
 ZodOptional$3.create;
@@ -21949,7 +22004,7 @@ function intersection(left, right) {
     right
   });
 }
-const ZodRecord = /* @__PURE__ */ $constructor("ZodRecord", (inst, def) => {
+const ZodRecord2 = /* @__PURE__ */ $constructor("ZodRecord", (inst, def) => {
   _ensureDefaultMemoizer();
   $ZodRecord.init(inst, def);
   ZodType3.init(inst, def);
@@ -21959,14 +22014,14 @@ const ZodRecord = /* @__PURE__ */ $constructor("ZodRecord", (inst, def) => {
 });
 function record(keyType, valueType, params) {
   if (!valueType || !valueType._zod) {
-    return new ZodRecord({
+    return new ZodRecord2({
       type: "record",
       keyType: string(),
       valueType: keyType,
       ...normalizeParams(valueType)
     });
   }
-  return new ZodRecord({
+  return new ZodRecord2({
     type: "record",
     keyType,
     valueType,
@@ -22275,6 +22330,8 @@ export {
   numberType as a1,
   booleanType as a2,
   arrayType as a3,
+  recordType as a4,
+  anyType as a5,
   object$2 as b,
   objectType as c,
   safeParse as d,

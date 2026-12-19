@@ -32,6 +32,9 @@ const BatchCatalogStudio = lazy(() => import("@/components/BatchCatalogStudio"))
 const AnimatedShirtStudio = lazy(() => import("@/components/animated-shirt/AnimatedShirtStudio"));
 const SmartCutoutStudio = lazy(() => import("@/components/SmartCutoutStudio").then((m) => ({ default: m.SmartCutoutStudio })));
 import { AmigosParceiros } from "@/components/AmigosParceiros";
+const SmartGalleryStudio = lazy(() =>
+  import("@/components/coverflow/SmartGalleryStudio").then((m) => ({ default: m.SmartGalleryStudio })),
+);
 const SubscriptionManager = lazy(() => import("@/components/SubscriptionManager").then((module) => ({ default: module.SubscriptionManager })));
 
 function AppError() {
@@ -114,6 +117,7 @@ function AppPage() {
   const [showSubscription, setShowSubscription] = useState(false);
   const [showClassicHalftone, setShowClassicHalftone] = useState(false);
   const [showPartners, setShowPartners] = useState(false);
+  const [showSmartGallery, setShowSmartGallery] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [cropOpen, setCropOpen] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -359,6 +363,13 @@ function AppPage() {
             }
           />
           <Button
+            className="h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#ea011a] hover:bg-[#c80016] text-white"
+            onClick={() => { setToolsOpen(false); setShowSmartGallery(true); }}
+          >
+            <Sparkles className="h-4 w-4" />
+            Galeria 3D Coverflow (IA)
+          </Button>
+          <Button
             className="h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#25D366] hover:bg-[#1ebe57] text-white"
             onClick={() => { setToolsOpen(false); setShowPartners(true); }}
           >
@@ -452,6 +463,28 @@ function AppPage() {
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
             <AmigosParceiros onClose={() => setShowPartners(false)} />
+          </Suspense>
+        </ClientOnly>
+      )}
+
+      {showSmartGallery && (
+        <ClientOnly fallback={null}>
+          <Suspense
+            fallback={
+              <div className="fixed inset-0 z-[130] grid place-items-center bg-background text-muted-foreground">
+                Carregando Galeria 3D Coverflow…
+              </div>
+            }
+          >
+            <div className="fixed inset-0 z-[130] overflow-y-auto bg-[#060608]">
+              <SmartGalleryStudio
+                onClose={() => setShowSmartGallery(false)}
+                onUseInHalftone={(file) => {
+                  setShowSmartGallery(false);
+                  useLibraryArt(file);
+                }}
+              />
+            </div>
           </Suspense>
         </ClientOnly>
       )}
