@@ -462,28 +462,31 @@ const validateAccessCode = createServerFn({
     };
   }
   const sessionToken = randomUUID();
-  const {
-    data: deviceSession,
-    error: deviceError
-  } = await db.from("access_device_sessions").upsert({
-    access_id: accessRow.id,
-    device_key_hash: hashedDeviceKey,
-    device_type: "browser",
-    label: currentUa.slice(0, 180),
-    user_agent: currentUa,
-    last_ip: currentIp,
-    active: true,
-    session_token_hash: deviceKeyHash(sessionToken),
-    session_expires_at: accessRow.expires_at,
-    last_seen_at: (/* @__PURE__ */ new Date()).toISOString(),
-    revoked_at: null
-  }, {
-    onConflict: "access_id,device_key_hash,device_type"
-  }).select("id").single();
-  if (deviceError || !deviceSession) return {
-    ok: false,
-    error: genericAccessError
-  };
+  let deviceSessionId;
+  try {
+    const {
+      data: deviceSession,
+      error: deviceError
+    } = await db.from("access_device_sessions").upsert({
+      access_id: accessRow.id,
+      device_key_hash: hashedDeviceKey,
+      device_type: "browser",
+      label: currentUa.slice(0, 180),
+      user_agent: currentUa,
+      last_ip: currentIp,
+      active: true,
+      session_token_hash: deviceKeyHash(sessionToken),
+      session_expires_at: accessRow.expires_at,
+      last_seen_at: (/* @__PURE__ */ new Date()).toISOString(),
+      revoked_at: null
+    }, {
+      onConflict: "access_id,device_key_hash,device_type"
+    }).select("id").single();
+    if (!deviceError && deviceSession?.id) {
+      deviceSessionId = deviceSession.id;
+    }
+  } catch {
+  }
   const expiresAt = refreshedExpiresAt(accessRow);
   const {
     error: updateError
@@ -510,7 +513,9 @@ const validateAccessCode = createServerFn({
     accessId: accessRow.id,
     sessionToken,
     expiresAt,
-    deviceSessionId: deviceSession.id
+    ...deviceSessionId ? {
+      deviceSessionId
+    } : {}
   });
   await logSecurity("access_code_validation", true);
   if (data.oauth) {
