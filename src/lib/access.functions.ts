@@ -780,7 +780,12 @@ export const setAccessExpiry = createServerFn({ method: "POST" })
       update.is_trial = data.planCode === "teste";
     }
 
-    const { error } = await db.from("user_access").update(update).eq("id", data.accessId);
+    let { error } = await db.from("user_access").update(update).eq("id", data.accessId);
+    if (error && "manual_expiry_override" in update) {
+      delete update.manual_expiry_override;
+      const retry = await db.from("user_access").update(update).eq("id", data.accessId);
+      error = retry.error;
+    }
     if (error) throw new Error("Não foi possível atualizar a data de validade");
 
     await logSecurity("admin_set_expiry", true);

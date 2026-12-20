@@ -2,7 +2,7 @@ import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { C as Card, L as Label, I as Input, B as Button, J as loginAffiliate, K as signupAffiliate, M as submitAffiliateSale, N as updateAffiliateProfile, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, O as logoutAffiliate, P as getAffiliateDashboard } from "./router-BV6Db12-.mjs";
+import { C as Card, L as Label, I as Input, B as Button, J as loginAffiliate, K as signupAffiliate, M as submitAffiliateSale, N as updateAffiliateProfile, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, O as logoutAffiliate, P as getAffiliateDashboard } from "./router-B333dPoi.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
 import "./index.mjs";
 import "../_libs/seroval.mjs";

@@ -2,9 +2,9 @@ import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-BV6Db12-.mjs";
+import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-B333dPoi.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
-import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-DJ5Y9E3i.mjs";
+import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-CSSD0ll4.mjs";
 import { c as createServerFn } from "./index.mjs";
 import { D as DEFAULT_COVERFLOW_CONFIG, A as AI_CATEGORIES, a as DEFAULT_GEEK_DRIVE_FOLDER } from "./gallery-types-DJvlG9vx.mjs";
 import { Q as QRCode } from "../_libs/qrcode.mjs";
@@ -2922,6 +2922,27 @@ function AdminPage() {
               item.affiliate_sale.affiliates?.full_name || item.affiliate_sale.customer_email
             ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground", children: "Direta" }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(TableCell, { className: "text-right", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap justify-end gap-1", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", variant: "outline", onClick: async () => {
+                const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
+                const nextDate = window.prompt(`Nova data de expiração para ${item.email} (AAAA-MM-DD):`, current);
+                if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
+                  if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                  return;
+                }
+                try {
+                  await saveExpiry({
+                    data: {
+                      accessId: item.id,
+                      expiresAt: nextDate.trim(),
+                      planCode: item.plan_code === "anual" || item.plan_code === "teste" ? item.plan_code : "mensal"
+                    }
+                  });
+                  toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                  await loadDashboard();
+                } catch {
+                  toast.error("Falha ao atualizar a data de validade.");
+                }
+              }, children: "Alterar data" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", variant: "secondary", onClick: async () => {
                 const msg = buildClientMessage(item);
                 try {
@@ -2995,6 +3016,27 @@ function AdminPage() {
                   toast.error("Falha ao notificar.");
                 }
               }, children: "Permitir" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", variant: "outline", onClick: async () => {
+                const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
+                const nextDate = window.prompt(`Nova data de expiração para ${item.email} (AAAA-MM-DD):`, current);
+                if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
+                  if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                  return;
+                }
+                try {
+                  await saveExpiry({
+                    data: {
+                      accessId: item.id,
+                      expiresAt: nextDate.trim(),
+                      planCode: item.plan_code === "anual" || item.plan_code === "teste" ? item.plan_code : "mensal"
+                    }
+                  });
+                  toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                  await loadDashboard();
+                } catch {
+                  toast.error("Falha ao atualizar a data de validade.");
+                }
+              }, children: "Alterar data" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", variant: "secondary", onClick: async () => {
                 if (!confirm(`Gerar um NOVO código para ${item.email}? O código atual deixará de funcionar.`)) return;
                 try {
@@ -3113,19 +3155,19 @@ function buildClientMessage(item) {
   const plano = item.plan_code === "anual" ? "Plano Anual" : item.plan_code === "vitalicia" ? "Plano Vitalício (nunca expira)" : "Plano Mensal";
   const isLifetime = item.plan_code === "vitalicia";
   const validade = isLifetime ? "Vitalício — acesso permanente" : `Válido até: ${formatDate(item.expires_at)}`;
-  const loginUrl = `https://dtflexpro.com/login?email=${encodeURIComponent(item.email)}&code=${encodeURIComponent(item.access_code)}`;
-  return ["🚀 *Seu acesso ao DTFlexPRO está liberado!*", "", `📦 ${plano}`, `📧 E-mail: ${item.email}`, `🔑 Código de acesso: *${item.access_code}*`, `⏰ ${validade}`, "", "👉 Entre direto pelo link (já vem com seu código preenchido):", loginUrl, "", "💡 *Você não precisa clicar sempre no link.* Basta abrir o site *dtflexpro.com* e entrar na *Área do Cliente* — seu acesso fica salvo neste navegador.", "", "⚠️ Importante: o acesso é vinculado a *1 dispositivo*. Se precisar trocar, fale com a gente por aqui.", "", "Equipe DTFlexPRO 💛"].join("\n");
+  const loginUrl = `https://dtflexpro2.netlify.app/login?email=${encodeURIComponent(item.email)}&code=${encodeURIComponent(item.access_code)}`;
+  return ["🚀 *Seu acesso ao DTFlexPRO está liberado!*", "", `📦 ${plano}`, `📧 E-mail: ${item.email}`, `🔑 Código de acesso: *${item.access_code}*`, `⏰ ${validade}`, "", "👉 Entre direto pelo link (já vem com seu código preenchido):", loginUrl, "", "💡 *Você não precisa clicar sempre no link.* Basta abrir o site *dtflexpro2.netlify.app* e entrar com seu e-mail e código — seu acesso fica salvo neste navegador.", "", "⚠️ Importante: o acesso é vinculado a *1 dispositivo*. Se precisar trocar, fale com a gente por aqui.", "", "Equipe DTFlexPRO 💛"].join("\n");
 }
 const PLAN_CHECKOUT = {
   mensal: {
     price: "R$ 47",
     cadence: "30 dias",
-    url: "https://www.dtflexpro.com/pagamento?plano=mensal"
+    url: "https://dtflexpro2.netlify.app/pagamento?plano=mensal"
   },
   anual: {
     price: "R$ 147",
     cadence: "365 dias",
-    url: "https://www.dtflexpro.com/pagamento?plano=anual"
+    url: "https://dtflexpro2.netlify.app/pagamento?plano=anual"
   }
 };
 function buildBillingMessage(item) {

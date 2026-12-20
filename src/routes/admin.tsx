@@ -809,6 +809,39 @@ function AdminPage() {
                       <div className="flex flex-wrap justify-end gap-1">
                         <Button
                           size="sm"
+                          variant="outline"
+                          onClick={async () => {
+                            const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
+                            const nextDate = window.prompt(
+                              `Nova data de expiração para ${item.email} (AAAA-MM-DD):`,
+                              current,
+                            );
+                            if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
+                              if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                              return;
+                            }
+                            try {
+                              await saveExpiry({
+                                data: {
+                                  accessId: item.id,
+                                  expiresAt: nextDate.trim(),
+                                  planCode:
+                                    item.plan_code === "anual" || item.plan_code === "teste"
+                                      ? item.plan_code
+                                      : "mensal",
+                                },
+                              });
+                              toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                              await loadDashboard();
+                            } catch {
+                              toast.error("Falha ao atualizar a data de validade.");
+                            }
+                          }}
+                        >
+                          Alterar data
+                        </Button>
+                        <Button
+                          size="sm"
                           variant="secondary"
                           onClick={async () => {
                             const msg = buildClientMessage(item);
@@ -904,6 +937,39 @@ function AdminPage() {
                         </Button>
 
 
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={async () => {
+                            const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
+                            const nextDate = window.prompt(
+                              `Nova data de expiração para ${item.email} (AAAA-MM-DD):`,
+                              current,
+                            );
+                            if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
+                              if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                              return;
+                            }
+                            try {
+                              await saveExpiry({
+                                data: {
+                                  accessId: item.id,
+                                  expiresAt: nextDate.trim(),
+                                  planCode:
+                                    item.plan_code === "anual" || item.plan_code === "teste"
+                                      ? item.plan_code
+                                      : "mensal",
+                                },
+                              });
+                              toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                              await loadDashboard();
+                            } catch {
+                              toast.error("Falha ao atualizar a data de validade.");
+                            }
+                          }}
+                        >
+                          Alterar data
+                        </Button>
                         <Button
                           size="sm"
                           variant="secondary"
@@ -1077,7 +1143,7 @@ function buildClientMessage(item: {
   const validade = isLifetime
     ? "Vitalício — acesso permanente"
     : `Válido até: ${formatDate(item.expires_at)}`;
-  const loginUrl = `https://dtflexpro.com/login?email=${encodeURIComponent(
+  const loginUrl = `https://dtflexpro2.netlify.app/login?email=${encodeURIComponent(
     item.email,
   )}&code=${encodeURIComponent(item.access_code)}`;
 
@@ -1092,7 +1158,7 @@ function buildClientMessage(item: {
     "👉 Entre direto pelo link (já vem com seu código preenchido):",
     loginUrl,
     "",
-    "💡 *Você não precisa clicar sempre no link.* Basta abrir o site *dtflexpro.com* e entrar na *Área do Cliente* — seu acesso fica salvo neste navegador.",
+    "💡 *Você não precisa clicar sempre no link.* Basta abrir o site *dtflexpro2.netlify.app* e entrar com seu e-mail e código — seu acesso fica salvo neste navegador.",
     "",
     "⚠️ Importante: o acesso é vinculado a *1 dispositivo*. Se precisar trocar, fale com a gente por aqui.",
     "",
@@ -1101,8 +1167,8 @@ function buildClientMessage(item: {
 }
 
 const PLAN_CHECKOUT = {
-  mensal: { price: "R$ 47", cadence: "30 dias", url: "https://www.dtflexpro.com/pagamento?plano=mensal" },
-  anual: { price: "R$ 147", cadence: "365 dias", url: "https://www.dtflexpro.com/pagamento?plano=anual" },
+  mensal: { price: "R$ 47", cadence: "30 dias", url: "https://dtflexpro2.netlify.app/pagamento?plano=mensal" },
+  anual: { price: "R$ 147", cadence: "365 dias", url: "https://dtflexpro2.netlify.app/pagamento?plano=anual" },
 } as const;
 
 function buildBillingMessage(item: {
