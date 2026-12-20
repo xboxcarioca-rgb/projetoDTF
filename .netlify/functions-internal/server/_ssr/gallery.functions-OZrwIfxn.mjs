@@ -1,6 +1,9 @@
 import { c as createServerRpc } from "./createServerRpc-wV0Vk4NU.mjs";
 import { c as createServerFn } from "./index.mjs";
-import { o as objectType, a3 as arrayType, a0 as stringType, a2 as booleanType, a4 as recordType, a5 as anyType, a1 as numberType } from "../_libs/zod.mjs";
+import { D as DEFAULT_COVERFLOW_CONFIG } from "./gallery-types-DJvlG9vx.mjs";
+import "../_libs/seroval.mjs";
+import "../_libs/react.mjs";
+import { o as objectType, a0 as stringType, a3 as arrayType, a1 as numberType, a2 as booleanType, a4 as recordType, a5 as anyType } from "../_libs/zod.mjs";
 import "node:async_hooks";
 import "../_libs/h3-v2.mjs";
 import "../_libs/rou3.mjs";
@@ -8,10 +11,8 @@ import "../_libs/srvx.mjs";
 import "node:stream";
 import "../_libs/tanstack__router-core.mjs";
 import "../_libs/tanstack__history.mjs";
-import "../_libs/seroval.mjs";
 import "../_libs/cookie-es.mjs";
 import "../_libs/seroval-plugins.mjs";
-import "../_libs/react.mjs";
 import "../_libs/tanstack__react-router.mjs";
 import "../_libs/react-dom.mjs";
 import "util";
@@ -19,43 +20,6 @@ import "async_hooks";
 import "stream";
 import "crypto";
 import "../_libs/isbot.mjs";
-const DEFAULT_COVERFLOW_CONFIG = {
-  galleryHeight: 520,
-  cardWidth: 300,
-  cardSpacing: 105,
-  perspective: 1200,
-  sideTiltDeg: 42,
-  depthOffset: 170,
-  animationSpeedMs: 420,
-  visibleSideCount: 3,
-  autoplay: false,
-  autoplayIntervalMs: 3200,
-  autoplayDirection: "forward",
-  loop: true,
-  showTitles: true,
-  titlePosition: "bottom",
-  titleFont: "sans",
-  backgroundColor: "#060608",
-  cardRadius: 16,
-  cardBorderAndShadow: "neon",
-  objectFit: "contain"
-};
-const AI_CATEGORIES = [
-  "Anime / Mangá",
-  "Super-Heróis",
-  "Games",
-  "Desenhos / Geek",
-  "Filmes e Séries",
-  "Streetwear / Urban",
-  "Música / Bandas",
-  "Esportes",
-  "Camisas",
-  "Logotipos",
-  "Design e ilustrações",
-  "Artes para redes sociais",
-  "Fundos e texturas",
-  "Outros"
-];
 function mapDbImage(row) {
   return {
     id: row.id,
@@ -101,7 +65,7 @@ const getGalleryDashboard = createServerFn({
   } = await import("./gallery-telegram.server-DGS9x75i.mjs");
   const {
     isGalleryAIConfigured
-  } = await import("./gallery-ai.server-CPpb7ADU.mjs");
+  } = await import("./gallery-ai.server-KbpUVN6t.mjs");
   const {
     supabaseAdmin
   } = await import("./client.server-BMj2q4-x.mjs");
@@ -410,7 +374,7 @@ const organizeImagesAiFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     organizeOwnerImagesWithAI
-  } = await import("./gallery-ai.server-CPpb7ADU.mjs");
+  } = await import("./gallery-ai.server-KbpUVN6t.mjs");
   const ownerKey = await getGalleryOwnerKey();
   return organizeOwnerImagesWithAI(ownerKey, data.imageIds);
 });
@@ -555,8 +519,7 @@ const saveCoverflowConfigFn = createServerFn({
     ok: true
   };
 });
-const gallery_functions = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-  __proto__: null,
+export {
   browseGoogleDriveFn_createServerFn_handler,
   disconnectGoogleDriveFn_createServerFn_handler,
   disconnectTelegramFn_createServerFn_handler,
@@ -575,8 +538,4 @@ const gallery_functions = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.d
   syncGoogleDriveFn_createServerFn_handler,
   toggleFavoriteImageFn_createServerFn_handler,
   updateImageMetaFn_createServerFn_handler
-}, Symbol.toStringTag, { value: "Module" }));
-export {
-  AI_CATEGORIES as A,
-  gallery_functions as g
 };

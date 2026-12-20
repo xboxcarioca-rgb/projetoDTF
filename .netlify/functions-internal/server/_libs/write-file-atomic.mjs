@@ -1,7 +1,7 @@
 import { r as requireGracefulFs } from "./graceful-fs.mjs";
 import { r as requireSlide } from "./slide.mjs";
 import { r as requireImurmurhash } from "./imurmurhash.mjs";
-import require$$1 from "util";
+import require$$0 from "util";
 var writeFileAtomic = { exports: {} };
 var hasRequiredWriteFileAtomic;
 function requireWriteFileAtomic() {
@@ -13,7 +13,7 @@ function requireWriteFileAtomic() {
   var fs = requireGracefulFs();
   var chain = requireSlide().chain;
   var MurmurHash3 = requireImurmurhash();
-  var extend = Object.assign || require$$1._extend;
+  var extend = Object.assign || require$$0._extend;
   var invocations = 0;
   function getTmpname(filename) {
     return filename + "." + MurmurHash3(__filename).hash(String(process.pid)).hash(String(++invocations)).result();

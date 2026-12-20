@@ -470,7 +470,7 @@ const registerTrialAccess = createServerFn({
 const activateTrialAsPaid = createServerFn({
   method: "POST"
 }).inputValidator(activateTrialSchema).handler(createSsrRpc("e14529d315452822e1b205eb9f9a784371259618cbb2041627fecbbc4d57bb21"));
-const $$splitComponentImporter$d = () => import("./index-C0X6HC0h.mjs");
+const $$splitComponentImporter$d = () => import("./index-BZ8uSVbP.mjs");
 const Route$r = createFileRoute()({
   beforeLoad: async () => {
     const session = await getAccessSession();
@@ -580,9 +580,9 @@ const lookupAffiliateBySlug = createServerFn({
 }).inputValidator(objectType({
   slug: stringType().trim().min(1).max(40)
 })).handler(createSsrRpc("d7f7c0cfd3d0870a0d2570a8a9a211b5d5ec61ac27f9c5bd16894e4faedca0d1"));
-const $$splitNotFoundComponentImporter$1 = () => import("../_slug-DFgjH2Q8.mjs");
-const $$splitErrorComponentImporter$3 = () => import("../_slug-Cu0GLRpA.mjs");
-const $$splitComponentImporter$c = () => import("../_slug-CQ5aA8xn.mjs");
+const $$splitNotFoundComponentImporter$1 = () => import("../_slug-DSN4-6l1.mjs");
+const $$splitErrorComponentImporter$3 = () => import("../_slug-Ckct5ovs.mjs");
+const $$splitComponentImporter$c = () => import("../_slug-Bqfe08aj.mjs");
 const RESERVED = /* @__PURE__ */ new Set(["admin", "app", "login", "afiliado", "afiliados", "api", "auth", "logout", "register", "signup", "checkout", "dashboard", "painel", "lovable", "validate-access-code", "verify-admin", "r", "favicon.ico", "robots.txt", "sitemap.xml"]);
 const Route$q = createFileRoute()({
   staticData: {
@@ -627,7 +627,7 @@ const Route$q = createFileRoute()({
   errorComponent: lazyRouteComponent($$splitErrorComponentImporter$3, "errorComponent"),
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter$1, "notFoundComponent")
 });
-const $$splitComponentImporter$b = () => import("./admin-DGid6GSg.mjs");
+const $$splitComponentImporter$b = () => import("./admin-DfrK7jlT.mjs");
 const Route$p = createFileRoute()({
   staticData: {
     sitemap: false
@@ -794,7 +794,7 @@ const TableCell = reactExports.forwardRef(({ className, ...props }, ref) => /* @
 TableCell.displayName = "TableCell";
 const TableCaption = reactExports.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsxRuntimeExports.jsx("caption", { ref, className: cn("mt-4 text-sm text-muted-foreground", className), ...props }));
 TableCaption.displayName = "TableCaption";
-const $$splitComponentImporter$a = () => import("./afiliado-CnbMe9N2.mjs");
+const $$splitComponentImporter$a = () => import("./afiliado-DGfPSOte.mjs");
 const Route$o = createFileRoute()({
   staticData: {
     sitemap: true
@@ -809,9 +809,9 @@ const Route$o = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$a, "component")
 });
-const $$splitComponentImporter$9 = () => import("./app-DhM4gcod.mjs");
-const $$splitNotFoundComponentImporter = () => import("./app-CwJVyzYP.mjs");
-const $$splitErrorComponentImporter$2 = () => import("./app-Cmpw_miv.mjs");
+const $$splitComponentImporter$9 = () => import("./app-DEUZTa42.mjs");
+const $$splitNotFoundComponentImporter = () => import("./app-BOCRm2cG.mjs");
+const $$splitErrorComponentImporter$2 = () => import("./app-DF2gkj8c.mjs");
 const Route$n = createFileRoute()({
   beforeLoad: async () => {
     const session = await getAccessSession();
@@ -854,7 +854,7 @@ const Route$n = createFileRoute()({
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter, "notFoundComponent"),
   component: lazyRouteComponent($$splitComponentImporter$9, "component")
 });
-const $$splitComponentImporter$8 = () => import("./confirmar-compra-D_58myGW.mjs");
+const $$splitComponentImporter$8 = () => import("./confirmar-compra-D7TZhDg3.mjs");
 const Route$m = createFileRoute()({
   staticData: {
     sitemap: false
@@ -927,7 +927,7 @@ function oauthReturnPath(value) {
     return "/";
   }
 }
-const $$splitComponentImporter$6 = () => import("./login-KDEBOEyG.mjs");
+const $$splitComponentImporter$6 = () => import("./login-aDXnteIN.mjs");
 const Route$k = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1100,7 +1100,7 @@ const Route$j = createFileRoute()({
     }
   }
 });
-const $$splitComponentImporter$5 = () => import("./pagamento-CLpqAKn9.mjs");
+const $$splitComponentImporter$5 = () => import("./pagamento-CQD70-Sc.mjs");
 const searchSchema = objectType({
   plano: enumType(["mensal", "anual"]).catch("anual")
 });
@@ -1134,7 +1134,7 @@ const Route$i = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-const $$splitComponentImporter$4 = () => import("./pagamento-retorno-C4OKUbXQ.mjs");
+const $$splitComponentImporter$4 = () => import("./pagamento-retorno-CzFtUEEA.mjs");
 const Route$h = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1168,7 +1168,7 @@ const Route$h = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-const $$splitComponentImporter$3 = () => import("./pedido-DDHJ5BkZ.mjs");
+const $$splitComponentImporter$3 = () => import("./pedido-Cx0IaZ3e.mjs");
 const Route$g = createFileRoute()({
   staticData: {
     sitemap: true
@@ -1559,8 +1559,8 @@ const getPublishedCatalog = createServerFn({
 }).inputValidator((input) => objectType({
   token: stringType().uuid()
 }).parse(input)).handler(createSsrRpc("16a6f59270851bf2c89ae54bfc8708b0370a0dc31f4a70a2a95091936814d8f5"));
-const $$splitComponentImporter$1 = () => import("./catalogo._token-D7KhFL8W.mjs");
-const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-8n3Gk4XT.mjs");
+const $$splitComponentImporter$1 = () => import("./catalogo._token-DbvOEsSQ.mjs");
+const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-DAbNgiQk.mjs");
 const Route$7 = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1604,8 +1604,8 @@ const Route$7 = createFileRoute()({
 function oauthApi() {
   return supabase.auth.oauth;
 }
-const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-E3-HViEY.mjs");
-const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-DgOcDBP0.mjs");
+const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-CGYnSos8.mjs");
+const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-BjPGil9n.mjs");
 const Route$6 = createFileRoute()({
   staticData: {
     sitemap: false
@@ -2858,60 +2858,60 @@ const router = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProper
 }, Symbol.toStringTag, { value: "Module" }));
 export {
   Route$7 as $,
-  resetActiveSession as A,
+  updateDeviceLimit as A,
   Button as B,
   Card as C,
-  sendDeviceWarning as D,
-  regenerateAccessCode as E,
-  revokeAccess as F,
-  getAdminDashboardData as G,
-  loginAffiliate as H,
+  resetActiveSession as D,
+  sendDeviceWarning as E,
+  regenerateAccessCode as F,
+  revokeAccess as G,
+  getAdminDashboardData as H,
   Input as I,
-  signupAffiliate as J,
-  submitAffiliateSale as K,
+  loginAffiliate as J,
+  signupAffiliate as K,
   Label as L,
-  updateAffiliateProfile as M,
-  logoutAffiliate as N,
-  getAffiliateDashboard as O,
-  pingAccessSession as P,
-  logoutAccessSession as Q,
+  submitAffiliateSale as M,
+  updateAffiliateProfile as N,
+  logoutAffiliate as O,
+  getAffiliateDashboard as P,
+  pingAccessSession as Q,
   Route$q as R,
-  getAccessSession as S,
+  logoutAccessSession as S,
   Table as T,
-  Route$m as U,
-  Route$k as V,
-  releaseOwnDeviceSession as W,
-  validateAccessCode as X,
-  Route$i as Y,
-  Route$h as Z,
-  createSsrRpc as _,
+  getAccessSession as U,
+  Route$m as V,
+  Route$k as W,
+  releaseOwnDeviceSession as X,
+  validateAccessCode as Y,
+  Route$i as Z,
+  Route$h as _,
   featureItems as a,
   Route$6 as a0,
   oauthApi as a1,
   router as a2,
   proofBadge as b,
   cn as c,
-  TableHeader as d,
-  TableRow as e,
+  createSsrRpc as d,
+  TableHeader as e,
   faqItems as f,
-  TableHead as g,
-  TableBody as h,
-  TableCell as i,
-  getAdminSession as j,
-  deleteAccess as k,
+  TableRow as g,
+  TableHead as h,
+  TableBody as i,
+  TableCell as j,
+  getAdminSession as k,
   logoutAdminSession as l,
-  activateTrialAsPaid as m,
-  getAffiliateAdminData as n,
-  activateAffiliateSale as o,
+  deleteAccess as m,
+  activateTrialAsPaid as n,
+  getAffiliateAdminData as o,
   pricingOptions as p,
-  markAffiliateSalePaid as q,
+  activateAffiliateSale as q,
   registerTrialAccess as r,
   steps as s,
   testimonialItems as t,
-  deleteAffiliateSale as u,
+  markAffiliateSalePaid as u,
   verifyAdminPassword as v,
-  generateManualAccessCode as w,
-  setAccessExpiry as x,
-  registerProvisionalAccess as y,
-  updateDeviceLimit as z
+  deleteAffiliateSale as w,
+  generateManualAccessCode as x,
+  setAccessExpiry as y,
+  registerProvisionalAccess as z
 };

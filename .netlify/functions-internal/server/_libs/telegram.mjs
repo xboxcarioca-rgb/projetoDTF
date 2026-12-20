@@ -1,18 +1,18 @@
-import require$$1 from "util";
+import require$$0 from "util";
 import { r as requireBigInteger } from "./big-integer.mjs";
 import crypto__default from "crypto";
-import { r as require$$0 } from "./ts-custom-error.mjs";
+import { r as require$$0$1 } from "./ts-custom-error.mjs";
 import { r as requirePako } from "./pako.mjs";
 import { r as requireWebsocket } from "./websocket.mjs";
 import { r as requireLib$1 } from "./async-mutex.mjs";
 import require$$4 from "net";
 import { r as requireBuild } from "./socks.mjs";
-import { r as require$$1$1 } from "./cryptography__aes.mjs";
+import { r as require$$1 } from "./cryptography__aes.mjs";
 import require$$2 from "os";
 import { r as requireMime } from "./mime.mjs";
 import { r as requireLib } from "./htmlparser2.mjs";
-import require$$0$1 from "fs";
-import require$$0$2 from "path";
+import require$$0$2 from "fs";
+import require$$0$3 from "path";
 import { r as requireStore2 } from "./store2.mjs";
 import { r as requireLocalStorage$1 } from "./node-localstorage.mjs";
 var telegram = {};
@@ -25,7 +25,7 @@ function requireInspect() {
   (function(exports$1) {
     Object.defineProperty(exports$1, "__esModule", { value: true });
     exports$1.inspect = void 0;
-    var util_1 = require$$1;
+    var util_1 = require$$0;
     Object.defineProperty(exports$1, "inspect", { enumerable: true, get: function() {
       return util_1.inspect;
     } });
@@ -6973,7 +6973,7 @@ function requireRPCBaseErrors() {
   hasRequiredRPCBaseErrors = 1;
   Object.defineProperty(RPCBaseErrors, "__esModule", { value: true });
   RPCBaseErrors.TimedOutError = RPCBaseErrors.ServerError = RPCBaseErrors.FloodError = RPCBaseErrors.AuthKeyError = RPCBaseErrors.NotFoundError = RPCBaseErrors.ForbiddenError = RPCBaseErrors.UnauthorizedError = RPCBaseErrors.BadRequestError = RPCBaseErrors.InvalidDCError = RPCBaseErrors.RPCError = void 0;
-  const ts_custom_error_1 = require$$0;
+  const ts_custom_error_1 = require$$0$1;
   class RPCError extends ts_custom_error_1.CustomError {
     constructor(message2, request, code) {
       super("{0}: {1}{2}".replace("{0}", (code === null || code === void 0 ? void 0 : code.toString()) || "").replace("{1}", message2 || "").replace("{2}", RPCError._fmtRequest(request)));
@@ -8690,7 +8690,7 @@ function requireCrypto() {
   crypto$1.randomBytes = randomBytes;
   crypto$1.pbkdf2Sync = pbkdf2Sync;
   crypto$1.createHash = createHash;
-  const aes_1 = __importDefault(require$$1$1);
+  const aes_1 = __importDefault(require$$1);
   const converters_1 = requireConverters();
   const words_1 = requireWords();
   class Counter {
@@ -9630,7 +9630,7 @@ function requireIGE() {
   Object.defineProperty(IGE, "__esModule", { value: true });
   IGE.IGE = void 0;
   const Helpers2 = requireHelpers();
-  const { IGE: aes_ige } = require$$1$1;
+  const { IGE: aes_ige } = require$$1;
   class IGENEW {
     constructor(key, iv) {
       this.ige = new aes_ige(key, iv);
@@ -12329,7 +12329,7 @@ function requireFs() {
       for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports$12, p)) __createBinding(exports$12, m, p);
     };
     Object.defineProperty(exports$1, "__esModule", { value: true });
-    __exportStar(require$$0$1, exports$1);
+    __exportStar(require$$0$2, exports$1);
   })(fs);
   return fs;
 }
@@ -12342,7 +12342,7 @@ function requirePath() {
     return mod && mod.__esModule ? mod : { "default": mod };
   };
   Object.defineProperty(path, "__esModule", { value: true });
-  const path_1 = __importDefault(require$$0$2);
+  const path_1 = __importDefault(require$$0$3);
   path.default = path_1.default;
   return path;
 }

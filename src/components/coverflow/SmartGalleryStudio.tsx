@@ -58,11 +58,12 @@ type QuickFilter =
   | "duplicates";
 
 interface SmartGalleryStudioProps {
+  isAdminMode?: boolean;
   onClose?: () => void;
   onUseInHalftone?: (file: { url: string; name: string }) => void;
 }
 
-export function SmartGalleryStudio({ onClose, onUseInHalftone }: SmartGalleryStudioProps) {
+export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }: SmartGalleryStudioProps) {
   const [loading, setLoading] = useState(true);
   const [authRequired, setAuthRequired] = useState(false);
   const [images, setImages] = useState<GalleryImageItem[]>([]);
@@ -356,75 +357,79 @@ export function SmartGalleryStudio({ onClose, onUseInHalftone }: SmartGalleryStu
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              onClick={() => setShowDriveModal(true)}
-              className="h-9 gap-1.5 bg-white/10 text-xs font-semibold text-white hover:bg-white/20"
-            >
-              <Cloud className="h-4 w-4 text-emerald-400" />
-              CONECTAR GOOGLE DRIVE
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              onClick={() => setShowTelegramModal(true)}
-              className="h-9 gap-1.5 bg-sky-600/90 text-xs font-semibold text-white hover:bg-sky-500"
-            >
-              <Send className="h-4 w-4" />
-              CONECTAR TELEGRAM
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              onClick={handleOrganizeWithAI}
-              disabled={organizingAi || images.length === 0}
-              className="h-9 gap-1.5 bg-[#ea011a] text-xs font-semibold text-white hover:bg-[#c80016]"
-            >
-              {organizingAi ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Sparkles className="h-4 w-4" />
-              )}
-              ORGANIZAR IMAGENS COM IA
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setShowSettings((s) => !s)}
-              className="h-9 gap-1.5 border-white/15 bg-white/5 text-xs"
-            >
-              <Settings className="h-4 w-4" />
-              Configurações
-            </Button>
-          </div>
+          {isAdminMode && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => setShowDriveModal(true)}
+                className="h-9 gap-1.5 bg-white/10 text-xs font-semibold text-white hover:bg-white/20"
+              >
+                <Cloud className="h-4 w-4 text-emerald-400" />
+                CONECTAR GOOGLE DRIVE
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => setShowTelegramModal(true)}
+                className="h-9 gap-1.5 bg-sky-600/90 text-xs font-semibold text-white hover:bg-sky-500"
+              >
+                <Send className="h-4 w-4" />
+                CONECTAR TELEGRAM
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                onClick={handleOrganizeWithAI}
+                disabled={organizingAi || images.length === 0}
+                className="h-9 gap-1.5 bg-[#ea011a] text-xs font-semibold text-white hover:bg-[#c80016]"
+              >
+                {organizingAi ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Sparkles className="h-4 w-4" />
+                )}
+                ORGANIZAR IMAGENS COM IA
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setShowSettings((s) => !s)}
+                className="h-9 gap-1.5 border-white/15 bg-white/5 text-xs"
+              >
+                <Settings className="h-4 w-4" />
+                Configurações
+              </Button>
+            </div>
+          )}
         </div>
 
-        {/* Status Indicators */}
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 border-t border-white/5 px-4 py-2 text-[11px] text-zinc-400">
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                connections.google_drive.connected ? "bg-emerald-400" : "bg-zinc-600"
-              }`}
-            />
-            Google Drive: {connections.google_drive.connected ? "Conectado" : "Desconectado"}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                connections.telegram.connected ? "bg-sky-400" : "bg-zinc-600"
-              }`}
-            />
-            Telegram: {connections.telegram.connected ? "Conectado" : "Desconectado"}
-          </span>
-          <span>Última sincronização: {lastSync}</span>
-          <span>Imagens: {images.length}</span>
-          <span>Pastas/Grupos: {connectedContainersCount}</span>
-          <span>Categorias: {categories.length}</span>
-        </div>
+        {/* Status Indicators (somente Admin) */}
+        {isAdminMode && (
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 border-t border-white/5 px-4 py-2 text-[11px] text-zinc-400">
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  connections.google_drive.connected ? "bg-emerald-400" : "bg-zinc-600"
+                }`}
+              />
+              Google Drive: {connections.google_drive.connected ? "Conectado" : "Desconectado"}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  connections.telegram.connected ? "bg-sky-400" : "bg-zinc-600"
+                }`}
+              />
+              Telegram: {connections.telegram.connected ? "Conectado" : "Desconectado"}
+            </span>
+            <span>Última sincronização: {lastSync}</span>
+            <span>Imagens: {images.length}</span>
+            <span>Pastas/Grupos: {connectedContainersCount}</span>
+            <span>Categorias: {categories.length}</span>
+          </div>
+        )}
       </header>
 
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6">

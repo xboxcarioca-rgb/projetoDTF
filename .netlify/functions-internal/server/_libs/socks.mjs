@@ -1,7 +1,7 @@
 import require$$2 from "events";
 import require$$4 from "net";
 import { r as requireSmartbuffer } from "./smart-buffer.mjs";
-import require$$5 from "stream";
+import require$$1 from "stream";
 import { r as requireIpAddress } from "./ip-address.mjs";
 var build = {};
 var socksclient = {};
@@ -158,7 +158,7 @@ function requireHelpers() {
   helpers.ipToBuffer = ipToBuffer;
   const util_1 = requireUtil();
   const constants_1 = requireConstants();
-  const stream = require$$5;
+  const stream = require$$1;
   const ip_address_1 = /* @__PURE__ */ requireIpAddress();
   const net = require$$4;
   function validateSocksClientOptions(options, acceptedCommands = ["connect", "bind", "associate"]) {

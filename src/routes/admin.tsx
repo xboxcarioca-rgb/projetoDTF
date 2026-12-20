@@ -33,6 +33,7 @@ import {
 } from "@/lib/affiliate.functions";
 import logo from "@/assets/dtflexpro-logo.png.asset.json";
 import { HalftoneOrdersAdmin } from "@/components/admin/HalftoneOrdersAdmin";
+import { SmartGalleryStudio } from "@/components/coverflow/SmartGalleryStudio";
 import { ChevronDown, ChevronRight, Users, MessageCircle, AlertTriangle, Search } from "lucide-react";
 
 interface MonthlyMetric {
@@ -159,7 +160,7 @@ function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [manualLoading, setManualLoading] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardPayload>(EMPTY);
-  const [tab, setTab] = useState<"geral" | "afiliados" | "halftone" | "testes">("geral");
+  const [tab, setTab] = useState<"geral" | "afiliados" | "halftone" | "testes" | "drive">("geral");
   const [codeSearch, setCodeSearch] = useState("");
   const activateTrial = useServerFn(activateTrialAsPaid);
 
@@ -317,6 +318,17 @@ function AdminPage() {
           </button>
           <button
             type="button"
+            onClick={() => setTab("drive")}
+            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              tab === "drive"
+                ? "border-[#ea011a] text-[#ea011a]"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            Drive (3D)
+          </button>
+          <button
+            type="button"
             onClick={() => setTab("halftone")}
             className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
               tab === "halftone"
@@ -351,6 +363,8 @@ function AdminPage() {
         </nav>
 
         {tab === "halftone" && <HalftoneOrdersAdmin />}
+
+        {tab === "drive" && <SmartGalleryStudio isAdminMode />}
 
         {tab === "testes" && (
           <TrialSignupsSection

@@ -1,9 +1,9 @@
 import require$$0 from "constants";
-import require$$5$1 from "assert";
+import require$$5 from "assert";
 import { d as commonjsGlobal } from "./react.mjs";
-import require$$0$1 from "fs";
-import require$$5 from "stream";
-import require$$1 from "util";
+import require$$0$2 from "fs";
+import require$$1 from "stream";
+import require$$0$1 from "util";
 var polyfills;
 var hasRequiredPolyfills;
 function requirePolyfills() {
@@ -297,7 +297,7 @@ var hasRequiredLegacyStreams;
 function requireLegacyStreams() {
   if (hasRequiredLegacyStreams) return legacyStreams;
   hasRequiredLegacyStreams = 1;
-  var Stream = require$$5.Stream;
+  var Stream = require$$1.Stream;
   legacyStreams = legacy;
   function legacy(fs) {
     return {
@@ -417,11 +417,11 @@ var hasRequiredGracefulFs;
 function requireGracefulFs() {
   if (hasRequiredGracefulFs) return gracefulFs;
   hasRequiredGracefulFs = 1;
-  var fs = require$$0$1;
+  var fs = require$$0$2;
   var polyfills2 = requirePolyfills();
   var legacy = requireLegacyStreams();
   var clone = requireClone();
-  var util = require$$1;
+  var util = require$$0$1;
   var gracefulQueue;
   var previousSymbol;
   if (typeof Symbol === "function" && typeof Symbol.for === "function") {
@@ -480,7 +480,7 @@ function requireGracefulFs() {
     if (/\bgfs4\b/i.test(process.env.NODE_DEBUG || "")) {
       process.on("exit", function() {
         debug(fs[gracefulQueue]);
-        require$$5$1.equal(fs[gracefulQueue].length, 0);
+        require$$5.equal(fs[gracefulQueue].length, 0);
       });
     }
   }

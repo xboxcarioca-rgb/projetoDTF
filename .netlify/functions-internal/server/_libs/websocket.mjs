@@ -3,7 +3,7 @@ import require$$0$1 from "buffer";
 import { d as commonjsGlobal } from "./react.mjs";
 import require$$2 from "events";
 import { r as requireSrc } from "./debug.mjs";
-import require$$1 from "util";
+import require$$0$2 from "util";
 import crypto__default from "crypto";
 import { r as requireBufferutil } from "./bufferutil.mjs";
 import { r as requireUtf8Validate } from "./utf-8-validate.mjs";
@@ -426,7 +426,7 @@ function requireFastBufferList() {
       return self.take("binary");
     };
   }
-  require$$1.inherits(BufferList, EventEmitter);
+  require$$0$2.inherits(BufferList, EventEmitter);
   return FastBufferList.exports;
 }
 var WebSocketConnection_1;
@@ -434,7 +434,7 @@ var hasRequiredWebSocketConnection;
 function requireWebSocketConnection() {
   if (hasRequiredWebSocketConnection) return WebSocketConnection_1;
   hasRequiredWebSocketConnection = 1;
-  var util = require$$1;
+  var util = require$$0$2;
   var utils2 = requireUtils();
   var EventEmitter = require$$2.EventEmitter;
   var WebSocketFrame = requireWebSocketFrame();
@@ -1156,7 +1156,7 @@ function requireWebSocketRequest() {
   if (hasRequiredWebSocketRequest) return WebSocketRequest_1;
   hasRequiredWebSocketRequest = 1;
   var crypto = crypto__default;
-  var util = require$$1;
+  var util = require$$0$2;
   var url = require$$2$1;
   var EventEmitter = require$$2.EventEmitter;
   var WebSocketConnection = requireWebSocketConnection();
@@ -1565,7 +1565,7 @@ function requireWebSocketServer() {
   hasRequiredWebSocketServer = 1;
   var extend = requireUtils().extend;
   var utils2 = requireUtils();
-  var util = require$$1;
+  var util = require$$0$2;
   var debug = requireSrc()("websocket:server");
   var EventEmitter = require$$2.EventEmitter;
   var WebSocketRequest = requireWebSocketRequest();
@@ -1773,7 +1773,7 @@ function requireWebSocketClient() {
   hasRequiredWebSocketClient = 1;
   var utils2 = requireUtils();
   var extend = utils2.extend;
-  var util = require$$1;
+  var util = require$$0$2;
   var EventEmitter = require$$2.EventEmitter;
   var http = http___default;
   var https = https___default;
@@ -2067,7 +2067,7 @@ var hasRequiredWebSocketRouterRequest;
 function requireWebSocketRouterRequest() {
   if (hasRequiredWebSocketRouterRequest) return WebSocketRouterRequest_1;
   hasRequiredWebSocketRouterRequest = 1;
-  var util = require$$1;
+  var util = require$$0$2;
   var EventEmitter = require$$2.EventEmitter;
   function WebSocketRouterRequest(webSocketRequest, resolvedProtocol) {
     EventEmitter.call(this);
@@ -2105,7 +2105,7 @@ function requireWebSocketRouter() {
   if (hasRequiredWebSocketRouter) return WebSocketRouter_1;
   hasRequiredWebSocketRouter = 1;
   var extend = requireUtils().extend;
-  var util = require$$1;
+  var util = require$$0$2;
   var EventEmitter = require$$2.EventEmitter;
   var WebSocketRouterRequest = requireWebSocketRouterRequest();
   function WebSocketRouter(config) {

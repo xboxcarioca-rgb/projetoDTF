@@ -1,8 +1,8 @@
-import require$$0 from "tty";
-import require$$0$1 from "fs";
+import require$$0$1 from "tty";
+import require$$0$2 from "fs";
 import require$$4 from "net";
 import { r as requireMs } from "./ms.mjs";
-import require$$1 from "util";
+import require$$0 from "util";
 var src = { exports: {} };
 var browser = { exports: {} };
 var debug = { exports: {} };
@@ -207,8 +207,8 @@ function requireNode() {
   if (hasRequiredNode) return node.exports;
   hasRequiredNode = 1;
   (function(module, exports$1) {
-    var tty = require$$0;
-    var util = require$$1;
+    var tty = require$$0$1;
+    var util = require$$0;
     exports$1 = module.exports = requireDebug();
     exports$1.init = init;
     exports$1.log = log;
@@ -287,7 +287,7 @@ function requireNode() {
           }
           break;
         case "FILE":
-          var fs = require$$0$1;
+          var fs = require$$0$2;
           stream2 = new fs.SyncWriteStream(fd2, { autoClose: false });
           stream2._type = "fs";
           break;
