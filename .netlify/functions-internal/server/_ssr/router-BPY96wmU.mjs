@@ -470,7 +470,7 @@ const registerTrialAccess = createServerFn({
 const activateTrialAsPaid = createServerFn({
   method: "POST"
 }).inputValidator(activateTrialSchema).handler(createSsrRpc("e14529d315452822e1b205eb9f9a784371259618cbb2041627fecbbc4d57bb21"));
-const $$splitComponentImporter$d = () => import("./index-BoDka4bA.mjs");
+const $$splitComponentImporter$d = () => import("./index-BHAF4Nn3.mjs");
 const Route$r = createFileRoute()({
   beforeLoad: async () => {
     const session = await getAccessSession();
@@ -580,9 +580,9 @@ const lookupAffiliateBySlug = createServerFn({
 }).inputValidator(objectType({
   slug: stringType().trim().min(1).max(40)
 })).handler(createSsrRpc("d7f7c0cfd3d0870a0d2570a8a9a211b5d5ec61ac27f9c5bd16894e4faedca0d1"));
-const $$splitNotFoundComponentImporter$1 = () => import("../_slug-fH57I_Gt.mjs");
-const $$splitErrorComponentImporter$3 = () => import("../_slug-crCUAQxP.mjs");
-const $$splitComponentImporter$c = () => import("../_slug-BeDUzViq.mjs");
+const $$splitNotFoundComponentImporter$1 = () => import("../_slug-DHBNByNU.mjs");
+const $$splitErrorComponentImporter$3 = () => import("../_slug-B4O1k_Xw.mjs");
+const $$splitComponentImporter$c = () => import("../_slug-Dgape6RZ.mjs");
 const RESERVED = /* @__PURE__ */ new Set(["admin", "app", "login", "afiliado", "afiliados", "api", "auth", "logout", "register", "signup", "checkout", "dashboard", "painel", "lovable", "validate-access-code", "verify-admin", "r", "favicon.ico", "robots.txt", "sitemap.xml"]);
 const Route$q = createFileRoute()({
   staticData: {
@@ -627,7 +627,7 @@ const Route$q = createFileRoute()({
   errorComponent: lazyRouteComponent($$splitErrorComponentImporter$3, "errorComponent"),
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter$1, "notFoundComponent")
 });
-const $$splitComponentImporter$b = () => import("./admin-C-4_MKvV.mjs");
+const $$splitComponentImporter$b = () => import("./admin-BHYeZ7Ug.mjs");
 const Route$p = createFileRoute()({
   staticData: {
     sitemap: false
@@ -794,7 +794,7 @@ const TableCell = reactExports.forwardRef(({ className, ...props }, ref) => /* @
 TableCell.displayName = "TableCell";
 const TableCaption = reactExports.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsxRuntimeExports.jsx("caption", { ref, className: cn("mt-4 text-sm text-muted-foreground", className), ...props }));
 TableCaption.displayName = "TableCaption";
-const $$splitComponentImporter$a = () => import("./afiliado-CXkGnVtk.mjs");
+const $$splitComponentImporter$a = () => import("./afiliado-BCjYhag2.mjs");
 const Route$o = createFileRoute()({
   staticData: {
     sitemap: true
@@ -809,9 +809,9 @@ const Route$o = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$a, "component")
 });
-const $$splitComponentImporter$9 = () => import("./app-DBTTd_AD.mjs");
-const $$splitNotFoundComponentImporter = () => import("./app-kHfqUi5z.mjs");
-const $$splitErrorComponentImporter$2 = () => import("./app-CF83c-k9.mjs");
+const $$splitComponentImporter$9 = () => import("./app-B3EMB8Vh.mjs");
+const $$splitNotFoundComponentImporter = () => import("./app-BtFzNlXg.mjs");
+const $$splitErrorComponentImporter$2 = () => import("./app-uKHNr2vg.mjs");
 const Route$n = createFileRoute()({
   beforeLoad: async () => {
     const session = await getAccessSession();
@@ -854,7 +854,7 @@ const Route$n = createFileRoute()({
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter, "notFoundComponent"),
   component: lazyRouteComponent($$splitComponentImporter$9, "component")
 });
-const $$splitComponentImporter$8 = () => import("./confirmar-compra-B4vtFl1l.mjs");
+const $$splitComponentImporter$8 = () => import("./confirmar-compra-Ch2fY_iL.mjs");
 const Route$m = createFileRoute()({
   staticData: {
     sitemap: false
@@ -927,7 +927,7 @@ function oauthReturnPath(value) {
     return "/";
   }
 }
-const $$splitComponentImporter$6 = () => import("./login-DYsSo5yT.mjs");
+const $$splitComponentImporter$6 = () => import("./login-BoJS7w8F.mjs");
 const Route$k = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1100,7 +1100,7 @@ const Route$j = createFileRoute()({
     }
   }
 });
-const $$splitComponentImporter$5 = () => import("./pagamento-6eItcGTq.mjs");
+const $$splitComponentImporter$5 = () => import("./pagamento-CekMj-qX.mjs");
 const searchSchema = objectType({
   plano: enumType(["mensal", "anual"]).catch("anual")
 });
@@ -1134,7 +1134,7 @@ const Route$i = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-const $$splitComponentImporter$4 = () => import("./pagamento-retorno-BUggN9Uj.mjs");
+const $$splitComponentImporter$4 = () => import("./pagamento-retorno-WW8rWlZY.mjs");
 const Route$h = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1168,7 +1168,7 @@ const Route$h = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-const $$splitComponentImporter$3 = () => import("./pedido-DzFVXpn_.mjs");
+const $$splitComponentImporter$3 = () => import("./pedido-DJelzF4k.mjs");
 const Route$g = createFileRoute()({
   staticData: {
     sitemap: true
@@ -1559,8 +1559,8 @@ const getPublishedCatalog = createServerFn({
 }).inputValidator((input) => objectType({
   token: stringType().uuid()
 }).parse(input)).handler(createSsrRpc("16a6f59270851bf2c89ae54bfc8708b0370a0dc31f4a70a2a95091936814d8f5"));
-const $$splitComponentImporter$1 = () => import("./catalogo._token-kQ0qRZnQ.mjs");
-const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-BB22D38_.mjs");
+const $$splitComponentImporter$1 = () => import("./catalogo._token-DWUbKcGI.mjs");
+const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-bdfuNmpo.mjs");
 const Route$7 = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1604,8 +1604,8 @@ const Route$7 = createFileRoute()({
 function oauthApi() {
   return supabase.auth.oauth;
 }
-const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-7P5jlqV8.mjs");
-const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-DdV71WVQ.mjs");
+const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-BRiw43VY.mjs");
+const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-Ct998ISq.mjs");
 const Route$6 = createFileRoute()({
   staticData: {
     sitemap: false

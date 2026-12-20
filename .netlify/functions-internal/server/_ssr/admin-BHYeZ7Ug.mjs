@@ -2,9 +2,9 @@ import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-B333dPoi.mjs";
+import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-BPY96wmU.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
-import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-CSSD0ll4.mjs";
+import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-CoDHHnFM.mjs";
 import { c as createServerFn } from "./index.mjs";
 import { D as DEFAULT_COVERFLOW_CONFIG, A as AI_CATEGORIES, a as DEFAULT_GEEK_DRIVE_FOLDER } from "./gallery-types-DJvlG9vx.mjs";
 import { Q as QRCode } from "../_libs/qrcode.mjs";
@@ -2923,21 +2923,28 @@ function AdminPage() {
             ] }) : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground", children: "Direta" }) }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(TableCell, { className: "text-right", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap justify-end gap-1", children: [
               /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", variant: "outline", onClick: async () => {
-                const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
-                const nextDate = window.prompt(`Nova data de expiração para ${item.email} (AAAA-MM-DD):`, current);
-                if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
-                  if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                const current = item.expires_at ? (() => {
+                  const [y, m, d] = item.expires_at.slice(0, 10).split("-");
+                  return y && m && d ? `${d}/${m}/${y}` : "";
+                })() : "";
+                const nextDateBr = window.prompt(`Nova data de expiração para ${item.email} (DD/MM/AAAA):`, current);
+                if (!nextDateBr) return;
+                const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(nextDateBr.trim());
+                if (!match) {
+                  toast.error("Use o formato DD/MM/AAAA (ex: 31/01/2027).");
                   return;
                 }
+                const [, dd, mm, yyyy] = match;
+                const isoDate = `${yyyy}-${mm}-${dd}`;
                 try {
                   await saveExpiry({
                     data: {
                       accessId: item.id,
-                      expiresAt: nextDate.trim(),
+                      expiresAt: isoDate,
                       planCode: item.plan_code === "anual" || item.plan_code === "teste" ? item.plan_code : "mensal"
                     }
                   });
-                  toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                  toast.success(`Validade de ${item.email} alterada para ${nextDateBr.trim()}.`);
                   await loadDashboard();
                 } catch {
                   toast.error("Falha ao atualizar a data de validade.");
@@ -3017,21 +3024,28 @@ function AdminPage() {
                 }
               }, children: "Permitir" }),
               /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { size: "sm", variant: "outline", onClick: async () => {
-                const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
-                const nextDate = window.prompt(`Nova data de expiração para ${item.email} (AAAA-MM-DD):`, current);
-                if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
-                  if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                const current = item.expires_at ? (() => {
+                  const [y, m, d] = item.expires_at.slice(0, 10).split("-");
+                  return y && m && d ? `${d}/${m}/${y}` : "";
+                })() : "";
+                const nextDateBr = window.prompt(`Nova data de expiração para ${item.email} (DD/MM/AAAA):`, current);
+                if (!nextDateBr) return;
+                const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(nextDateBr.trim());
+                if (!match) {
+                  toast.error("Use o formato DD/MM/AAAA (ex: 31/01/2027).");
                   return;
                 }
+                const [, dd, mm, yyyy] = match;
+                const isoDate = `${yyyy}-${mm}-${dd}`;
                 try {
                   await saveExpiry({
                     data: {
                       accessId: item.id,
-                      expiresAt: nextDate.trim(),
+                      expiresAt: isoDate,
                       planCode: item.plan_code === "anual" || item.plan_code === "teste" ? item.plan_code : "mensal"
                     }
                   });
-                  toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                  toast.success(`Validade de ${item.email} alterada para ${nextDateBr.trim()}.`);
                   await loadDashboard();
                 } catch {
                   toast.error("Falha ao atualizar a data de validade.");

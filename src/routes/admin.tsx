@@ -811,27 +811,36 @@ function AdminPage() {
                           size="sm"
                           variant="outline"
                           onClick={async () => {
-                            const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
-                            const nextDate = window.prompt(
-                              `Nova data de expiração para ${item.email} (AAAA-MM-DD):`,
+                            const current = item.expires_at
+                              ? (() => {
+                                  const [y, m, d] = item.expires_at.slice(0, 10).split("-");
+                                  return y && m && d ? `${d}/${m}/${y}` : "";
+                                })()
+                              : "";
+                            const nextDateBr = window.prompt(
+                              `Nova data de expiração para ${item.email} (DD/MM/AAAA):`,
                               current,
                             );
-                            if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
-                              if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                            if (!nextDateBr) return;
+                            const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(nextDateBr.trim());
+                            if (!match) {
+                              toast.error("Use o formato DD/MM/AAAA (ex: 31/01/2027).");
                               return;
                             }
+                            const [, dd, mm, yyyy] = match;
+                            const isoDate = `${yyyy}-${mm}-${dd}`;
                             try {
                               await saveExpiry({
                                 data: {
                                   accessId: item.id,
-                                  expiresAt: nextDate.trim(),
+                                  expiresAt: isoDate,
                                   planCode:
                                     item.plan_code === "anual" || item.plan_code === "teste"
                                       ? item.plan_code
                                       : "mensal",
                                 },
                               });
-                              toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                              toast.success(`Validade de ${item.email} alterada para ${nextDateBr.trim()}.`);
                               await loadDashboard();
                             } catch {
                               toast.error("Falha ao atualizar a data de validade.");
@@ -941,27 +950,36 @@ function AdminPage() {
                           size="sm"
                           variant="outline"
                           onClick={async () => {
-                            const current = item.expires_at ? item.expires_at.slice(0, 10) : "";
-                            const nextDate = window.prompt(
-                              `Nova data de expiração para ${item.email} (AAAA-MM-DD):`,
+                            const current = item.expires_at
+                              ? (() => {
+                                  const [y, m, d] = item.expires_at.slice(0, 10).split("-");
+                                  return y && m && d ? `${d}/${m}/${y}` : "";
+                                })()
+                              : "";
+                            const nextDateBr = window.prompt(
+                              `Nova data de expiração para ${item.email} (DD/MM/AAAA):`,
                               current,
                             );
-                            if (!nextDate || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate.trim())) {
-                              if (nextDate) toast.error("Use o formato AAAA-MM-DD (ex: 2027-01-31).");
+                            if (!nextDateBr) return;
+                            const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(nextDateBr.trim());
+                            if (!match) {
+                              toast.error("Use o formato DD/MM/AAAA (ex: 31/01/2027).");
                               return;
                             }
+                            const [, dd, mm, yyyy] = match;
+                            const isoDate = `${yyyy}-${mm}-${dd}`;
                             try {
                               await saveExpiry({
                                 data: {
                                   accessId: item.id,
-                                  expiresAt: nextDate.trim(),
+                                  expiresAt: isoDate,
                                   planCode:
                                     item.plan_code === "anual" || item.plan_code === "teste"
                                       ? item.plan_code
                                       : "mensal",
                                 },
                               });
-                              toast.success(`Validade de ${item.email} alterada para ${nextDate.trim()}.`);
+                              toast.success(`Validade de ${item.email} alterada para ${nextDateBr.trim()}.`);
                               await loadDashboard();
                             } catch {
                               toast.error("Falha ao atualizar a data de validade.");
