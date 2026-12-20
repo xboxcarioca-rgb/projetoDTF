@@ -3,6 +3,7 @@ import { Header } from "@/components/landing/Header";
 import { PrintCatalog } from "@/components/landing/PrintCatalog";
 import { Hero } from "@/components/landing/Hero";
 import { VideoDemo } from "@/components/landing/VideoDemo";
+import { LandingShowcaseGallery } from "@/components/landing/LandingShowcaseGallery";
 import { AmigosParceiros } from "@/components/AmigosParceiros";
 import { FAQ } from "@/components/landing/FAQ";
 import { Features } from "@/components/landing/Features";
@@ -27,6 +28,7 @@ export function LandingPage({
         <Header affiliateMode={affiliateMode} />
         <Hero />
         <VideoDemo />
+        <LandingShowcaseGallery />
         <AmigosParceiros />
         <PrintCatalog />
         <MarketingPitch />

@@ -373,7 +373,7 @@ function AppPage() {
             onClick={() => { setToolsOpen(false); setShowSmartGallery(true); }}
           >
             <Sparkles className="h-4 w-4" />
-            Drive
+            DTFlexDrive
           </Button>
           <Button
             className="h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#25D366] hover:bg-[#1ebe57] text-white"
@@ -478,7 +478,7 @@ function AppPage() {
           <Suspense
             fallback={
               <div className="fixed inset-0 z-[130] grid place-items-center bg-background text-muted-foreground">
-                Carregando Galeria 3D Coverflow…
+                Carregando DTFlexDrive…
               </div>
             }
           >

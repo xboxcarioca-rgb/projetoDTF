@@ -2,9 +2,9 @@ import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-D5PWipGq.mjs";
+import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-B-WoqdGn.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
-import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-DkjJn1mr.mjs";
+import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-BD1Cxx-O.mjs";
 import { c as createServerFn } from "./index.mjs";
 import { D as DEFAULT_COVERFLOW_CONFIG, A as AI_CATEGORIES, a as DEFAULT_GEEK_DRIVE_FOLDER } from "./gallery-types-DPAxsNMh.mjs";
 import { Q as QRCode } from "../_libs/qrcode.mjs";
@@ -408,6 +408,7 @@ function CoverflowStage({
   onToggleFavorite,
   onOpenFullscreen,
   onUseInHalftone,
+  onTrackDownload,
   onUpdateConfig
 }) {
   const containerRef = reactExports.useRef(null);
@@ -501,14 +502,8 @@ function CoverflowStage({
         style: { height: config.galleryHeight, backgroundColor: config.backgroundColor },
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "mb-3 h-10 w-10 text-[#ea011a]" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg font-semibold text-white", children: "Nenhuma imagem na Galeria 3D ainda" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "mt-1 max-w-md text-sm text-zinc-400", children: [
-            "Conecte sua conta do ",
-            /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: "Google Drive" }),
-            " ou do ",
-            /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: "Telegram" }),
-            " acima para importar pastas ou grupos reais e visualizar tudo em 3D Coverflow."
-          ] })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "text-lg font-semibold text-white", children: "Nenhuma imagem no DTFlexDrive ainda" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-1 max-w-md text-sm text-zinc-400", children: "As estampas organizadas por categoria aparecerão aqui para visualização, download e uso no Halftone." })
         ]
       }
     );
@@ -694,6 +689,7 @@ function CoverflowStage({
               "a",
               {
                 href: `${images[safeIndex].secureRef}&download=1`,
+                onClick: () => onTrackDownload?.(images[safeIndex]),
                 className: "inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white hover:border-emerald-400 hover:bg-emerald-500/20",
                 title: "Baixar estampa",
                 children: [
@@ -1583,11 +1579,18 @@ function ConnectTelegramModal({
     ] }) : !connection.connected ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-4 rounded-xl border border-white/10 bg-white/[0.03] p-5", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start gap-2.5 text-xs text-zinc-300", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(Info, { className: "mt-0.5 h-4 w-4 shrink-0 text-sky-400" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { children: [
-          "No aplicativo oficial do Telegram no celular, vá em",
-          " ",
-          /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: "Configurações → Dispositivos → Conectar Desktop" }),
-          " e escaneie o QR Code abaixo. A sessão fica criptografada exclusivamente no servidor."
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { children: [
+            "No aplicativo oficial do Telegram no celular, vá em",
+            " ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { children: "Configurações → Dispositivos → Conectar Desktop" }),
+            " e escaneie o QR Code abaixo. A sessão fica criptografada exclusivamente no servidor."
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[11px] text-amber-300/90", children: [
+            "Nota técnica: no plano serverless do Netlify, o QR Code MTProto pode expirar se a conexão WebSocket for encerrada entre requisições. Caso o QR não conclua após escanear, utilize um servidor dedicado com sessão persistente ou o Bot oficial (",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("code", { children: "TELEGRAM_BOT_TOKEN" }),
+            ") para receber novas mídias automaticamente."
+          ] })
         ] })
       ] }),
       !loginId ? /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -1756,7 +1759,43 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
   const [showDriveModal, setShowDriveModal] = reactExports.useState(false);
   const [showTelegramModal, setShowTelegramModal] = reactExports.useState(false);
   const [organizingAi, setOrganizingAi] = reactExports.useState(false);
+  const [aiProgress, setAiProgress] = reactExports.useState(null);
+  const [stats, setStats] = reactExports.useState(() => {
+    if (typeof window === "undefined") return { views: {}, downloads: {} };
+    try {
+      const saved = window.localStorage.getItem("dtflexdrive_stats_v1");
+      if (saved) return JSON.parse(saved);
+    } catch {
+    }
+    return { views: {}, downloads: {} };
+  });
   const [fullscreenImg, setFullscreenImg] = reactExports.useState(null);
+  const trackView = reactExports.useCallback((img) => {
+    setStats((prev) => {
+      const next = {
+        ...prev,
+        views: { ...prev.views, [img.id]: (prev.views[img.id] || 0) + 1 }
+      };
+      try {
+        window.localStorage.setItem("dtflexdrive_stats_v1", JSON.stringify(next));
+      } catch {
+      }
+      return next;
+    });
+  }, []);
+  const trackDownload = reactExports.useCallback((img) => {
+    setStats((prev) => {
+      const next = {
+        ...prev,
+        downloads: { ...prev.downloads, [img.id]: (prev.downloads[img.id] || 0) + 1 }
+      };
+      try {
+        window.localStorage.setItem("dtflexdrive_stats_v1", JSON.stringify(next));
+      } catch {
+      }
+      return next;
+    });
+  }, []);
   const [editingImg, setEditingImg] = reactExports.useState(null);
   const [editCategory, setEditCategory] = reactExports.useState("");
   const [editTags, setEditTags] = reactExports.useState("");
@@ -1866,19 +1905,45 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
     });
   }, []);
   async function handleOrganizeWithAI() {
+    const queue = selectedIds.size > 0 ? images.filter((img) => selectedIds.has(img.id)) : images.filter((img) => !img.aiCategory);
+    if (queue.length === 0) {
+      toast.info("Todas as imagens já estão organizadas pela IA.");
+      return;
+    }
     setOrganizingAi(true);
+    let processed = 0;
+    let firstError = null;
     try {
-      const ids = selectedIds.size > 0 ? Array.from(selectedIds) : void 0;
-      const res = await organizeImagesAiFn({ data: { imageIds: ids } });
-      toast.success(`IA organizou ${res.processed} de ${res.total} imagem(ns)!`);
-      if (res.errors?.length) {
-        toast.error(`Alguns arquivos falharam: ${res.errors[0]}`);
+      for (let i = 0; i < queue.length; i += 1) {
+        const current = queue[i];
+        setAiProgress({
+          current: i + 1,
+          total: queue.length,
+          percent: Math.round(i / queue.length * 100),
+          currentName: current.originalName
+        });
+        try {
+          const res = await organizeImagesAiFn({ data: { imageIds: [current.id] } });
+          processed += res.processed ?? 1;
+          if (res.errors?.length && !firstError) firstError = res.errors[0];
+        } catch (err) {
+          if (!firstError) firstError = `${current.originalName}: ${err?.message || "erro"}`;
+        }
+        setAiProgress({
+          current: i + 1,
+          total: queue.length,
+          percent: Math.round((i + 1) / queue.length * 100),
+          currentName: current.originalName
+        });
       }
+      toast.success(`IA organizou ${processed} de ${queue.length} imagem(ns)!`);
+      if (firstError) toast.error(`Falha em: ${firstError}`);
       await loadDashboard();
     } catch (err) {
       toast.error(err?.message || "Erro ao organizar imagens com IA.");
     } finally {
       setOrganizingAi(false);
+      setTimeout(() => setAiProgress(null), 1500);
     }
   }
   async function handleToggleFavorite(img) {
@@ -1971,7 +2036,7 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
               ]
             }
           ),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { children: /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-base font-bold tracking-tight sm:text-lg", children: "Drive" }) })
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { children: /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-base font-bold tracking-tight sm:text-lg", children: "DTFlexDrive" }) })
         ] }),
         isAdminMode && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center gap-2", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -2082,9 +2147,58 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
           }
         )
       ] }),
-      organizingAi && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3 rounded-xl border border-[#ea011a]/40 bg-[#ea011a]/10 px-4 py-3 text-xs", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin text-[#ea011a]" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "A IA está analisando visualmente suas imagens, gerando categorias e detectando duplicatas..." })
+      isAdminMode && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-3 sm:grid-cols-2 lg:grid-cols-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-white/10 bg-[#0d0e13] p-3.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-[11px] uppercase tracking-wider text-zinc-400", children: "Estampas Organizadas" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-1 flex items-baseline justify-between", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xl font-bold text-white", children: [
+              images.filter((i) => Boolean(i.aiCategory)).length,
+              " / ",
+              images.length
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-semibold text-[#ff707e]", children: images.length > 0 ? `${Math.round(images.filter((i) => Boolean(i.aiCategory)).length / images.length * 100)}%` : "0%" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "h-full rounded-full bg-[#ea011a] transition-all duration-300",
+              style: {
+                width: images.length > 0 ? `${Math.round(images.filter((i) => Boolean(i.aiCategory)).length / images.length * 100)}%` : "0%"
+              }
+            }
+          ) })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-white/10 bg-[#0d0e13] p-3.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-[11px] uppercase tracking-wider text-zinc-400", children: "Visualizações" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-1 text-xl font-bold text-sky-400", children: Object.values(stats.views).reduce((a, b) => a + b, 0) })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-white/10 bg-[#0d0e13] p-3.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-[11px] uppercase tracking-wider text-zinc-400", children: "Downloads" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-1 text-xl font-bold text-emerald-400", children: Object.values(stats.downloads).reduce((a, b) => a + b, 0) })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "rounded-xl border border-white/10 bg-[#0d0e13] p-3.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-[11px] uppercase tracking-wider text-zinc-400", children: "Categorias Criadas" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-1 text-xl font-bold text-white", children: categories.length })
+        ] })
+      ] }),
+      organizingAi && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2 rounded-xl border border-[#ea011a]/40 bg-[#ea011a]/10 px-4 py-3 text-xs", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin text-[#ea011a]" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-semibold text-white", children: aiProgress ? `Organizando ${aiProgress.current} de ${aiProgress.total}: ${aiProgress.currentName}` : "Preparando análise visual com IA..." })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "font-mono font-bold text-[#ff707e]", children: [
+            aiProgress?.percent ?? 0,
+            "%"
+          ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "h-2 w-full overflow-hidden rounded-full bg-black/50", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "div",
+          {
+            className: "h-full rounded-full bg-[#ea011a] transition-all duration-300",
+            style: { width: `${aiProgress?.percent ?? 0}%` }
+          }
+        ) })
       ] }),
       showSettings && /* @__PURE__ */ jsxRuntimeExports.jsx(
         CoverflowSettingsPanel,
@@ -2127,7 +2241,7 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
                 className: `inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs ${viewMode === "coverflow" ? "bg-[#ea011a] text-white" : "text-zinc-400 hover:text-white"}`,
                 children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsx(Layers, { className: "h-3.5 w-3.5" }),
-                  "Coverflow 3D"
+                  "DTFlexDrive"
                 ]
               }
             ),
@@ -2280,7 +2394,11 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
           activeIndex,
           onActiveIndexChange: setActiveIndex,
           onToggleFavorite: handleToggleFavorite,
-          onOpenFullscreen: setFullscreenImg,
+          onOpenFullscreen: (img) => {
+            trackView(img);
+            setFullscreenImg(img);
+          },
+          onTrackDownload: trackDownload,
           onUseInHalftone: onUseInHalftone ? (img) => onUseInHalftone({ url: img.secureRef, name: img.originalName }) : void 0,
           onUpdateConfig: handleUpdateConfig
         }
@@ -2364,6 +2482,7 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
                     "a",
                     {
                       href: `${img.secureRef}&download=1`,
+                      onClick: () => trackDownload(img),
                       className: "inline-flex flex-1 items-center justify-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-white hover:border-emerald-400 hover:bg-emerald-500/20",
                       children: [
                         /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { className: "h-3 w-3" }),
@@ -2497,6 +2616,7 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
             "a",
             {
               href: `${fullscreenImg.secureRef}&download=1`,
+              onClick: () => trackDownload(fullscreenImg),
               className: "inline-flex h-8 items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-3 text-xs text-white hover:bg-white/10",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { className: "h-3.5 w-3.5" }),

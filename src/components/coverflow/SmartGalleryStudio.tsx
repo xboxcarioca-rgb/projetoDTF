@@ -110,7 +110,50 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
   const [showDriveModal, setShowDriveModal] = useState(false);
   const [showTelegramModal, setShowTelegramModal] = useState(false);
   const [organizingAi, setOrganizingAi] = useState(false);
+  const [aiProgress, setAiProgress] = useState<{
+    current: number;
+    total: number;
+    percent: number;
+    currentName: string;
+  } | null>(null);
+  const [stats, setStats] = useState<{
+    views: Record<string, number>;
+    downloads: Record<string, number>;
+  }>(() => {
+    if (typeof window === "undefined") return { views: {}, downloads: {} };
+    try {
+      const saved = window.localStorage.getItem("dtflexdrive_stats_v1");
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return { views: {}, downloads: {} };
+  });
   const [fullscreenImg, setFullscreenImg] = useState<GalleryImageItem | null>(null);
+
+  const trackView = useCallback((img: GalleryImageItem) => {
+    setStats((prev) => {
+      const next = {
+        ...prev,
+        views: { ...prev.views, [img.id]: (prev.views[img.id] || 0) + 1 },
+      };
+      try {
+        window.localStorage.setItem("dtflexdrive_stats_v1", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  const trackDownload = useCallback((img: GalleryImageItem) => {
+    setStats((prev) => {
+      const next = {
+        ...prev,
+        downloads: { ...prev.downloads, [img.id]: (prev.downloads[img.id] || 0) + 1 },
+      };
+      try {
+        window.localStorage.setItem("dtflexdrive_stats_v1", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
   const [editingImg, setEditingImg] = useState<GalleryImageItem | null>(null);
   const [editCategory, setEditCategory] = useState("");
   const [editTags, setEditTags] = useState("");
@@ -234,19 +277,50 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
   }, []);
 
   async function handleOrganizeWithAI() {
+    const queue =
+      selectedIds.size > 0
+        ? images.filter((img) => selectedIds.has(img.id))
+        : images.filter((img) => !img.aiCategory);
+
+    if (queue.length === 0) {
+      toast.info("Todas as imagens já estão organizadas pela IA.");
+      return;
+    }
+
     setOrganizingAi(true);
+    let processed = 0;
+    let firstError: string | null = null;
     try {
-      const ids = selectedIds.size > 0 ? Array.from(selectedIds) : undefined;
-      const res = await organizeImagesAiFn({ data: { imageIds: ids } });
-      toast.success(`IA organizou ${res.processed} de ${res.total} imagem(ns)!`);
-      if (res.errors?.length) {
-        toast.error(`Alguns arquivos falharam: ${res.errors[0]}`);
+      for (let i = 0; i < queue.length; i += 1) {
+        const current = queue[i];
+        setAiProgress({
+          current: i + 1,
+          total: queue.length,
+          percent: Math.round(((i) / queue.length) * 100),
+          currentName: current.originalName,
+        });
+        try {
+          const res = await organizeImagesAiFn({ data: { imageIds: [current.id] } });
+          processed += res.processed ?? 1;
+          if (res.errors?.length && !firstError) firstError = res.errors[0];
+        } catch (err: any) {
+          if (!firstError) firstError = `${current.originalName}: ${err?.message || "erro"}`;
+        }
+        setAiProgress({
+          current: i + 1,
+          total: queue.length,
+          percent: Math.round(((i + 1) / queue.length) * 100),
+          currentName: current.originalName,
+        });
       }
+      toast.success(`IA organizou ${processed} de ${queue.length} imagem(ns)!`);
+      if (firstError) toast.error(`Falha em: ${firstError}`);
       await loadDashboard();
     } catch (err: any) {
       toast.error(err?.message || "Erro ao organizar imagens com IA.");
     } finally {
       setOrganizingAi(false);
+      setTimeout(() => setAiProgress(null), 1500);
     }
   }
 
@@ -355,7 +429,7 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
             )}
             <div>
               <h1 className="text-base font-bold tracking-tight sm:text-lg">
-                Drive
+                DTFlexDrive
               </h1>
             </div>
           </div>
@@ -453,12 +527,72 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
           </div>
         )}
 
+        {isAdminMode && (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-white/10 bg-[#0d0e13] p-3.5">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-400">Estampas Organizadas</div>
+              <div className="mt-1 flex items-baseline justify-between">
+                <span className="text-xl font-bold text-white">
+                  {images.filter((i) => Boolean(i.aiCategory)).length} / {images.length}
+                </span>
+                <span className="text-xs font-semibold text-[#ff707e]">
+                  {images.length > 0
+                    ? `${Math.round((images.filter((i) => Boolean(i.aiCategory)).length / images.length) * 100)}%`
+                    : "0%"}
+                </span>
+              </div>
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-[#ea011a] transition-all duration-300"
+                  style={{
+                    width:
+                      images.length > 0
+                        ? `${Math.round((images.filter((i) => Boolean(i.aiCategory)).length / images.length) * 100)}%`
+                        : "0%",
+                  }}
+                />
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#0d0e13] p-3.5">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-400">Visualizações</div>
+              <div className="mt-1 text-xl font-bold text-sky-400">
+                {Object.values(stats.views).reduce((a, b) => a + b, 0)}
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#0d0e13] p-3.5">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-400">Downloads</div>
+              <div className="mt-1 text-xl font-bold text-emerald-400">
+                {Object.values(stats.downloads).reduce((a, b) => a + b, 0)}
+              </div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#0d0e13] p-3.5">
+              <div className="text-[11px] uppercase tracking-wider text-zinc-400">Categorias Criadas</div>
+              <div className="mt-1 text-xl font-bold text-white">{categories.length}</div>
+            </div>
+          </div>
+        )}
+
         {organizingAi && (
-          <div className="flex items-center gap-3 rounded-xl border border-[#ea011a]/40 bg-[#ea011a]/10 px-4 py-3 text-xs">
-            <Loader2 className="h-4 w-4 animate-spin text-[#ea011a]" />
-            <span>
-              A IA está analisando visualmente suas imagens, gerando categorias e detectando duplicatas...
-            </span>
+          <div className="space-y-2 rounded-xl border border-[#ea011a]/40 bg-[#ea011a]/10 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Loader2 className="h-4 w-4 animate-spin text-[#ea011a]" />
+                <span className="font-semibold text-white">
+                  {aiProgress
+                    ? `Organizando ${aiProgress.current} de ${aiProgress.total}: ${aiProgress.currentName}`
+                    : "Preparando análise visual com IA..."}
+                </span>
+              </div>
+              <span className="font-mono font-bold text-[#ff707e]">
+                {aiProgress?.percent ?? 0}%
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-black/50">
+              <div
+                className="h-full rounded-full bg-[#ea011a] transition-all duration-300"
+                style={{ width: `${aiProgress?.percent ?? 0}%` }}
+              />
+            </div>
           </div>
         )}
 
@@ -513,7 +647,7 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" />
-                Coverflow 3D
+                DTFlexDrive
               </button>
               <button
                 type="button"
@@ -652,7 +786,11 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
             activeIndex={activeIndex}
             onActiveIndexChange={setActiveIndex}
             onToggleFavorite={handleToggleFavorite}
-            onOpenFullscreen={setFullscreenImg}
+            onOpenFullscreen={(img) => {
+              trackView(img);
+              setFullscreenImg(img);
+            }}
+            onTrackDownload={trackDownload}
             onUseInHalftone={
               onUseInHalftone
                 ? (img) => onUseInHalftone({ url: img.secureRef, name: img.originalName })
@@ -738,6 +876,7 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
                     <div className="flex items-center gap-1.5 pt-0.5">
                       <a
                         href={`${img.secureRef}&download=1`}
+                        onClick={() => trackDownload(img)}
                         className="inline-flex flex-1 items-center justify-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-white hover:border-emerald-400 hover:bg-emerald-500/20"
                       >
                         <Download className="h-3 w-3" />
@@ -872,6 +1011,7 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
               </Button>
               <a
                 href={`${fullscreenImg.secureRef}&download=1`}
+                onClick={() => trackDownload(fullscreenImg)}
                 className="inline-flex h-8 items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-3 text-xs text-white hover:bg-white/10"
               >
                 <Download className="h-3.5 w-3.5" />

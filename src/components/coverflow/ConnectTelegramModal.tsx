@@ -197,11 +197,19 @@ export function ConnectTelegramModal({
             <div className="space-y-4 rounded-xl border border-white/10 bg-white/[0.03] p-5">
               <div className="flex items-start gap-2.5 text-xs text-zinc-300">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
-                <p>
-                  No aplicativo oficial do Telegram no celular, vá em{" "}
-                  <strong>Configurações → Dispositivos → Conectar Desktop</strong> e escaneie o QR Code
-                  abaixo. A sessão fica criptografada exclusivamente no servidor.
-                </p>
+                <div className="space-y-1">
+                  <p>
+                    No aplicativo oficial do Telegram no celular, vá em{" "}
+                    <strong>Configurações → Dispositivos → Conectar Desktop</strong> e escaneie o QR Code
+                    abaixo. A sessão fica criptografada exclusivamente no servidor.
+                  </p>
+                  <p className="text-[11px] text-amber-300/90">
+                    Nota técnica: no plano serverless do Netlify, o QR Code MTProto pode expirar se a conexão
+                    WebSocket for encerrada entre requisições. Caso o QR não conclua após escanear, utilize um
+                    servidor dedicado com sessão persistente ou o Bot oficial (<code>TELEGRAM_BOT_TOKEN</code>)
+                    para receber novas mídias automaticamente.
+                  </p>
+                </div>
               </div>
 
               {!loginId ? (

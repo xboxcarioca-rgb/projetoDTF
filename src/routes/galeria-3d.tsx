@@ -12,11 +12,10 @@ export const Route = createFileRoute("/galeria-3d")({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "DTFLEXPRO | Galeria Inteligente 3D Coverflow" },
+      { title: "DTFLEXPRO | DTFlexDrive" },
       {
         name: "description",
-        content:
-          "Galeria inteligente 3D Coverflow com Google Drive, Telegram e organização automática por IA.",
+        content: "DTFlexDrive — Galeria de estampas organizadas por categoria.",
       },
     ],
   }),

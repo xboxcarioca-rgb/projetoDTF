@@ -1,9 +1,9 @@
 import { j as jsxRuntimeExports, r as reactExports } from "../_libs/react.mjs";
 import { L as Link, C as ClientOnly } from "../_libs/tanstack__react-router.mjs";
-import { B as Button, I as Input, C as Card, a as featureItems, b as proofBadge, t as testimonialItems, s as steps, p as pricingOptions, f as faqItems, r as registerTrialAccess, L as Label, c as cn } from "./router-D5PWipGq.mjs";
+import { B as Button, I as Input, C as Card, a as featureItems, b as proofBadge, t as testimonialItems, s as steps, p as pricingOptions, f as faqItems, r as registerTrialAccess, L as Label, c as cn } from "./router-B-WoqdGn.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-D2E2gX0R.mjs";
+import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-BrI1KF35.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
 import { b as brazilMap } from "../_libs/svg-maps__brazil.mjs";
 import { R as Root2, I as Item, H as Header$1, T as Trigger2, C as Content2 } from "../_libs/radix-ui__react-accordion.mjs";
@@ -233,12 +233,12 @@ function Header({ affiliateMode = false } = {}) {
     ] })
   ] }) });
 }
-const __vite_glob_0_0$1 = "/assets/cover-01-DqRpJJWK.jpg";
-const __vite_glob_0_1$1 = "/assets/cover-02-DdGPnIhV.jpg";
-const __vite_glob_0_2$1 = "/assets/cover-03-BUwo3QzW.jpg";
-const __vite_glob_0_3$1 = "/assets/cover-04-8xj_Dyd6.jpg";
-const __vite_glob_0_4$1 = "/assets/cover-05-Dx4QdrUi.jpg";
-const __vite_glob_0_5 = "/assets/cover-06-BeeqSYBa.jpg";
+const __vite_glob_0_0$2 = "/assets/cover-01-DqRpJJWK.jpg";
+const __vite_glob_0_1$2 = "/assets/cover-02-DdGPnIhV.jpg";
+const __vite_glob_0_2$2 = "/assets/cover-03-BUwo3QzW.jpg";
+const __vite_glob_0_3$2 = "/assets/cover-04-8xj_Dyd6.jpg";
+const __vite_glob_0_4$2 = "/assets/cover-05-Dx4QdrUi.jpg";
+const __vite_glob_0_5$1 = "/assets/cover-06-BeeqSYBa.jpg";
 const __vite_glob_1_0 = "/assets/print-a-01-CMEBfaAl.jpg";
 const __vite_glob_1_1 = "/assets/print-a-02-Ce63R1PN.jpg";
 const __vite_glob_1_2 = "/assets/print-a-03-CiMbHPZT.jpg";
@@ -289,29 +289,29 @@ const __vite_glob_1_46 = "/assets/print-b-22-C3wRSuop.jpg";
 const __vite_glob_1_47 = "/assets/print-b-23-BgMgK0ni.jpg";
 const __vite_glob_1_48 = "/assets/print-b-24-I3O-LfdV.jpg";
 const __vite_glob_1_49 = "/assets/print-b-25-nLg2QRCW.jpg";
-const __vite_glob_2_0 = "/assets/library-01-DOVqGXuJ.jpg";
-const __vite_glob_2_1 = "/assets/library-02-BIMdaI57.jpg";
-const __vite_glob_2_2 = "/assets/library-03-CnFS9cxf.jpg";
-const __vite_glob_2_3 = "/assets/library-04-CeEll95v.jpg";
-const __vite_glob_2_4 = "/assets/library-05-BheG8URp.jpg";
-const __vite_glob_2_5 = "/assets/library-06-BzFOQuXA.jpg";
-const __vite_glob_2_6 = "/assets/library-07-DMGapyR1.jpg";
-const __vite_glob_2_7 = "/assets/library-08-CvuYtLDL.jpg";
-const __vite_glob_2_8 = "/assets/library-09-OYcJ87lO.jpg";
-const __vite_glob_2_9 = "/assets/library-10-CeMLYs9d.jpg";
-const __vite_glob_2_10 = "/assets/library-11-CYIfTWDh.jpg";
-const __vite_glob_2_11 = "/assets/library-12-BPILVx-5.jpg";
-const __vite_glob_2_12 = "/assets/library-13-Bfgof9pX.jpg";
-const __vite_glob_2_13 = "/assets/library-14-Cw48L4Pl.jpg";
-const __vite_glob_2_14 = "/assets/library-15-foajI0AS.jpg";
-const __vite_glob_2_15 = "/assets/library-16-4MqNti_G.jpg";
-const __vite_glob_2_16 = "/assets/library-17-D4G7jDNt.jpg";
-const __vite_glob_2_17 = "/assets/library-18-CIL7eflN.jpg";
-const __vite_glob_2_18 = "/assets/library-19-B9NPVrX2.jpg";
-const __vite_glob_2_19 = "/assets/library-20-DSK_NRVr.jpg";
-const covers = Object.entries(/* @__PURE__ */ Object.assign({ "/src/assets/catalog/cover-01.jpg": __vite_glob_0_0$1, "/src/assets/catalog/cover-02.jpg": __vite_glob_0_1$1, "/src/assets/catalog/cover-03.jpg": __vite_glob_0_2$1, "/src/assets/catalog/cover-04.jpg": __vite_glob_0_3$1, "/src/assets/catalog/cover-05.jpg": __vite_glob_0_4$1, "/src/assets/catalog/cover-06.jpg": __vite_glob_0_5 })).sort(([a], [b]) => a.localeCompare(b)).map(([, src]) => src);
+const __vite_glob_0_0$1 = "/assets/library-01-DOVqGXuJ.jpg";
+const __vite_glob_0_1$1 = "/assets/library-02-BIMdaI57.jpg";
+const __vite_glob_0_2$1 = "/assets/library-03-CnFS9cxf.jpg";
+const __vite_glob_0_3$1 = "/assets/library-04-CeEll95v.jpg";
+const __vite_glob_0_4$1 = "/assets/library-05-BheG8URp.jpg";
+const __vite_glob_0_5 = "/assets/library-06-BzFOQuXA.jpg";
+const __vite_glob_0_6 = "/assets/library-07-DMGapyR1.jpg";
+const __vite_glob_0_7 = "/assets/library-08-CvuYtLDL.jpg";
+const __vite_glob_0_8 = "/assets/library-09-OYcJ87lO.jpg";
+const __vite_glob_0_9 = "/assets/library-10-CeMLYs9d.jpg";
+const __vite_glob_0_10 = "/assets/library-11-CYIfTWDh.jpg";
+const __vite_glob_0_11 = "/assets/library-12-BPILVx-5.jpg";
+const __vite_glob_0_12 = "/assets/library-13-Bfgof9pX.jpg";
+const __vite_glob_0_13 = "/assets/library-14-Cw48L4Pl.jpg";
+const __vite_glob_0_14 = "/assets/library-15-foajI0AS.jpg";
+const __vite_glob_0_15 = "/assets/library-16-4MqNti_G.jpg";
+const __vite_glob_0_16 = "/assets/library-17-D4G7jDNt.jpg";
+const __vite_glob_0_17 = "/assets/library-18-CIL7eflN.jpg";
+const __vite_glob_0_18 = "/assets/library-19-B9NPVrX2.jpg";
+const __vite_glob_0_19 = "/assets/library-20-DSK_NRVr.jpg";
+const covers = Object.entries(/* @__PURE__ */ Object.assign({ "/src/assets/catalog/cover-01.jpg": __vite_glob_0_0$2, "/src/assets/catalog/cover-02.jpg": __vite_glob_0_1$2, "/src/assets/catalog/cover-03.jpg": __vite_glob_0_2$2, "/src/assets/catalog/cover-04.jpg": __vite_glob_0_3$2, "/src/assets/catalog/cover-05.jpg": __vite_glob_0_4$2, "/src/assets/catalog/cover-06.jpg": __vite_glob_0_5$1 })).sort(([a], [b]) => a.localeCompare(b)).map(([, src]) => src);
 const prints = Object.entries(/* @__PURE__ */ Object.assign({ "/src/assets/catalog/print-a-01.jpg": __vite_glob_1_0, "/src/assets/catalog/print-a-02.jpg": __vite_glob_1_1, "/src/assets/catalog/print-a-03.jpg": __vite_glob_1_2, "/src/assets/catalog/print-a-04.jpg": __vite_glob_1_3, "/src/assets/catalog/print-a-05.jpg": __vite_glob_1_4, "/src/assets/catalog/print-a-06.jpg": __vite_glob_1_5, "/src/assets/catalog/print-a-07.jpg": __vite_glob_1_6, "/src/assets/catalog/print-a-08.jpg": __vite_glob_1_7, "/src/assets/catalog/print-a-09.jpg": __vite_glob_1_8, "/src/assets/catalog/print-a-10.jpg": __vite_glob_1_9, "/src/assets/catalog/print-a-11.jpg": __vite_glob_1_10, "/src/assets/catalog/print-a-12.jpg": __vite_glob_1_11, "/src/assets/catalog/print-a-13.jpg": __vite_glob_1_12, "/src/assets/catalog/print-a-14.jpg": __vite_glob_1_13, "/src/assets/catalog/print-a-15.jpg": __vite_glob_1_14, "/src/assets/catalog/print-a-16.jpg": __vite_glob_1_15, "/src/assets/catalog/print-a-17.jpg": __vite_glob_1_16, "/src/assets/catalog/print-a-18.jpg": __vite_glob_1_17, "/src/assets/catalog/print-a-19.jpg": __vite_glob_1_18, "/src/assets/catalog/print-a-20.jpg": __vite_glob_1_19, "/src/assets/catalog/print-a-21.jpg": __vite_glob_1_20, "/src/assets/catalog/print-a-22.jpg": __vite_glob_1_21, "/src/assets/catalog/print-a-23.jpg": __vite_glob_1_22, "/src/assets/catalog/print-a-24.jpg": __vite_glob_1_23, "/src/assets/catalog/print-a-25.jpg": __vite_glob_1_24, "/src/assets/catalog/print-b-01.jpg": __vite_glob_1_25, "/src/assets/catalog/print-b-02.jpg": __vite_glob_1_26, "/src/assets/catalog/print-b-03.jpg": __vite_glob_1_27, "/src/assets/catalog/print-b-04.jpg": __vite_glob_1_28, "/src/assets/catalog/print-b-05.jpg": __vite_glob_1_29, "/src/assets/catalog/print-b-06.jpg": __vite_glob_1_30, "/src/assets/catalog/print-b-07.jpg": __vite_glob_1_31, "/src/assets/catalog/print-b-08.jpg": __vite_glob_1_32, "/src/assets/catalog/print-b-09.jpg": __vite_glob_1_33, "/src/assets/catalog/print-b-10.jpg": __vite_glob_1_34, "/src/assets/catalog/print-b-11.jpg": __vite_glob_1_35, "/src/assets/catalog/print-b-12.jpg": __vite_glob_1_36, "/src/assets/catalog/print-b-13.jpg": __vite_glob_1_37, "/src/assets/catalog/print-b-14.jpg": __vite_glob_1_38, "/src/assets/catalog/print-b-15.jpg": __vite_glob_1_39, "/src/assets/catalog/print-b-16.jpg": __vite_glob_1_40, "/src/assets/catalog/print-b-17.jpg": __vite_glob_1_41, "/src/assets/catalog/print-b-18.jpg": __vite_glob_1_42, "/src/assets/catalog/print-b-19.jpg": __vite_glob_1_43, "/src/assets/catalog/print-b-20.jpg": __vite_glob_1_44, "/src/assets/catalog/print-b-21.jpg": __vite_glob_1_45, "/src/assets/catalog/print-b-22.jpg": __vite_glob_1_46, "/src/assets/catalog/print-b-23.jpg": __vite_glob_1_47, "/src/assets/catalog/print-b-24.jpg": __vite_glob_1_48, "/src/assets/catalog/print-b-25.jpg": __vite_glob_1_49 })).sort(([a], [b]) => a.localeCompare(b)).map(([, src]) => src);
-const libraryArts = Object.entries(/* @__PURE__ */ Object.assign({ "/src/assets/library-showcase/library-01.jpg": __vite_glob_2_0, "/src/assets/library-showcase/library-02.jpg": __vite_glob_2_1, "/src/assets/library-showcase/library-03.jpg": __vite_glob_2_2, "/src/assets/library-showcase/library-04.jpg": __vite_glob_2_3, "/src/assets/library-showcase/library-05.jpg": __vite_glob_2_4, "/src/assets/library-showcase/library-06.jpg": __vite_glob_2_5, "/src/assets/library-showcase/library-07.jpg": __vite_glob_2_6, "/src/assets/library-showcase/library-08.jpg": __vite_glob_2_7, "/src/assets/library-showcase/library-09.jpg": __vite_glob_2_8, "/src/assets/library-showcase/library-10.jpg": __vite_glob_2_9, "/src/assets/library-showcase/library-11.jpg": __vite_glob_2_10, "/src/assets/library-showcase/library-12.jpg": __vite_glob_2_11, "/src/assets/library-showcase/library-13.jpg": __vite_glob_2_12, "/src/assets/library-showcase/library-14.jpg": __vite_glob_2_13, "/src/assets/library-showcase/library-15.jpg": __vite_glob_2_14, "/src/assets/library-showcase/library-16.jpg": __vite_glob_2_15, "/src/assets/library-showcase/library-17.jpg": __vite_glob_2_16, "/src/assets/library-showcase/library-18.jpg": __vite_glob_2_17, "/src/assets/library-showcase/library-19.jpg": __vite_glob_2_18, "/src/assets/library-showcase/library-20.jpg": __vite_glob_2_19 })).sort(([a], [b]) => a.localeCompare(b)).map(([, src]) => src);
+const libraryArts$1 = Object.entries(/* @__PURE__ */ Object.assign({ "/src/assets/library-showcase/library-01.jpg": __vite_glob_0_0$1, "/src/assets/library-showcase/library-02.jpg": __vite_glob_0_1$1, "/src/assets/library-showcase/library-03.jpg": __vite_glob_0_2$1, "/src/assets/library-showcase/library-04.jpg": __vite_glob_0_3$1, "/src/assets/library-showcase/library-05.jpg": __vite_glob_0_4$1, "/src/assets/library-showcase/library-06.jpg": __vite_glob_0_5, "/src/assets/library-showcase/library-07.jpg": __vite_glob_0_6, "/src/assets/library-showcase/library-08.jpg": __vite_glob_0_7, "/src/assets/library-showcase/library-09.jpg": __vite_glob_0_8, "/src/assets/library-showcase/library-10.jpg": __vite_glob_0_9, "/src/assets/library-showcase/library-11.jpg": __vite_glob_0_10, "/src/assets/library-showcase/library-12.jpg": __vite_glob_0_11, "/src/assets/library-showcase/library-13.jpg": __vite_glob_0_12, "/src/assets/library-showcase/library-14.jpg": __vite_glob_0_13, "/src/assets/library-showcase/library-15.jpg": __vite_glob_0_14, "/src/assets/library-showcase/library-16.jpg": __vite_glob_0_15, "/src/assets/library-showcase/library-17.jpg": __vite_glob_0_16, "/src/assets/library-showcase/library-18.jpg": __vite_glob_0_17, "/src/assets/library-showcase/library-19.jpg": __vite_glob_0_18, "/src/assets/library-showcase/library-20.jpg": __vite_glob_0_19 })).sort(([a], [b]) => a.localeCompare(b)).map(([, src]) => src);
 const libraryFolders = [
   "Religiosas",
   "Religiosas",
@@ -335,7 +335,7 @@ const libraryFolders = [
   "Hip-hop"
 ];
 function mix() {
-  const lib = libraryArts.map((src, i) => ({ src, title: libraryFolders[i] ?? "Biblioteca", label: "Biblioteca DTFLEXPRO", library: true }));
+  const lib = libraryArts$1.map((src, i) => ({ src, title: libraryFolders[i] ?? "Biblioteca", label: "Biblioteca DTFLEXPRO", library: true }));
   const demo = prints.map((src, i) => ({ src, title: `Estampa ${String(i + 1).padStart(2, "0")}`, label: "Demonstração · DTF", library: false }));
   const out = [];
   let l = 0;
@@ -489,6 +489,222 @@ function VideoDemo() {
       ] })
     ] })
   ] }) });
+}
+const libraryArts = Object.entries(
+  /* @__PURE__ */ Object.assign({
+    "/src/assets/library-showcase/library-01.jpg": __vite_glob_0_0$1,
+    "/src/assets/library-showcase/library-02.jpg": __vite_glob_0_1$1,
+    "/src/assets/library-showcase/library-03.jpg": __vite_glob_0_2$1,
+    "/src/assets/library-showcase/library-04.jpg": __vite_glob_0_3$1,
+    "/src/assets/library-showcase/library-05.jpg": __vite_glob_0_4$1,
+    "/src/assets/library-showcase/library-06.jpg": __vite_glob_0_5,
+    "/src/assets/library-showcase/library-07.jpg": __vite_glob_0_6,
+    "/src/assets/library-showcase/library-08.jpg": __vite_glob_0_7,
+    "/src/assets/library-showcase/library-09.jpg": __vite_glob_0_8,
+    "/src/assets/library-showcase/library-10.jpg": __vite_glob_0_9,
+    "/src/assets/library-showcase/library-11.jpg": __vite_glob_0_10,
+    "/src/assets/library-showcase/library-12.jpg": __vite_glob_0_11,
+    "/src/assets/library-showcase/library-13.jpg": __vite_glob_0_12,
+    "/src/assets/library-showcase/library-14.jpg": __vite_glob_0_13,
+    "/src/assets/library-showcase/library-15.jpg": __vite_glob_0_14,
+    "/src/assets/library-showcase/library-16.jpg": __vite_glob_0_15,
+    "/src/assets/library-showcase/library-17.jpg": __vite_glob_0_16,
+    "/src/assets/library-showcase/library-18.jpg": __vite_glob_0_17,
+    "/src/assets/library-showcase/library-19.jpg": __vite_glob_0_18,
+    "/src/assets/library-showcase/library-20.jpg": __vite_glob_0_19
+  })
+).sort(([a], [b]) => a.localeCompare(b)).map(([, src]) => src);
+const fallbackPrints = Object.entries(
+  /* @__PURE__ */ Object.assign({
+    "/src/assets/catalog/print-a-01.jpg": __vite_glob_1_0,
+    "/src/assets/catalog/print-a-02.jpg": __vite_glob_1_1,
+    "/src/assets/catalog/print-a-03.jpg": __vite_glob_1_2,
+    "/src/assets/catalog/print-a-04.jpg": __vite_glob_1_3,
+    "/src/assets/catalog/print-a-05.jpg": __vite_glob_1_4,
+    "/src/assets/catalog/print-a-06.jpg": __vite_glob_1_5,
+    "/src/assets/catalog/print-a-07.jpg": __vite_glob_1_6,
+    "/src/assets/catalog/print-a-08.jpg": __vite_glob_1_7,
+    "/src/assets/catalog/print-a-09.jpg": __vite_glob_1_8,
+    "/src/assets/catalog/print-a-10.jpg": __vite_glob_1_9,
+    "/src/assets/catalog/print-a-11.jpg": __vite_glob_1_10,
+    "/src/assets/catalog/print-a-12.jpg": __vite_glob_1_11,
+    "/src/assets/catalog/print-a-13.jpg": __vite_glob_1_12,
+    "/src/assets/catalog/print-a-14.jpg": __vite_glob_1_13,
+    "/src/assets/catalog/print-a-15.jpg": __vite_glob_1_14,
+    "/src/assets/catalog/print-a-16.jpg": __vite_glob_1_15,
+    "/src/assets/catalog/print-a-17.jpg": __vite_glob_1_16,
+    "/src/assets/catalog/print-a-18.jpg": __vite_glob_1_17,
+    "/src/assets/catalog/print-a-19.jpg": __vite_glob_1_18,
+    "/src/assets/catalog/print-a-20.jpg": __vite_glob_1_19,
+    "/src/assets/catalog/print-a-21.jpg": __vite_glob_1_20,
+    "/src/assets/catalog/print-a-22.jpg": __vite_glob_1_21,
+    "/src/assets/catalog/print-a-23.jpg": __vite_glob_1_22,
+    "/src/assets/catalog/print-a-24.jpg": __vite_glob_1_23,
+    "/src/assets/catalog/print-a-25.jpg": __vite_glob_1_24,
+    "/src/assets/catalog/print-b-01.jpg": __vite_glob_1_25,
+    "/src/assets/catalog/print-b-02.jpg": __vite_glob_1_26,
+    "/src/assets/catalog/print-b-03.jpg": __vite_glob_1_27,
+    "/src/assets/catalog/print-b-04.jpg": __vite_glob_1_28,
+    "/src/assets/catalog/print-b-05.jpg": __vite_glob_1_29,
+    "/src/assets/catalog/print-b-06.jpg": __vite_glob_1_30,
+    "/src/assets/catalog/print-b-07.jpg": __vite_glob_1_31,
+    "/src/assets/catalog/print-b-08.jpg": __vite_glob_1_32,
+    "/src/assets/catalog/print-b-09.jpg": __vite_glob_1_33,
+    "/src/assets/catalog/print-b-10.jpg": __vite_glob_1_34,
+    "/src/assets/catalog/print-b-11.jpg": __vite_glob_1_35,
+    "/src/assets/catalog/print-b-12.jpg": __vite_glob_1_36,
+    "/src/assets/catalog/print-b-13.jpg": __vite_glob_1_37,
+    "/src/assets/catalog/print-b-14.jpg": __vite_glob_1_38,
+    "/src/assets/catalog/print-b-15.jpg": __vite_glob_1_39,
+    "/src/assets/catalog/print-b-16.jpg": __vite_glob_1_40,
+    "/src/assets/catalog/print-b-17.jpg": __vite_glob_1_41,
+    "/src/assets/catalog/print-b-18.jpg": __vite_glob_1_42,
+    "/src/assets/catalog/print-b-19.jpg": __vite_glob_1_43,
+    "/src/assets/catalog/print-b-20.jpg": __vite_glob_1_44,
+    "/src/assets/catalog/print-b-21.jpg": __vite_glob_1_45,
+    "/src/assets/catalog/print-b-22.jpg": __vite_glob_1_46,
+    "/src/assets/catalog/print-b-23.jpg": __vite_glob_1_47,
+    "/src/assets/catalog/print-b-24.jpg": __vite_glob_1_48,
+    "/src/assets/catalog/print-b-25.jpg": __vite_glob_1_49
+  })
+).sort(([a], [b]) => a.localeCompare(b)).map(([, src]) => src);
+const LABELS = [
+  "Religiosas",
+  "Religiosas",
+  "Religiosas",
+  "Religiosas",
+  "Filmes e Séries",
+  "Filmes e Séries",
+  "Filmes e Séries",
+  "Filmes e Séries",
+  "Kids",
+  "Kids",
+  "Kids",
+  "Kids",
+  "Artistas BR",
+  "Artistas BR",
+  "Artistas BR",
+  "Artistas BR",
+  "Hip-hop",
+  "Hip-hop",
+  "Hip-hop",
+  "Hip-hop"
+];
+const SHOWCASE_ITEMS = (libraryArts.length >= 20 ? libraryArts : [...libraryArts, ...fallbackPrints]).slice(0, 20).map((src, i) => ({
+  id: `showcase-${i + 1}`,
+  src,
+  category: LABELS[i] ?? "Estampa DTF",
+  code: `#${String(i + 1).padStart(3, "0")}`
+}));
+function LandingShowcaseGallery() {
+  const [activeIndex, setActiveIndex] = reactExports.useState(0);
+  reactExports.useEffect(() => {
+    if (SHOWCASE_ITEMS.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SHOWCASE_ITEMS.length);
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, []);
+  if (SHOWCASE_ITEMS.length === 0) return null;
+  const total = SHOWCASE_ITEMS.length;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "section",
+    {
+      id: "vitrine-3d",
+      className: "relative overflow-hidden border-b border-border/60 bg-[#060608] py-14 select-none",
+      onContextMenu: (e) => e.preventDefault(),
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mx-auto max-w-7xl px-4 text-center sm:px-6", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "inline-flex items-center gap-1.5 rounded-full border border-[#ea011a]/40 bg-[#ea011a]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#ff707e]", children: "DTFlexDrive · Preview Exclusivo" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("h2", { className: "mt-3 text-2xl font-extrabold uppercase tracking-tight text-white sm:text-3xl", children: [
+            "+20 Estampas Prontas ",
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-[#ea011a]", children: "em Destaque" })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mx-auto mt-1.5 max-w-xl text-xs text-zinc-400 sm:text-sm", children: "Visualização protegida das estampas organizadas por categoria dentro da plataforma." })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "div",
+          {
+            className: "relative mx-auto mt-8 flex h-[340px] w-full max-w-6xl items-center justify-center overflow-hidden sm:h-[420px]",
+            style: { perspective: "1200px", perspectiveOrigin: "50% 50%" },
+            onContextMenu: (e) => e.preventDefault(),
+            children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "div",
+              {
+                className: "relative flex h-full w-full items-center justify-center",
+                style: { transformStyle: "preserve-3d" },
+                children: SHOWCASE_ITEMS.map((item, idx) => {
+                  let offset = idx - activeIndex;
+                  if (offset > total / 2) offset -= total;
+                  if (offset < -total / 2) offset += total;
+                  const absOffset = Math.abs(offset);
+                  if (absOffset > 3) return null;
+                  const isCenter = offset === 0;
+                  const sign = offset < 0 ? -1 : 1;
+                  const translateX = isCenter ? 0 : sign * (135 + absOffset * 92);
+                  const translateZ = isCenter ? 45 : -140 - (absOffset - 1) * 48;
+                  const rotateY = isCenter ? 0 : -sign * 42;
+                  const scale = isCenter ? 1.05 : Math.max(0.68, 0.88 - (absOffset - 1) * 0.09);
+                  const opacity = isCenter ? 1 : Math.max(0.32, 0.86 - absOffset * 0.18);
+                  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                    "div",
+                    {
+                      className: "pointer-events-none absolute overflow-hidden rounded-2xl border border-[#ea011a]/45 bg-zinc-950 shadow-[0_24px_55px_rgba(234,1,26,0.22)]",
+                      style: {
+                        width: 240,
+                        height: 300,
+                        transform: `translate3d(${translateX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                        opacity,
+                        zIndex: 50 - absOffset,
+                        transition: "transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms ease",
+                        willChange: "transform, opacity"
+                      },
+                      onContextMenu: (e) => e.preventDefault(),
+                      onDragStart: (e) => e.preventDefault(),
+                      children: [
+                        /* @__PURE__ */ jsxRuntimeExports.jsx(
+                          "img",
+                          {
+                            src: item.src,
+                            alt: `${item.code} - ${item.category}`,
+                            loading: absOffset <= 1 ? "eager" : "lazy",
+                            decoding: "async",
+                            draggable: false,
+                            className: "pointer-events-none h-full w-full select-none object-cover",
+                            style: { WebkitUserDrag: "none" }
+                          }
+                        ),
+                        /* @__PURE__ */ jsxRuntimeExports.jsx(
+                          "div",
+                          {
+                            className: "pointer-events-auto absolute inset-0 z-20",
+                            onContextMenu: (e) => e.preventDefault(),
+                            onDragStart: (e) => e.preventDefault()
+                          }
+                        ),
+                        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "absolute inset-x-0 bottom-0 z-30 flex items-center justify-between bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 py-2 text-[11px] font-semibold text-white", children: [
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: item.code }),
+                          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "rounded bg-[#ea011a]/80 px-1.5 py-0.5 text-[10px]", children: item.category })
+                        ] })
+                      ]
+                    },
+                    item.id
+                  );
+                })
+              }
+            )
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-2 flex items-center justify-center gap-1.5", children: SHOWCASE_ITEMS.map((item, idx) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "span",
+          {
+            className: `h-1.5 rounded-full transition-all duration-300 ${idx === activeIndex ? "w-5 bg-[#ea011a]" : "w-1.5 bg-white/20"}`
+          },
+          item.id
+        )) })
+      ]
+    }
+  );
 }
 const STORAGE_KEY = "dtflexpro_amigos_parceiros_v1";
 const STATE_META = {
@@ -1412,6 +1628,7 @@ function LandingPage({
     /* @__PURE__ */ jsxRuntimeExports.jsx(Header, { affiliateMode }),
     /* @__PURE__ */ jsxRuntimeExports.jsx(Hero, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(VideoDemo, {}),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(LandingShowcaseGallery, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(AmigosParceiros, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(PrintCatalog, {}),
     /* @__PURE__ */ jsxRuntimeExports.jsx(MarketingPitch, {}),

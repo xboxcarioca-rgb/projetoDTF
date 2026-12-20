@@ -19,6 +19,7 @@ interface CoverflowStageProps {
   onToggleFavorite: (img: GalleryImageItem) => void;
   onOpenFullscreen: (img: GalleryImageItem) => void;
   onUseInHalftone?: (img: GalleryImageItem) => void;
+  onTrackDownload?: (img: GalleryImageItem) => void;
   onUpdateConfig: (patch: Partial<CoverflowConfig>) => void;
 }
 
@@ -30,6 +31,7 @@ export function CoverflowStage({
   onToggleFavorite,
   onOpenFullscreen,
   onUseInHalftone,
+  onTrackDownload,
   onUpdateConfig,
 }: CoverflowStageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -148,10 +150,9 @@ export function CoverflowStage({
         style={{ height: config.galleryHeight, backgroundColor: config.backgroundColor }}
       >
         <Sparkles className="mb-3 h-10 w-10 text-[#ea011a]" />
-        <h3 className="text-lg font-semibold text-white">Nenhuma imagem na Galeria 3D ainda</h3>
+        <h3 className="text-lg font-semibold text-white">Nenhuma imagem no DTFlexDrive ainda</h3>
         <p className="mt-1 max-w-md text-sm text-zinc-400">
-          Conecte sua conta do <strong>Google Drive</strong> ou do <strong>Telegram</strong> acima para importar
-          pastas ou grupos reais e visualizar tudo em 3D Coverflow.
+          As estampas organizadas por categoria aparecerão aqui para visualização, download e uso no Halftone.
         </p>
       </div>
     );
@@ -342,6 +343,7 @@ export function CoverflowStage({
           {images[safeIndex] && (
             <a
               href={`${images[safeIndex].secureRef}&download=1`}
+              onClick={() => onTrackDownload?.(images[safeIndex])}
               className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white hover:border-emerald-400 hover:bg-emerald-500/20"
               title="Baixar estampa"
             >
