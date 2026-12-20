@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
+  Download,
   Heart,
   Maximize2,
   Pause,
@@ -236,8 +237,10 @@ export function CoverflowStage({
 
                 <img
                   src={img.thumbnailUrl || img.secureRef}
-                  alt={img.originalName}
-                  loading="lazy"
+                  alt={img.aiSubject || img.originalName}
+                  loading={isCenter || absOffset <= 1 ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={isCenter ? "high" : "low"}
                   draggable={false}
                   className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]"
                   style={{ objectFit: config.objectFit }}
@@ -336,6 +339,16 @@ export function CoverflowStage({
             {config.autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {config.autoplay ? "Pausar" : "Autoplay"}
           </button>
+          {images[safeIndex] && (
+            <a
+              href={`${images[safeIndex].secureRef}&download=1`}
+              className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white hover:border-emerald-400 hover:bg-emerald-500/20"
+              title="Baixar estampa"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Baixar
+            </a>
+          )}
           {onUseInHalftone && images[safeIndex] && (
             <button
               type="button"

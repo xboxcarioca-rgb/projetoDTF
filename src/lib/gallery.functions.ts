@@ -111,6 +111,15 @@ export const getGoogleDriveAuthUrlFn = createServerFn({ method: "POST" })
     return { url: buildGoogleDriveAuthUrl(ownerKey, data.origin, "/galeria-3d") };
   });
 
+export const findGoogleDriveFoldersFn = createServerFn({ method: "POST" })
+  .inputValidator((d: unknown) => z.object({ query: z.string().min(1).max(80) }).parse(d))
+  .handler(async ({ data }) => {
+    const { getGalleryOwnerKey } = await import("@/lib/gallery-crypto.server");
+    const { findGoogleDriveFoldersByName } = await import("@/lib/gallery-drive.server");
+    const ownerKey = await getGalleryOwnerKey();
+    return findGoogleDriveFoldersByName(ownerKey, data.query);
+  });
+
 export const browseGoogleDriveFn = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.object({ folderId: z.string().default("root") }).parse(d))
   .handler(async ({ data }) => {

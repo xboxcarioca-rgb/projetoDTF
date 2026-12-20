@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import {
   browseGoogleDriveFn,
   disconnectGoogleDriveFn,
+  findGoogleDriveFoldersFn,
   getGoogleDriveAuthUrlFn,
   importGoogleDriveSelectionFn,
   syncGoogleDriveFn,
@@ -143,6 +144,31 @@ export function ConnectDriveModal({
     }
   }
 
+  async function handleQuickFindFolder(query: string, label: string) {
+    setLoading(true);
+    try {
+      const found = await findGoogleDriveFoldersFn({ data: { query } });
+      if (found.length === 0) {
+        toast.error(`Pasta "${label}" não encontrada no seu Drive. Navegue manualmente abaixo.`);
+        return;
+      }
+      if (found.length === 1) {
+        setBreadcrumbs([
+          { id: "root", name: "Meu Drive" },
+          { id: found[0].id, name: found[0].name },
+        ]);
+        toast.success(`Pasta "${found[0].name}" aberta!`);
+      } else {
+        setItems(found);
+        toast.success(`${found.length} pastas encontradas para "${label}". Selecione abaixo.`);
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Erro ao buscar pasta.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function handleDisconnect() {
     try {
       await disconnectGoogleDriveFn();
@@ -249,8 +275,8 @@ export function ConnectDriveModal({
                 </div>
               </div>
 
-              {/* Breadcrumbs + Atalho Pasta Geek */}
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              {/* Breadcrumbs + Atalhos Pastas (Drive Geek Digital, Comunidade Ghost, Dr Geek) */}
+              <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
                   {breadcrumbs.map((b, idx) => (
                     <button
@@ -263,21 +289,43 @@ export function ConnectDriveModal({
                     </button>
                   ))}
                 </div>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    setBreadcrumbs([
-                      { id: "root", name: "Meu Drive" },
-                      { id: DEFAULT_GEEK_DRIVE_FOLDER.id, name: DEFAULT_GEEK_DRIVE_FOLDER.name },
-                    ])
-                  }
-                  className="h-7 gap-1 border-[#ea011a]/40 bg-[#ea011a]/10 text-[11px] text-[#ff707e] hover:bg-[#ea011a]/20"
-                >
-                  <FolderOpen className="h-3.5 w-3.5" />
-                  Abrir {DEFAULT_GEEK_DRIVE_FOLDER.name}
-                </Button>
+                <div className="flex flex-wrap gap-1.5">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      setBreadcrumbs([
+                        { id: "root", name: "Meu Drive" },
+                        { id: DEFAULT_GEEK_DRIVE_FOLDER.id, name: DEFAULT_GEEK_DRIVE_FOLDER.name },
+                      ])
+                    }
+                    className="h-7 gap-1 border-[#ea011a]/40 bg-[#ea011a]/10 text-[11px] text-[#ff707e] hover:bg-[#ea011a]/20"
+                  >
+                    <FolderOpen className="h-3.5 w-3.5" />
+                    {DEFAULT_GEEK_DRIVE_FOLDER.name}
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleQuickFindFolder("Ghost", "Comunidade Ghost")}
+                    className="h-7 gap-1 border-purple-500/40 bg-purple-500/10 text-[11px] text-purple-300 hover:bg-purple-500/20"
+                  >
+                    <FolderOpen className="h-3.5 w-3.5" />
+                    Comunidade Ghost
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleQuickFindFolder("Dr", "Dr Geek")}
+                    className="h-7 gap-1 border-sky-500/40 bg-sky-500/10 text-[11px] text-sky-300 hover:bg-sky-500/20"
+                  >
+                    <FolderOpen className="h-3.5 w-3.5" />
+                    Dr Geek
+                  </Button>
+                </div>
               </div>
 
               {progressText && (

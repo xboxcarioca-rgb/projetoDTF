@@ -1,5 +1,5 @@
 import { j as jsxRuntimeExports } from "../_libs/react.mjs";
-import { $ as Route$7, B as Button } from "./router-BPY96wmU.mjs";
+import { $ as Route$7, B as Button } from "./router-D5PWipGq.mjs";
 import "../_libs/sonner.mjs";
 import "./index.mjs";
 import "../_libs/seroval.mjs";

@@ -2,11 +2,11 @@ import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
 import { t as toast } from "../_libs/sonner.mjs";
-import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-BPY96wmU.mjs";
+import { C as Card, L as Label, I as Input, B as Button, T as Table, e as TableHeader, g as TableRow, h as TableHead, i as TableBody, j as TableCell, k as getAdminSession, v as verifyAdminPassword, l as logoutAdminSession, m as deleteAccess, n as activateTrialAsPaid, o as getAffiliateAdminData, q as activateAffiliateSale, u as markAffiliateSalePaid, w as deleteAffiliateSale, x as generateManualAccessCode, y as setAccessExpiry, z as registerProvisionalAccess, A as updateDeviceLimit, D as resetActiveSession, E as sendDeviceWarning, F as regenerateAccessCode, G as revokeAccess, H as getAdminDashboardData, d as createSsrRpc } from "./router-D5PWipGq.mjs";
 import { l as logo } from "./dtflexpro-logo.png.asset-kf4ft_4n.mjs";
-import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-CoDHHnFM.mjs";
+import { l as listHalftoneOrders, g as getHalftoneImageUrl, m as markHalftoneOrderDelivered, a as markHalftoneOrderPaidManual, d as deleteHalftoneOrder } from "./halftone-orders.functions-DkjJn1mr.mjs";
 import { c as createServerFn } from "./index.mjs";
-import { D as DEFAULT_COVERFLOW_CONFIG, A as AI_CATEGORIES, a as DEFAULT_GEEK_DRIVE_FOLDER } from "./gallery-types-DJvlG9vx.mjs";
+import { D as DEFAULT_COVERFLOW_CONFIG, A as AI_CATEGORIES, a as DEFAULT_GEEK_DRIVE_FOLDER } from "./gallery-types-DPAxsNMh.mjs";
 import { Q as QRCode } from "../_libs/qrcode.mjs";
 import "../_libs/lovable.dev__mcp-js.mjs";
 import "../_libs/zod-to-json-schema.mjs";
@@ -303,6 +303,11 @@ const getGoogleDriveAuthUrlFn = createServerFn({
 }).inputValidator((d) => objectType({
   origin: stringType().url()
 }).parse(d)).handler(createSsrRpc("e57b846e4e88a9f7daf868f18c1645be6bc05d1bf7eb215d2326ce8d233502d1"));
+const findGoogleDriveFoldersFn = createServerFn({
+  method: "POST"
+}).inputValidator((d) => objectType({
+  query: stringType().min(1).max(80)
+}).parse(d)).handler(createSsrRpc("a15d1bada13fb184abfe080269332c6be42ab51eae698842a697152bbda97e02"));
 const browseGoogleDriveFn = createServerFn({
   method: "POST"
 }).inputValidator((d) => objectType({
@@ -583,8 +588,10 @@ function CoverflowStage({
                             "img",
                             {
                               src: img.thumbnailUrl || img.secureRef,
-                              alt: img.originalName,
-                              loading: "lazy",
+                              alt: img.aiSubject || img.originalName,
+                              loading: isCenter || absOffset <= 1 ? "eager" : "lazy",
+                              decoding: "async",
+                              fetchPriority: isCenter ? "high" : "low",
                               draggable: false,
                               className: "h-full w-full transition-transform duration-300 group-hover:scale-[1.02]",
                               style: { objectFit: config.objectFit }
@@ -680,6 +687,18 @@ function CoverflowStage({
                 children: [
                   config.autoplay ? /* @__PURE__ */ jsxRuntimeExports.jsx(Pause, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Play, { className: "h-3.5 w-3.5" }),
                   config.autoplay ? "Pausar" : "Autoplay"
+                ]
+              }
+            ),
+            images[safeIndex] && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "a",
+              {
+                href: `${images[safeIndex].secureRef}&download=1`,
+                className: "inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white hover:border-emerald-400 hover:bg-emerald-500/20",
+                title: "Baixar estampa",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { className: "h-3.5 w-3.5" }),
+                  "Baixar"
                 ]
               }
             ),
@@ -1131,6 +1150,30 @@ function ConnectDriveModal({
       setProgressText(null);
     }
   }
+  async function handleQuickFindFolder(query, label) {
+    setLoading(true);
+    try {
+      const found = await findGoogleDriveFoldersFn({ data: { query } });
+      if (found.length === 0) {
+        toast.error(`Pasta "${label}" não encontrada no seu Drive. Navegue manualmente abaixo.`);
+        return;
+      }
+      if (found.length === 1) {
+        setBreadcrumbs([
+          { id: "root", name: "Meu Drive" },
+          { id: found[0].id, name: found[0].name }
+        ]);
+        toast.success(`Pasta "${found[0].name}" aberta!`);
+      } else {
+        setItems(found);
+        toast.success(`${found.length} pastas encontradas para "${label}". Selecione abaixo.`);
+      }
+    } catch (err) {
+      toast.error(err?.message || "Erro ao buscar pasta.");
+    } finally {
+      setLoading(false);
+    }
+  }
   async function handleDisconnect() {
     try {
       await disconnectGoogleDriveFn();
@@ -1234,7 +1277,7 @@ function ConnectDriveModal({
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-2", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap items-center gap-1.5 text-xs text-zinc-400", children: breadcrumbs.map((b, idx) => /* @__PURE__ */ jsxRuntimeExports.jsx(
           "button",
           {
@@ -1245,24 +1288,53 @@ function ConnectDriveModal({
           },
           b.id
         )) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          Button,
-          {
-            type: "button",
-            size: "sm",
-            variant: "outline",
-            onClick: () => setBreadcrumbs([
-              { id: "root", name: "Meu Drive" },
-              { id: DEFAULT_GEEK_DRIVE_FOLDER.id, name: DEFAULT_GEEK_DRIVE_FOLDER.name }
-            ]),
-            className: "h-7 gap-1 border-[#ea011a]/40 bg-[#ea011a]/10 text-[11px] text-[#ff707e] hover:bg-[#ea011a]/20",
-            children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(FolderOpen, { className: "h-3.5 w-3.5" }),
-              "Abrir ",
-              DEFAULT_GEEK_DRIVE_FOLDER.name
-            ]
-          }
-        )
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap gap-1.5", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            Button,
+            {
+              type: "button",
+              size: "sm",
+              variant: "outline",
+              onClick: () => setBreadcrumbs([
+                { id: "root", name: "Meu Drive" },
+                { id: DEFAULT_GEEK_DRIVE_FOLDER.id, name: DEFAULT_GEEK_DRIVE_FOLDER.name }
+              ]),
+              className: "h-7 gap-1 border-[#ea011a]/40 bg-[#ea011a]/10 text-[11px] text-[#ff707e] hover:bg-[#ea011a]/20",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(FolderOpen, { className: "h-3.5 w-3.5" }),
+                DEFAULT_GEEK_DRIVE_FOLDER.name
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            Button,
+            {
+              type: "button",
+              size: "sm",
+              variant: "outline",
+              onClick: () => handleQuickFindFolder("Ghost", "Comunidade Ghost"),
+              className: "h-7 gap-1 border-purple-500/40 bg-purple-500/10 text-[11px] text-purple-300 hover:bg-purple-500/20",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(FolderOpen, { className: "h-3.5 w-3.5" }),
+                "Comunidade Ghost"
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            Button,
+            {
+              type: "button",
+              size: "sm",
+              variant: "outline",
+              onClick: () => handleQuickFindFolder("Dr", "Dr Geek"),
+              className: "h-7 gap-1 border-sky-500/40 bg-sky-500/10 text-[11px] text-sky-300 hover:bg-sky-500/20",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(FolderOpen, { className: "h-3.5 w-3.5" }),
+                "Dr Geek"
+              ]
+            }
+          )
+        ] })
       ] }),
       progressText && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 rounded-lg border border-[#ea011a]/40 bg-[#ea011a]/10 px-3 py-2 text-xs text-white", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "h-4 w-4 animate-spin text-[#ea011a]" }),
@@ -1752,7 +1824,9 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
   const filteredImages = reactExports.useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const now = Date.now();
+    const hasShirtPrintCategories = images.some((i) => i.aiCategory && i.aiCategory !== "Outros");
     return images.filter((img) => {
+      if (!isAdminMode && hasShirtPrintCategories && img.aiCategory === "Outros") return false;
       if (quickFilter === "google_drive" && img.source !== "google_drive") return false;
       if (quickFilter === "telegram" && img.source !== "telegram") return false;
       if (quickFilter === "favorites" && !img.isFavorite) return false;
@@ -1782,7 +1856,7 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
       }
       return true;
     });
-  }, [images, quickFilter, categoryFilter, containerFilter, dateFilter, searchQuery, duplicateHashes]);
+  }, [images, isAdminMode, quickFilter, categoryFilter, containerFilter, dateFilter, searchQuery, duplicateHashes]);
   const handleUpdateConfig = reactExports.useCallback((patch) => {
     setConfig((prev) => {
       const next = { ...prev, ...patch };
@@ -2267,21 +2341,46 @@ function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalftone }) {
                   }
                 )
               ] }),
-              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2 p-2.5 text-xs", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "truncate rounded bg-[#ea011a]/20 px-2 py-0.5 text-[11px] font-medium text-[#ff707e]", children: img.aiCategory || "Sem categoria" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      setEditingImg(img);
-                      setEditCategory(img.aiCategory || "Camisas");
-                      setEditTags((img.aiTags || []).join(", "));
-                    },
-                    className: "text-[11px] text-zinc-400 hover:text-white",
-                    children: "Categoria"
-                  }
-                )
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-1.5 p-2.5 text-xs", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between gap-2", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "truncate rounded bg-[#ea011a]/20 px-2 py-0.5 text-[11px] font-medium text-[#ff707e]", children: img.aiCategory || "Sem categoria" }),
+                  isAdminMode && /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => {
+                        setEditingImg(img);
+                        setEditCategory(img.aiCategory || "Camisas");
+                        setEditTags((img.aiTags || []).join(", "));
+                      },
+                      className: "text-[11px] text-zinc-400 hover:text-white",
+                      children: "Categoria"
+                    }
+                  )
+                ] }),
+                img.aiSubject && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "truncate text-[11px] text-zinc-300", title: img.aiSubject, children: img.aiSubject }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5 pt-0.5", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs(
+                    "a",
+                    {
+                      href: `${img.secureRef}&download=1`,
+                      className: "inline-flex flex-1 items-center justify-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-white hover:border-emerald-400 hover:bg-emerald-500/20",
+                      children: [
+                        /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { className: "h-3 w-3" }),
+                        "Baixar"
+                      ]
+                    }
+                  ),
+                  onUseInHalftone && /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => onUseInHalftone({ url: img.secureRef, name: img.aiSubject || img.originalName }),
+                      className: "flex-1 rounded bg-[#ea011a] px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#c80016]",
+                      children: "Halftone"
+                    }
+                  )
+                ] })
               ] })
             ]
           },

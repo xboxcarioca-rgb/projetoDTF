@@ -186,7 +186,10 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
   const filteredImages = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const now = Date.now();
+    const hasShirtPrintCategories = images.some((i) => i.aiCategory && i.aiCategory !== "Outros");
     return images.filter((img) => {
+      // No modo cliente, exibe somente estampas de camisa quando houver imagens organizadas pela IA
+      if (!isAdminMode && hasShirtPrintCategories && img.aiCategory === "Outros") return false;
       if (quickFilter === "google_drive" && img.source !== "google_drive") return false;
       if (quickFilter === "telegram" && img.source !== "telegram") return false;
       if (quickFilter === "favorites" && !img.isFavorite) return false;
@@ -220,7 +223,7 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
       }
       return true;
     });
-  }, [images, quickFilter, categoryFilter, containerFilter, dateFilter, searchQuery, duplicateHashes]);
+  }, [images, isAdminMode, quickFilter, categoryFilter, containerFilter, dateFilter, searchQuery, duplicateHashes]);
 
   const handleUpdateConfig = useCallback((patch: Partial<CoverflowConfig>) => {
     setConfig((prev) => {
@@ -708,21 +711,48 @@ export function SmartGalleryStudio({ isAdminMode = false, onClose, onUseInHalfto
                       <Maximize2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <div className="flex items-center justify-between gap-2 p-2.5 text-xs">
-                    <span className="truncate rounded bg-[#ea011a]/20 px-2 py-0.5 text-[11px] font-medium text-[#ff707e]">
-                      {img.aiCategory || "Sem categoria"}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingImg(img);
-                        setEditCategory(img.aiCategory || "Camisas");
-                        setEditTags((img.aiTags || []).join(", "));
-                      }}
-                      className="text-[11px] text-zinc-400 hover:text-white"
-                    >
-                      Categoria
-                    </button>
+                  <div className="space-y-1.5 p-2.5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate rounded bg-[#ea011a]/20 px-2 py-0.5 text-[11px] font-medium text-[#ff707e]">
+                        {img.aiCategory || "Sem categoria"}
+                      </span>
+                      {isAdminMode && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingImg(img);
+                            setEditCategory(img.aiCategory || "Camisas");
+                            setEditTags((img.aiTags || []).join(", "));
+                          }}
+                          className="text-[11px] text-zinc-400 hover:text-white"
+                        >
+                          Categoria
+                        </button>
+                      )}
+                    </div>
+                    {img.aiSubject && (
+                      <div className="truncate text-[11px] text-zinc-300" title={img.aiSubject}>
+                        {img.aiSubject}
+                      </div>
+                    )}
+                    <div className="flex items-center gap-1.5 pt-0.5">
+                      <a
+                        href={`${img.secureRef}&download=1`}
+                        className="inline-flex flex-1 items-center justify-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-white hover:border-emerald-400 hover:bg-emerald-500/20"
+                      >
+                        <Download className="h-3 w-3" />
+                        Baixar
+                      </a>
+                      {onUseInHalftone && (
+                        <button
+                          type="button"
+                          onClick={() => onUseInHalftone({ url: img.secureRef, name: img.aiSubject || img.originalName })}
+                          className="flex-1 rounded bg-[#ea011a] px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#c80016]"
+                        >
+                          Halftone
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               );

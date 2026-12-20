@@ -1,6 +1,6 @@
 import { c as createServerRpc } from "./createServerRpc-wV0Vk4NU.mjs";
 import { c as createServerFn } from "./index.mjs";
-import { D as DEFAULT_COVERFLOW_CONFIG } from "./gallery-types-DJvlG9vx.mjs";
+import { D as DEFAULT_COVERFLOW_CONFIG } from "./gallery-types-DPAxsNMh.mjs";
 import "../_libs/seroval.mjs";
 import "../_libs/react.mjs";
 import { o as objectType, a0 as stringType, a3 as arrayType, a1 as numberType, a2 as booleanType, a4 as recordType, a5 as anyType } from "../_libs/zod.mjs";
@@ -58,14 +58,14 @@ const getGalleryDashboard = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     isGoogleDriveOAuthConfigured
-  } = await import("./gallery-drive.server-BhExJIWu.mjs");
+  } = await import("./gallery-drive.server-BJU8gy9a.mjs");
   const {
     isTelegramMtprotoConfigured,
     isTelegramBotConfigured
   } = await import("./gallery-telegram.server-DGS9x75i.mjs");
   const {
     isGalleryAIConfigured
-  } = await import("./gallery-ai.server-KbpUVN6t.mjs");
+  } = await import("./gallery-ai.server-ClW8PLJZ.mjs");
   const {
     supabaseAdmin
   } = await import("./client.server-BMj2q4-x.mjs");
@@ -137,11 +137,32 @@ const getGoogleDriveAuthUrlFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     buildGoogleDriveAuthUrl
-  } = await import("./gallery-drive.server-BhExJIWu.mjs");
+  } = await import("./gallery-drive.server-BJU8gy9a.mjs");
   const ownerKey = await getGalleryOwnerKey();
   return {
     url: buildGoogleDriveAuthUrl(ownerKey, data.origin, "/galeria-3d")
   };
+});
+const findGoogleDriveFoldersFn_createServerFn_handler = createServerRpc({
+  id: "a15d1bada13fb184abfe080269332c6be42ab51eae698842a697152bbda97e02",
+  name: "findGoogleDriveFoldersFn",
+  filename: "src/lib/gallery.functions.ts"
+}, (opts) => findGoogleDriveFoldersFn.__executeServer(opts));
+const findGoogleDriveFoldersFn = createServerFn({
+  method: "POST"
+}).inputValidator((d) => objectType({
+  query: stringType().min(1).max(80)
+}).parse(d)).handler(findGoogleDriveFoldersFn_createServerFn_handler, async ({
+  data
+}) => {
+  const {
+    getGalleryOwnerKey
+  } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
+  const {
+    findGoogleDriveFoldersByName
+  } = await import("./gallery-drive.server-BJU8gy9a.mjs");
+  const ownerKey = await getGalleryOwnerKey();
+  return findGoogleDriveFoldersByName(ownerKey, data.query);
 });
 const browseGoogleDriveFn_createServerFn_handler = createServerRpc({
   id: "dad9b4930e1ceb18a621177d2c72715699992ecbdde06a1e2020c587514479cf",
@@ -160,7 +181,7 @@ const browseGoogleDriveFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     listGoogleDriveFolder
-  } = await import("./gallery-drive.server-BhExJIWu.mjs");
+  } = await import("./gallery-drive.server-BJU8gy9a.mjs");
   const ownerKey = await getGalleryOwnerKey();
   return listGoogleDriveFolder(ownerKey, data.folderId);
 });
@@ -195,7 +216,7 @@ const importGoogleDriveSelectionFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     importGoogleDriveItems
-  } = await import("./gallery-drive.server-BhExJIWu.mjs");
+  } = await import("./gallery-drive.server-BJU8gy9a.mjs");
   const ownerKey = await getGalleryOwnerKey();
   return importGoogleDriveItems(ownerKey, data);
 });
@@ -212,7 +233,7 @@ const syncGoogleDriveFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     syncGoogleDriveSavedFolders
-  } = await import("./gallery-drive.server-BhExJIWu.mjs");
+  } = await import("./gallery-drive.server-BJU8gy9a.mjs");
   const ownerKey = await getGalleryOwnerKey();
   return syncGoogleDriveSavedFolders(ownerKey);
 });
@@ -229,7 +250,7 @@ const disconnectGoogleDriveFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     disconnectGoogleDrive
-  } = await import("./gallery-drive.server-BhExJIWu.mjs");
+  } = await import("./gallery-drive.server-BJU8gy9a.mjs");
   const ownerKey = await getGalleryOwnerKey();
   await disconnectGoogleDrive(ownerKey);
   return {
@@ -374,7 +395,7 @@ const organizeImagesAiFn = createServerFn({
   } = await import("./gallery-crypto.server-Bhal9Rlc.mjs");
   const {
     organizeOwnerImagesWithAI
-  } = await import("./gallery-ai.server-KbpUVN6t.mjs");
+  } = await import("./gallery-ai.server-ClW8PLJZ.mjs");
   const ownerKey = await getGalleryOwnerKey();
   return organizeOwnerImagesWithAI(ownerKey, data.imageIds);
 });
@@ -523,6 +544,7 @@ export {
   browseGoogleDriveFn_createServerFn_handler,
   disconnectGoogleDriveFn_createServerFn_handler,
   disconnectTelegramFn_createServerFn_handler,
+  findGoogleDriveFoldersFn_createServerFn_handler,
   getGalleryDashboard_createServerFn_handler,
   getGoogleDriveAuthUrlFn_createServerFn_handler,
   importGoogleDriveSelectionFn_createServerFn_handler,

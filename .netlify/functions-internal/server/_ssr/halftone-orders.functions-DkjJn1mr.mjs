@@ -1,4 +1,4 @@
-import { d as createSsrRpc } from "./router-BPY96wmU.mjs";
+import { d as createSsrRpc } from "./router-D5PWipGq.mjs";
 import { c as createServerFn } from "./index.mjs";
 import { o as objectType, a0 as stringType, $ as enumType } from "../_libs/zod.mjs";
 const createSchema = objectType({

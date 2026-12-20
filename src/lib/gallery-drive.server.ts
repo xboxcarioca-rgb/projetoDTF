@@ -196,6 +196,30 @@ async function getValidGoogleAccessToken(ownerKey: string): Promise<{ accessToke
   return { accessToken: nextTokens.access_token, email: nextTokens.email || "Google Drive" };
 }
 
+export async function findGoogleDriveFoldersByName(ownerKey: string, query: string): Promise<DriveBrowserItem[]> {
+  const { accessToken } = await getValidGoogleAccessToken(ownerKey);
+  const safeQuery = query.trim().replace(/'/g, "\\'").slice(0, 80);
+  if (!safeQuery) return [];
+  const q = `mimeType = 'application/vnd.google-apps.folder' and trashed = false and name contains '${safeQuery}'`;
+  const fields = "files(id,name,mimeType,modifiedTime)";
+  const url = `${DRIVE_API_BASE}/files?q=${encodeURIComponent(q)}&fields=${encodeURIComponent(fields)}&pageSize=20&orderBy=name&supportsAllDrives=true&includeItemsFromAllDrives=true`;
+
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!res.ok) {
+    throw new Error(`Erro ao buscar pasta no Google Drive (${res.status}).`);
+  }
+  const json = (await res.json()) as { files?: any[] };
+  return (json.files ?? []).map((f) => ({
+    id: f.id,
+    name: f.name,
+    mimeType: f.mimeType,
+    isFolder: true,
+    modifiedTime: f.modifiedTime,
+  }));
+}
+
 export async function listGoogleDriveFolder(ownerKey: string, folderId = "root"): Promise<DriveBrowserItem[]> {
   const { accessToken } = await getValidGoogleAccessToken(ownerKey);
   const safeFolder = folderId.replace(/[^a-zA-Z0-9_-]/g, "");

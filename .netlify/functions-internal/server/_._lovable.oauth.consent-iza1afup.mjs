@@ -1,5 +1,5 @@
 import { j as jsxRuntimeExports } from "./_libs/react.mjs";
-import { C as Card } from "./_ssr/router-BPY96wmU.mjs";
+import { C as Card } from "./_ssr/router-D5PWipGq.mjs";
 import "./_libs/sonner.mjs";
 import "./_ssr/index.mjs";
 import "./_libs/seroval.mjs";
