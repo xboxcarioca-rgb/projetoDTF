@@ -646,27 +646,37 @@ const getAdminDashboardData = createServerFn({
 }).handler(getAdminDashboardData_createServerFn_handler, async () => {
   await requireAdminSession();
   const db = getDb();
+  let codesRes = await db.from("user_access").select("id, email, phone, access_code, status, expires_at, created_at, plan_code, device_limit, is_trial, trial_device_fp, active_session_token, active_session_started_at, active_session_ip, active_session_user_agent, last_activity_at, manual_expiry_override, payment_synced_expires_at").order("created_at", {
+    ascending: false
+  }).limit(400);
+  if (codesRes.error) {
+    codesRes = await db.from("user_access").select("id, email, phone, access_code, status, expires_at, created_at, plan_code, device_limit, is_trial, trial_device_fp, active_session_token, active_session_started_at, active_session_ip, active_session_user_agent, last_activity_at").order("created_at", {
+      ascending: false
+    }).limit(400);
+  }
+  let paymentsRes = await db.from("payments").select("id, email, stripe_session_id, amount, status, created_at, entitlement_status, email_delivery_status, email_delivery_error").order("created_at", {
+    ascending: false
+  }).limit(100);
+  if (paymentsRes.error) {
+    paymentsRes = await db.from("payments").select("id, email, stripe_session_id, amount, status, created_at").order("created_at", {
+      ascending: false
+    }).limit(100);
+  }
   const [{
-    data: codes
-  }, {
-    data: payments
-  }, {
     data: logs
   }, {
     data: attempts
   }, {
     data: affiliateSales
-  }] = await Promise.all([db.from("user_access").select("id, email, phone, access_code, status, expires_at, created_at, plan_code, device_limit, is_trial, trial_device_fp, active_session_token, active_session_started_at, active_session_ip, active_session_user_agent, last_activity_at, manual_expiry_override, payment_synced_expires_at").order("created_at", {
-    ascending: false
-  }).limit(400), db.from("payments").select("id, email, stripe_session_id, amount, status, created_at, entitlement_status, email_delivery_status, email_delivery_error").order("created_at", {
-    ascending: false
-  }).limit(100), db.from("security_logs").select("id, event_type, ip, user_agent, success, created_at").order("created_at", {
+  }] = await Promise.all([db.from("security_logs").select("id, event_type, ip, user_agent, success, created_at").order("created_at", {
     ascending: false
   }).limit(50), db.from("audit_logs").select("id, event_type, ip_address, user_agent, metadata, created_at").eq("event_type", "access_device_conflict").order("created_at", {
     ascending: false
   }).limit(50), db.from("affiliate_sales").select("id, affiliate_id, user_access_id, customer_email, status, commission_cents, affiliates(full_name, slug)").order("created_at", {
     ascending: false
   }).limit(200)]);
+  const codes = codesRes.data;
+  const payments = paymentsRes.data;
   const seenEmails = /* @__PURE__ */ new Set();
   const allCodes = (codes ?? []).filter((c) => {
     if (c.status === "deleted") return false;

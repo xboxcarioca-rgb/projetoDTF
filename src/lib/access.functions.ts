@@ -634,19 +634,39 @@ export const getAdminDashboardData = createServerFn({ method: "GET" }).handler(a
   await requireAdminSession();
   const db = getDb();
 
-  const [{ data: codes }, { data: payments }, { data: logs }, { data: attempts }, { data: affiliateSales }] = await Promise.all([
-    db
+  let codesRes = await db
+    .from("user_access")
+    .select(
+      "id, email, phone, access_code, status, expires_at, created_at, plan_code, device_limit, is_trial, trial_device_fp, active_session_token, active_session_started_at, active_session_ip, active_session_user_agent, last_activity_at, manual_expiry_override, payment_synced_expires_at",
+    )
+    .order("created_at", { ascending: false })
+    .limit(400);
+
+  if (codesRes.error) {
+    codesRes = await db
       .from("user_access")
       .select(
-        "id, email, phone, access_code, status, expires_at, created_at, plan_code, device_limit, is_trial, trial_device_fp, active_session_token, active_session_started_at, active_session_ip, active_session_user_agent, last_activity_at, manual_expiry_override, payment_synced_expires_at",
+        "id, email, phone, access_code, status, expires_at, created_at, plan_code, device_limit, is_trial, trial_device_fp, active_session_token, active_session_started_at, active_session_ip, active_session_user_agent, last_activity_at",
       )
       .order("created_at", { ascending: false })
-      .limit(400),
-    db
+      .limit(400) as any;
+  }
+
+  let paymentsRes = await db
+    .from("payments")
+    .select("id, email, stripe_session_id, amount, status, created_at, entitlement_status, email_delivery_status, email_delivery_error")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  if (paymentsRes.error) {
+    paymentsRes = await db
       .from("payments")
-      .select("id, email, stripe_session_id, amount, status, created_at, entitlement_status, email_delivery_status, email_delivery_error")
+      .select("id, email, stripe_session_id, amount, status, created_at")
       .order("created_at", { ascending: false })
-      .limit(100),
+      .limit(100) as any;
+  }
+
+  const [{ data: logs }, { data: attempts }, { data: affiliateSales }] = await Promise.all([
     db
       .from("security_logs")
       .select("id, event_type, ip, user_agent, success, created_at")
@@ -664,6 +684,9 @@ export const getAdminDashboardData = createServerFn({ method: "GET" }).handler(a
       .order("created_at", { ascending: false })
       .limit(200),
   ]);
+
+  const codes = codesRes.data;
+  const payments = paymentsRes.data;
 
   // Métricas: total de clientes únicos e vendas por mês (últimos 12 meses)
   // Remove contas excluídas e deduplica por e-mail (mantém a linha mais recente)
