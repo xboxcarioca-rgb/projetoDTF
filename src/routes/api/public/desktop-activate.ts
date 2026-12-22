@@ -91,30 +91,67 @@ export const Route = createFileRoute("/api/public/desktop-activate")({
         if (!secret) return json({ ok: false, error: "Servidor indisponível" }, 500);
 
         const hashedDevice = createHmac("sha256", secret).update(deviceId).digest("hex");
-        const { data: knownDevice } = await db.from("access_device_sessions")
-          .select("id")
-          .eq("access_id", row.id)
-          .eq("device_key_hash", hashedDevice)
-          .eq("device_type", "desktop")
-          .maybeSingle();
-        const { count: activeDevices } = await db.from("access_device_sessions")
-          .select("id", { count: "exact", head: true })
-          .eq("access_id", row.id)
-          .eq("active", true);
-        if (!knownDevice && (activeDevices ?? 0) >= (row.device_limit ?? 1)) {
-          return json({ ok: false, error: "O limite de dispositivos desta conta foi atingido." }, 409);
+        let usedDeviceTable = false;
+        try {
+          const { data: knownDevice, error: knownErr } = await db.from("access_device_sessions")
+            .select("id")
+            .eq("access_id", row.id)
+            .eq("device_key_hash", hashedDevice)
+            .eq("device_type", "desktop")
+            .maybeSingle();
+          if (!knownErr) {
+            usedDeviceTable = true;
+            const { count: activeDevices } = await db.from("access_device_sessions")
+              .select("id", { count: "exact", head: true })
+              .eq("access_id", row.id)
+              .eq("active", true);
+            if (!knownDevice && (activeDevices ?? 0) >= (row.device_limit ?? 1)) {
+              return json(
+                { ok: false, error: "Este código já está instalado e ativado em outro computador." },
+                409,
+              );
+            }
+            await db.from("access_device_sessions").upsert({
+              access_id: row.id,
+              device_key_hash: hashedDevice,
+              device_type: "desktop",
+              label: `Windows ${deviceId.slice(-8)}`,
+              user_agent: request.headers.get("user-agent") || "desktop",
+              last_ip: ip,
+              active: true,
+              last_seen_at: new Date().toISOString(),
+              revoked_at: null,
+            }, { onConflict: "access_id,device_key_hash,device_type" });
+          }
+        } catch {
+          usedDeviceTable = false;
         }
-        await db.from("access_device_sessions").upsert({
-          access_id: row.id,
-          device_key_hash: hashedDevice,
-          device_type: "desktop",
-          label: `Windows ${deviceId.slice(-8)}`,
-          user_agent: request.headers.get("user-agent") || "desktop",
-          last_ip: ip,
-          active: true,
-          last_seen_at: new Date().toISOString(),
-          revoked_at: null,
-        }, { onConflict: "access_id,device_key_hash,device_type" });
+
+        if (!usedDeviceTable) {
+          // Fallback seguro usando user_access.active_session_token para travar em 1 computador
+          const { data: tokenRow } = await db
+            .from("user_access")
+            .select("active_session_token")
+            .eq("id", row.id)
+            .maybeSingle();
+          const currentToken = tokenRow?.active_session_token ?? null;
+          const desktopToken = `desktop:${hashedDevice}`;
+          if (currentToken && currentToken.startsWith("desktop:") && currentToken !== desktopToken) {
+            return json(
+              { ok: false, error: "Este código já está instalado e ativado em outro computador." },
+              409,
+            );
+          }
+          await db
+            .from("user_access")
+            .update({
+              active_session_token: desktopToken,
+              active_session_started_at: new Date().toISOString(),
+              active_session_ip: ip,
+              active_session_user_agent: request.headers.get("user-agent") || "desktop",
+            })
+            .eq("id", row.id);
+        }
 
         // Licença válida até a expiração do plano (ou 30 dias para planos sem data).
         const expiresAt =

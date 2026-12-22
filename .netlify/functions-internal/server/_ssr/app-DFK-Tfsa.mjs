@@ -1,8 +1,8 @@
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { C as ClientOnly } from "../_libs/tanstack__react-router.mjs";
 import { u as useServerFn } from "./useServerFn-DL2oePlL.mjs";
-import { B as Button, Q as pingAccessSession, L as Label, I as Input, S as logoutAccessSession, U as getAccessSession } from "./router-B-WoqdGn.mjs";
-import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-BrI1KF35.mjs";
+import { B as Button, Q as pingAccessSession, L as Label, I as Input, S as logoutAccessSession, U as getAccessSession } from "./router--LMxCWsG.mjs";
+import { D as Dialog, a as DialogTrigger, b as DialogContent, c as DialogHeader, d as DialogTitle, e as DialogDescription } from "./dialog-DO8ZZNKD.mjs";
 import "../_libs/sonner.mjs";
 import "./index.mjs";
 import "../_libs/seroval.mjs";
@@ -203,6 +203,7 @@ function AppPage() {
   const [showClassicHalftone, setShowClassicHalftone] = reactExports.useState(false);
   const [showPartners, setShowPartners] = reactExports.useState(false);
   const [showSmartGallery, setShowSmartGallery] = reactExports.useState(false);
+  const [showInspector, setShowInspector] = reactExports.useState(false);
   const [toolsOpen, setToolsOpen] = reactExports.useState(false);
   const [cropOpen, setCropOpen] = reactExports.useState(false);
   const iframeRef = reactExports.useRef(null);
@@ -390,6 +391,13 @@ function AppPage() {
         /* @__PURE__ */ jsxRuntimeExports.jsx(Calculator, { className: "h-4 w-4" }),
         "Calculadora DTF"
       ] }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-blue-600 hover:bg-blue-500 text-white", onClick: () => {
+        setToolsOpen(false);
+        setShowInspector(true);
+      }, children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Images, { className: "h-4 w-4" }),
+        "Inspetor DTF (Zoom 1000%)"
+      ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs(Button, { className: "h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#ea011a] hover:bg-[#c80016] text-white", onClick: () => {
         setToolsOpen(false);
         setShowSmartGallery(true);
@@ -419,6 +427,7 @@ function AppPage() {
     showBatchCatalog && /* @__PURE__ */ jsxRuntimeExports.jsx(ClientOnly, { fallback: null }),
     showSubscription && /* @__PURE__ */ jsxRuntimeExports.jsx(ClientOnly, { fallback: null }),
     showPartners && /* @__PURE__ */ jsxRuntimeExports.jsx(ClientOnly, { fallback: null }),
+    showInspector && /* @__PURE__ */ jsxRuntimeExports.jsx(ClientOnly, { fallback: null }),
     showSmartGallery && /* @__PURE__ */ jsxRuntimeExports.jsx(ClientOnly, { fallback: null }),
     showClassicHalftone && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "fixed inset-0 z-[100] flex flex-col bg-background", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 border-b px-2 py-2 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-4", children: [

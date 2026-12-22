@@ -32,6 +32,7 @@ const BatchCatalogStudio = lazy(() => import("@/components/BatchCatalogStudio"))
 const AnimatedShirtStudio = lazy(() => import("@/components/animated-shirt/AnimatedShirtStudio"));
 const SmartCutoutStudio = lazy(() => import("@/components/SmartCutoutStudio").then((m) => ({ default: m.SmartCutoutStudio })));
 import { AmigosParceiros } from "@/components/AmigosParceiros";
+import { DtfArtInspector } from "@/components/DtfArtInspector";
 const SmartGalleryStudio = lazy(() =>
   import("@/components/coverflow/SmartGalleryStudio").then((m) => ({ default: m.SmartGalleryStudio })),
 );
@@ -124,6 +125,7 @@ function AppPage() {
   const [showClassicHalftone, setShowClassicHalftone] = useState(false);
   const [showPartners, setShowPartners] = useState(false);
   const [showSmartGallery, setShowSmartGallery] = useState(false);
+  const [showInspector, setShowInspector] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [cropOpen, setCropOpen] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -369,6 +371,13 @@ function AppPage() {
             }
           />
           <Button
+            className="h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-blue-600 hover:bg-blue-500 text-white"
+            onClick={() => { setToolsOpen(false); setShowInspector(true); }}
+          >
+            <Images className="h-4 w-4" />
+            Inspetor DTF (Zoom 1000%)
+          </Button>
+          <Button
             className="h-10 justify-start px-3 text-xs font-semibold shadow-sm bg-[#ea011a] hover:bg-[#c80016] text-white"
             onClick={() => { setToolsOpen(false); setShowSmartGallery(true); }}
           >
@@ -470,6 +479,14 @@ function AppPage() {
           <Suspense fallback={null}>
             <AmigosParceiros onClose={() => setShowPartners(false)} />
           </Suspense>
+        </ClientOnly>
+      )}
+
+      {showInspector && (
+        <ClientOnly fallback={null}>
+          <div className="fixed inset-0 z-[140] bg-zinc-950">
+            <DtfArtInspector allowUpload onClose={() => setShowInspector(false)} />
+          </div>
         </ClientOnly>
       )}
 

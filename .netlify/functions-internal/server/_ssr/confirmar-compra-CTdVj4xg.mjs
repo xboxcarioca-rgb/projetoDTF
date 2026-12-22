@@ -1,8 +1,8 @@
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
-import { V as Route$m, C as Card, B as Button } from "./router-B-WoqdGn.mjs";
-import { c as confirmPurchase, P as PaymentTestModeBanner } from "./stripe-DFzy7NN9.mjs";
-import { S as StripeEmbeddedCheckout } from "./StripeEmbeddedCheckout-CWAUDyJU.mjs";
+import { V as Route$n, C as Card, B as Button } from "./router--LMxCWsG.mjs";
+import { c as confirmPurchase, P as PaymentTestModeBanner } from "./stripe-h3rmxikS.mjs";
+import { S as StripeEmbeddedCheckout } from "./StripeEmbeddedCheckout-BpRS1oXo.mjs";
 import "../_libs/sonner.mjs";
 import "./index.mjs";
 import "../_libs/seroval.mjs";
@@ -56,7 +56,7 @@ import "../_libs/prop-types.mjs";
 function ConfirmPurchasePage() {
   const {
     token
-  } = Route$m.useSearch();
+  } = Route$n.useSearch();
   const [state, setState] = reactExports.useState(null);
   const [error, setError] = reactExports.useState(null);
   reactExports.useEffect(() => {

@@ -1,6 +1,6 @@
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { E as EmbeddedCheckoutProvider, a as EmbeddedCheckout } from "../_libs/stripe__react-stripe-js.mjs";
-import { a as createCheckoutSession, g as getStripeEnvironment, b as getStripe } from "./stripe-DFzy7NN9.mjs";
+import { a as createCheckoutSession, g as getStripeEnvironment, b as getStripe } from "./stripe-h3rmxikS.mjs";
 function friendlyError(message) {
   if (/LIVE_API_KEY|not configured|go-live/i.test(message)) {
     return "Os pagamentos reais ainda estão sendo liberados pela operadora. Fale com a gente no WhatsApp para concluir sua compra.";

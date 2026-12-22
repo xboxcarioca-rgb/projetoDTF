@@ -16,6 +16,7 @@ import { Route as AfiliadoRouteImport } from './routes/afiliado'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as ConfirmarCompraRouteImport } from './routes/confirmar-compra'
 import { Route as Galeria3dRouteImport } from './routes/galeria-3d'
+import { Route as InspetorDtfRouteImport } from './routes/inspetor-dtf'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PagamentoRouteImport } from './routes/pagamento'
@@ -71,6 +72,11 @@ const ConfirmarCompraRoute = ConfirmarCompraRouteImport.update({
 const Galeria3dRoute = Galeria3dRouteImport.update({
   id: '/galeria-3d',
   path: '/galeria-3d',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspetorDtfRoute = InspetorDtfRouteImport.update({
+  id: '/inspetor-dtf',
+  path: '/inspetor-dtf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRoute
   '/confirmar-compra': typeof ConfirmarCompraRoute
   '/galeria-3d': typeof Galeria3dRoute
+  '/inspetor-dtf': typeof InspetorDtfRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/pagamento': typeof PagamentoRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/app': typeof AppRoute
   '/confirmar-compra': typeof ConfirmarCompraRoute
   '/galeria-3d': typeof Galeria3dRoute
+  '/inspetor-dtf': typeof InspetorDtfRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/pagamento': typeof PagamentoRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/app': typeof AppRoute
   '/confirmar-compra': typeof ConfirmarCompraRoute
   '/galeria-3d': typeof Galeria3dRoute
+  '/inspetor-dtf': typeof InspetorDtfRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/pagamento': typeof PagamentoRoute
@@ -286,6 +295,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/confirmar-compra'
     | '/galeria-3d'
+    | '/inspetor-dtf'
     | '/login'
     | '/mcp'
     | '/pagamento'
@@ -316,6 +326,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/confirmar-compra'
     | '/galeria-3d'
+    | '/inspetor-dtf'
     | '/login'
     | '/mcp'
     | '/pagamento'
@@ -346,6 +357,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/confirmar-compra'
     | '/galeria-3d'
+    | '/inspetor-dtf'
     | '/login'
     | '/mcp'
     | '/pagamento'
@@ -377,6 +389,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRoute
   ConfirmarCompraRoute: typeof ConfirmarCompraRoute
   Galeria3dRoute: typeof Galeria3dRoute
+  InspetorDtfRoute: typeof InspetorDtfRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   PagamentoRoute: typeof PagamentoRoute
@@ -449,6 +462,13 @@ declare module '@tanstack/react-router' {
       path: '/galeria-3d'
       fullPath: '/galeria-3d'
       preLoaderRoute: typeof Galeria3dRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspetor-dtf': {
+      id: '/inspetor-dtf'
+      path: '/inspetor-dtf'
+      fullPath: '/inspetor-dtf'
+      preLoaderRoute: typeof InspetorDtfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -609,6 +629,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRoute,
   ConfirmarCompraRoute: ConfirmarCompraRoute,
   Galeria3dRoute: Galeria3dRoute,
+  InspetorDtfRoute: InspetorDtfRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   PagamentoRoute: PagamentoRoute,

@@ -5,7 +5,7 @@ const crypto = require("crypto");
 
 // Salt embutido (ofuscado) — dificulta edição manual do arquivo de licença.
 const SALT = Buffer.from("ZHRmbGV4cHJvLWRlc2t0b3AtbGljZW5zZS12MQ==", "base64").toString();
-const API_BASE = "https://dtflexpro.com";
+const API_BASE = "https://dtflexpro2.netlify.app";
 
 const DAY = 24 * 3600 * 1000;
 // Planos anuais: exige revalidação online a cada 2 meses. Mensais: a cada 15 dias.

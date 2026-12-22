@@ -207,7 +207,7 @@ Endereço: ${window.location.pathname}${window.location.search}` }] })
   });
   return null;
 }
-const appCss = "/assets/styles-DE69yM2b.css";
+const appCss = "/assets/styles-aJGAUCWk.css";
 function NotFoundComponent() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-screen items-center justify-center bg-background px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-md text-center", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "text-7xl font-bold text-foreground", children: "404" }),
@@ -223,7 +223,7 @@ function NotFoundComponent() {
     ) })
   ] }) });
 }
-const Route$s = createRootRoute({
+const Route$t = createRootRoute({
   staticData: { sitemap: false },
   head: () => ({
     meta: [
@@ -470,8 +470,8 @@ const registerTrialAccess = createServerFn({
 const activateTrialAsPaid = createServerFn({
   method: "POST"
 }).inputValidator(activateTrialSchema).handler(createSsrRpc("e14529d315452822e1b205eb9f9a784371259618cbb2041627fecbbc4d57bb21"));
-const $$splitComponentImporter$d = () => import("./index-DHliNIoc.mjs");
-const Route$r = createFileRoute()({
+const $$splitComponentImporter$e = () => import("./index-JVvjd1lr.mjs");
+const Route$s = createFileRoute()({
   beforeLoad: async () => {
     const session = await getAccessSession();
     if (!session.authenticated) {
@@ -513,7 +513,7 @@ const Route$r = createFileRoute()({
       href: "https://www.dtflexpro.com"
     }]
   }),
-  component: lazyRouteComponent($$splitComponentImporter$d, "component")
+  component: lazyRouteComponent($$splitComponentImporter$e, "component")
 });
 const signupSchema = objectType({
   email: stringType().trim().email().max(255),
@@ -580,11 +580,11 @@ const lookupAffiliateBySlug = createServerFn({
 }).inputValidator(objectType({
   slug: stringType().trim().min(1).max(40)
 })).handler(createSsrRpc("d7f7c0cfd3d0870a0d2570a8a9a211b5d5ec61ac27f9c5bd16894e4faedca0d1"));
-const $$splitNotFoundComponentImporter$1 = () => import("../_slug-DOY1qYmU.mjs");
-const $$splitErrorComponentImporter$3 = () => import("../_slug-C1qogD4U.mjs");
-const $$splitComponentImporter$c = () => import("../_slug-DsJkzqVl.mjs");
+const $$splitNotFoundComponentImporter$1 = () => import("../_slug-nvaBB6p6.mjs");
+const $$splitErrorComponentImporter$3 = () => import("../_slug-DgvdqjvY.mjs");
+const $$splitComponentImporter$d = () => import("../_slug-KQCX357m.mjs");
 const RESERVED = /* @__PURE__ */ new Set(["admin", "app", "login", "afiliado", "afiliados", "api", "auth", "logout", "register", "signup", "checkout", "dashboard", "painel", "lovable", "validate-access-code", "verify-admin", "r", "favicon.ico", "robots.txt", "sitemap.xml"]);
-const Route$q = createFileRoute()({
+const Route$r = createFileRoute()({
   staticData: {
     sitemap: false
   },
@@ -623,12 +623,12 @@ const Route$q = createFileRoute()({
       content: "Halftone profissional para DTF — indicação de afiliado."
     }]
   }),
-  component: lazyRouteComponent($$splitComponentImporter$c, "component"),
+  component: lazyRouteComponent($$splitComponentImporter$d, "component"),
   errorComponent: lazyRouteComponent($$splitErrorComponentImporter$3, "errorComponent"),
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter$1, "notFoundComponent")
 });
-const $$splitComponentImporter$b = () => import("./admin-DdqPkG21.mjs");
-const Route$p = createFileRoute()({
+const $$splitComponentImporter$c = () => import("./admin-3rHAORsf.mjs");
+const Route$q = createFileRoute()({
   staticData: {
     sitemap: false
   },
@@ -640,7 +640,7 @@ const Route$p = createFileRoute()({
       content: "Painel administrativo protegido da DTFLEXPRO."
     }]
   }),
-  component: lazyRouteComponent($$splitComponentImporter$b, "component")
+  component: lazyRouteComponent($$splitComponentImporter$c, "component")
 });
 function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -794,8 +794,8 @@ const TableCell = reactExports.forwardRef(({ className, ...props }, ref) => /* @
 TableCell.displayName = "TableCell";
 const TableCaption = reactExports.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsxRuntimeExports.jsx("caption", { ref, className: cn("mt-4 text-sm text-muted-foreground", className), ...props }));
 TableCaption.displayName = "TableCaption";
-const $$splitComponentImporter$a = () => import("./afiliado-wSoVKBeD.mjs");
-const Route$o = createFileRoute()({
+const $$splitComponentImporter$b = () => import("./afiliado-CxajyHp9.mjs");
+const Route$p = createFileRoute()({
   staticData: {
     sitemap: true
   },
@@ -807,12 +807,12 @@ const Route$o = createFileRoute()({
       content: "Cadastre-se como afiliado DTFLEXPRO, gere seu link de divulgação e ganhe R$ 40 por venda do plano anual."
     }]
   }),
-  component: lazyRouteComponent($$splitComponentImporter$a, "component")
+  component: lazyRouteComponent($$splitComponentImporter$b, "component")
 });
-const $$splitComponentImporter$9 = () => import("./app-BBhfT4jX.mjs");
-const $$splitNotFoundComponentImporter = () => import("./app-CzNQB4wN.mjs");
-const $$splitErrorComponentImporter$2 = () => import("./app-CLGCK6tl.mjs");
-const Route$n = createFileRoute()({
+const $$splitComponentImporter$a = () => import("./app-DFK-Tfsa.mjs");
+const $$splitNotFoundComponentImporter = () => import("./app-CFzJppqd.mjs");
+const $$splitErrorComponentImporter$2 = () => import("./app-obCAAhUr.mjs");
+const Route$o = createFileRoute()({
   beforeLoad: async () => {
     const session = await getAccessSession();
     if (!session.authenticated) {
@@ -852,10 +852,10 @@ const Route$n = createFileRoute()({
   }),
   errorComponent: lazyRouteComponent($$splitErrorComponentImporter$2, "errorComponent"),
   notFoundComponent: lazyRouteComponent($$splitNotFoundComponentImporter, "notFoundComponent"),
-  component: lazyRouteComponent($$splitComponentImporter$9, "component")
+  component: lazyRouteComponent($$splitComponentImporter$a, "component")
 });
-const $$splitComponentImporter$8 = () => import("./confirmar-compra-CFNPCR5x.mjs");
-const Route$m = createFileRoute()({
+const $$splitComponentImporter$9 = () => import("./confirmar-compra-CTdVj4xg.mjs");
+const Route$n = createFileRoute()({
   staticData: {
     sitemap: false
   },
@@ -885,10 +885,10 @@ const Route$m = createFileRoute()({
       content: "summary"
     }]
   }),
-  component: lazyRouteComponent($$splitComponentImporter$8, "component")
+  component: lazyRouteComponent($$splitComponentImporter$9, "component")
 });
-const $$splitComponentImporter$7 = () => import("./galeria-3d-B9M5YbF1.mjs");
-const Route$l = createFileRoute()({
+const $$splitComponentImporter$8 = () => import("./galeria-3d-B9M5YbF1.mjs");
+const Route$m = createFileRoute()({
   beforeLoad: async () => {
     const session = await getAccessSession();
     if (!session.authenticated) {
@@ -914,6 +914,21 @@ const Route$l = createFileRoute()({
       content: "DTFlexDrive — Galeria de estampas organizadas por categoria."
     }]
   }),
+  component: lazyRouteComponent($$splitComponentImporter$8, "component")
+});
+const $$splitComponentImporter$7 = () => import("./inspetor-dtf-BYjmjeIy.mjs");
+const Route$l = createFileRoute()({
+  staticData: {
+    sitemap: false
+  },
+  head: () => ({
+    meta: [{
+      title: "DTFLEXPRO | Inspetor de Arte DTF"
+    }, {
+      name: "description",
+      content: "Visualizador e Inspetor de Arte DTF com zoom 25%–1000%, semitransparências, áreas finas e fundos de tecido."
+    }]
+  }),
   component: lazyRouteComponent($$splitComponentImporter$7, "component")
 });
 function oauthReturnPath(value) {
@@ -927,7 +942,7 @@ function oauthReturnPath(value) {
     return "/";
   }
 }
-const $$splitComponentImporter$6 = () => import("./login-BL44R_QE.mjs");
+const $$splitComponentImporter$6 = () => import("./login-Dnf7xEj9.mjs");
 const Route$k = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1100,7 +1115,7 @@ const Route$j = createFileRoute()({
     }
   }
 });
-const $$splitComponentImporter$5 = () => import("./pagamento-DB_forf6.mjs");
+const $$splitComponentImporter$5 = () => import("./pagamento-CLlpwVr4.mjs");
 const searchSchema = objectType({
   plano: enumType(["mensal", "anual"]).catch("anual")
 });
@@ -1134,7 +1149,7 @@ const Route$i = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-const $$splitComponentImporter$4 = () => import("./pagamento-retorno-Fa8pqCfx.mjs");
+const $$splitComponentImporter$4 = () => import("./pagamento-retorno-D0P8SqFW.mjs");
 const Route$h = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1168,7 +1183,7 @@ const Route$h = createFileRoute()({
   }),
   component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-const $$splitComponentImporter$3 = () => import("./pedido-C8hEgU0o.mjs");
+const $$splitComponentImporter$3 = () => import("./pedido-CXer2JRf.mjs");
 const Route$g = createFileRoute()({
   staticData: {
     sitemap: true
@@ -1559,8 +1574,8 @@ const getPublishedCatalog = createServerFn({
 }).inputValidator((input) => objectType({
   token: stringType().uuid()
 }).parse(input)).handler(createSsrRpc("16a6f59270851bf2c89ae54bfc8708b0370a0dc31f4a70a2a95091936814d8f5"));
-const $$splitComponentImporter$1 = () => import("./catalogo._token-DlI_uCMc.mjs");
-const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-Bla7GXqO.mjs");
+const $$splitComponentImporter$1 = () => import("./catalogo._token-B07X9bSW.mjs");
+const $$splitErrorComponentImporter$1 = () => import("./catalogo._token-o8k-CwXW.mjs");
 const Route$7 = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1604,8 +1619,8 @@ const Route$7 = createFileRoute()({
 function oauthApi() {
   return supabase.auth.oauth;
 }
-const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-B9U_1bIk.mjs");
-const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-Aad88xED.mjs");
+const $$splitErrorComponentImporter = () => import("../_._lovable.oauth.consent-BG_pEDyy.mjs");
+const $$splitComponentImporter = () => import("../_._lovable.oauth.consent-DXKyEVQe.mjs");
 const Route$6 = createFileRoute()({
   staticData: {
     sitemap: false
@@ -1731,22 +1746,50 @@ const Route$5 = createFileRoute()({
         const secret = process.env["SESSION_SECRET"];
         if (!secret) return json({ ok: false, error: "Servidor indisponível" }, 500);
         const hashedDevice = createHmac("sha256", secret).update(deviceId).digest("hex");
-        const { data: knownDevice } = await db2.from("access_device_sessions").select("id").eq("access_id", row.id).eq("device_key_hash", hashedDevice).eq("device_type", "desktop").maybeSingle();
-        const { count: activeDevices } = await db2.from("access_device_sessions").select("id", { count: "exact", head: true }).eq("access_id", row.id).eq("active", true);
-        if (!knownDevice && (activeDevices ?? 0) >= (row.device_limit ?? 1)) {
-          return json({ ok: false, error: "O limite de dispositivos desta conta foi atingido." }, 409);
+        let usedDeviceTable = false;
+        try {
+          const { data: knownDevice, error: knownErr } = await db2.from("access_device_sessions").select("id").eq("access_id", row.id).eq("device_key_hash", hashedDevice).eq("device_type", "desktop").maybeSingle();
+          if (!knownErr) {
+            usedDeviceTable = true;
+            const { count: activeDevices } = await db2.from("access_device_sessions").select("id", { count: "exact", head: true }).eq("access_id", row.id).eq("active", true);
+            if (!knownDevice && (activeDevices ?? 0) >= (row.device_limit ?? 1)) {
+              return json(
+                { ok: false, error: "Este código já está instalado e ativado em outro computador." },
+                409
+              );
+            }
+            await db2.from("access_device_sessions").upsert({
+              access_id: row.id,
+              device_key_hash: hashedDevice,
+              device_type: "desktop",
+              label: `Windows ${deviceId.slice(-8)}`,
+              user_agent: request.headers.get("user-agent") || "desktop",
+              last_ip: ip,
+              active: true,
+              last_seen_at: (/* @__PURE__ */ new Date()).toISOString(),
+              revoked_at: null
+            }, { onConflict: "access_id,device_key_hash,device_type" });
+          }
+        } catch {
+          usedDeviceTable = false;
         }
-        await db2.from("access_device_sessions").upsert({
-          access_id: row.id,
-          device_key_hash: hashedDevice,
-          device_type: "desktop",
-          label: `Windows ${deviceId.slice(-8)}`,
-          user_agent: request.headers.get("user-agent") || "desktop",
-          last_ip: ip,
-          active: true,
-          last_seen_at: (/* @__PURE__ */ new Date()).toISOString(),
-          revoked_at: null
-        }, { onConflict: "access_id,device_key_hash,device_type" });
+        if (!usedDeviceTable) {
+          const { data: tokenRow } = await db2.from("user_access").select("active_session_token").eq("id", row.id).maybeSingle();
+          const currentToken = tokenRow?.active_session_token ?? null;
+          const desktopToken = `desktop:${hashedDevice}`;
+          if (currentToken && currentToken.startsWith("desktop:") && currentToken !== desktopToken) {
+            return json(
+              { ok: false, error: "Este código já está instalado e ativado em outro computador." },
+              409
+            );
+          }
+          await db2.from("user_access").update({
+            active_session_token: desktopToken,
+            active_session_started_at: (/* @__PURE__ */ new Date()).toISOString(),
+            active_session_ip: ip,
+            active_session_user_agent: request.headers.get("user-agent") || "desktop"
+          }).eq("id", row.id);
+        }
         const expiresAt = row.expires_at ?? new Date(Date.now() + 30 * 24 * 3600 * 1e3).toISOString();
         const payload = `${email}|${deviceId}|${expiresAt}|${row.plan_code ?? ""}`;
         const signature = createHmac("sha256", secret).update(payload).digest("hex");
@@ -2623,145 +2666,150 @@ const Route = createFileRoute()({
     }
   }
 });
-const IndexRoute = Route$r.update({
+const IndexRoute = Route$s.update({
   id: "/",
   path: "/",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
-const SlugRoute = Route$q.update({
+const SlugRoute = Route$r.update({
   id: "/$slug",
   path: "/$slug",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
-const AdminRoute = Route$p.update({
+const AdminRoute = Route$q.update({
   id: "/admin",
   path: "/admin",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
-const AfiliadoRoute = Route$o.update({
+const AfiliadoRoute = Route$p.update({
   id: "/afiliado",
   path: "/afiliado",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
-const AppRoute = Route$n.update({
+const AppRoute = Route$o.update({
   id: "/app",
   path: "/app",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
-const ConfirmarCompraRoute = Route$m.update({
+const ConfirmarCompraRoute = Route$n.update({
   id: "/confirmar-compra",
   path: "/confirmar-compra",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
-const Galeria3dRoute = Route$l.update({
+const Galeria3dRoute = Route$m.update({
   id: "/galeria-3d",
   path: "/galeria-3d",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
+});
+const InspetorDtfRoute = Route$l.update({
+  id: "/inspetor-dtf",
+  path: "/inspetor-dtf",
+  getParentRoute: () => Route$t
 });
 const LoginRoute = Route$k.update({
   id: "/login",
   path: "/login",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const McpRoute = Route$j.update({
   id: "/mcp",
   path: "/mcp",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const PagamentoRoute = Route$i.update({
   id: "/pagamento",
   path: "/pagamento",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const PagamentoRetornoRoute = Route$h.update({
   id: "/pagamento-retorno",
   path: "/pagamento-retorno",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const PedidoRoute = Route$g.update({
   id: "/pedido",
   path: "/pedido",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const SitemapDotxmlRoute = Route$f.update({
   id: "/sitemap.xml",
   path: "/sitemap.xml",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const SobreHalftoneRoute = Route$e.update({
   id: "/sobre-halftone",
   path: "/sobre-halftone",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ValidateAccessCodeRoute = Route$d.update({
   id: "/validate-access-code",
   path: "/validate-access-code",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const VerifyAdminRoute = Route$c.update({
   id: "/verify-admin",
   path: "/verify-admin",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const Char91DotwellKnownChar93OauthProtectedResourceRoute = Route$b.update({
   id: "/.well-known/oauth-protected-resource",
   path: "/.well-known/oauth-protected-resource",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiDriveFileRoute = Route$a.update({
   id: "/api/drive-file",
   path: "/api/drive-file",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiGalleryDriveCallbackRoute = Route$9.update({
   id: "/api/gallery-drive-callback",
   path: "/api/gallery-drive-callback",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiGalleryMediaRoute = Route$8.update({
   id: "/api/gallery-media",
   path: "/api/gallery-media",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const CatalogoTokenRoute = Route$7.update({
   id: "/catalogo/$token",
   path: "/catalogo/$token",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const DotlovableOauthConsentRoute = Route$6.update({
   id: "/.lovable/oauth/consent",
   path: "/.lovable/oauth/consent",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiPublicDesktopActivateRoute = Route$5.update({
   id: "/api/public/desktop-activate",
   path: "/api/public/desktop-activate",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiPublicDownloadWindowsRoute = Route$4.update({
   id: "/api/public/download-windows",
   path: "/api/public/download-windows",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiPublicInfinitepayWebhookRoute = Route$3.update({
   id: "/api/public/infinitepay-webhook",
   path: "/api/public/infinitepay-webhook",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiPublicKiwifyWebhookRoute = Route$2.update({
   id: "/api/public/kiwify-webhook",
   path: "/api/public/kiwify-webhook",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const ApiPublicPaymentsWebhookRoute = Route$1.update({
   id: "/api/public/payments/webhook",
   path: "/api/public/payments/webhook",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const LovableEmailQueueProcessRoute = Route.update({
   id: "/lovable/email/queue/process",
   path: "/lovable/email/queue/process",
-  getParentRoute: () => Route$s
+  getParentRoute: () => Route$t
 });
 const rootRouteChildren = {
   IndexRoute,
@@ -2771,6 +2819,7 @@ const rootRouteChildren = {
   AppRoute,
   ConfirmarCompraRoute,
   Galeria3dRoute,
+  InspetorDtfRoute,
   LoginRoute,
   McpRoute,
   PagamentoRoute,
@@ -2793,7 +2842,7 @@ const rootRouteChildren = {
   ApiPublicPaymentsWebhookRoute,
   LovableEmailQueueProcessRoute
 };
-const routeTree = Route$s._addFileChildren(rootRouteChildren)._addFileTypes();
+const routeTree = Route$t._addFileChildren(rootRouteChildren)._addFileTypes();
 function DefaultErrorComponent({ error, reset }) {
   const router2 = useRouter();
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-screen items-center justify-center bg-background px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-md text-center", children: [
@@ -2875,11 +2924,11 @@ export {
   logoutAffiliate as O,
   getAffiliateDashboard as P,
   pingAccessSession as Q,
-  Route$q as R,
+  Route$r as R,
   logoutAccessSession as S,
   Table as T,
   getAccessSession as U,
-  Route$m as V,
+  Route$n as V,
   Route$k as W,
   releaseOwnDeviceSession as X,
   validateAccessCode as Y,
